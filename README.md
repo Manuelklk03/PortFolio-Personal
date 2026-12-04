@@ -1,10 +1,26 @@
-# Portfolio de Manuel Casinos Pérez
+<h1 align="center">Portfolio de Manuel Casinos Pérez</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Licencia-Sin%20especificar-666666?style=flat-square" alt="Licencia sin especificar" />
+  <img src="https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&amp;logo=astro&amp;logoColor=white" alt="Astro · 7" />
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React · 19" />
+  <img src="https://img.shields.io/badge/Three.js-0-252525?style=flat-square&amp;logo=threedotjs&amp;logoColor=white" alt="Three.js · 0" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript · 6" />
+</p>
+
+[Qué encontrarás](#qué-encontrarás) · [Proyectos destacados](#proyectos-destacados) · [Desarrollo local](#desarrollo-local)
 
 Portfolio personal como desarrollador web en Valencia. Presenta mi perfil, los proyectos en los que trabajo y las tecnologías que utilizo.
 
 **Web publicada:** [manuelcasinos.es](https://manuelcasinos.es/)
 
-El portfolio está disponible y continúa en desarrollo: iré mejorando el contenido y la experiencia conforme avancen mis proyectos.
+La versión 1.0.1 reúne fichas de proyectos, un visor del currículum y una terminal interactiva. Astro genera las páginas y React se usa en los elementos interactivos.
+
+## Una visita por el portfolio
+
+La portada presenta arte ASCII y detalles interactivos en 3D. Las fichas de proyectos tienen páginas propias y la terminal permite explorar el perfil con comandos. El CV se puede abrir en un visor PDF integrado.
+
+La línea actual es mantener las fichas y capturas al día sobre la versión **1.0.1**. [Abrir portfolio](https://manuelcasinos.es/) · [Estado del proyecto](docs/ESTADO.md)
 
 ## Qué encontrarás
 
@@ -19,7 +35,7 @@ El portfolio está disponible y continúa en desarrollo: iré mejorando el conte
 | Proyecto | Estado | Descripción | Enlace |
 | --- | --- | --- | --- |
 | Cerrajería NOA | Publicado | Web para un cliente real, con servicios, trabajos, tres idiomas y contacto directo. | [Abrir web](https://cerrajerianoa.es/es) |
-| Digital Fit | En desarrollo | Aplicación de entrenamiento creada como proyecto final de DAW y en renovación. Usa Angular, Spring Boot, PostgreSQL y Leaflet. | [Ver repositorio](https://github.com/Manuelklk03/Digital-Fit-Proyecto) |
+| Digital Fit | En desarrollo | Aplicación de entrenamiento creada como proyecto final de DAW y en renovación. Usa Angular, Spring Boot, PostgreSQL y Leaflet. | [Ver repositorio](https://github.com/Manuelklk03/Digital-Fit-2.0) |
 | ValveDex | En desarrollo | Enciclopedia interactiva de los videojuegos de Valve creada con Next.js, React y TypeScript. | [Ver repositorio](https://github.com/Manuelklk03/ValveDex) |
 
 Cada proyecto tiene más información en [el portfolio](https://manuelcasinos.es/#proyectos).
