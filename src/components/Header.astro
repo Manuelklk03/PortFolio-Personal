@@ -1,27 +1,38 @@
 ---
-import { profile } from "../data/profile";
+import { getUi, homePath, otherLang, type Lang } from "../i18n";
 
-// El enlace al CV solo aparece cuando hay PDF.
+interface Props {
+  lang: Lang;
+  // Ruta de esta página en cada idioma, para el selector.
+  paths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, paths } = Astro.props;
+const t = getUi(lang);
+const other = otherLang(lang);
+// Si la página no tiene versión en el otro idioma, el selector lleva a su inicio.
+const otherHref = paths?.[other] ?? homePath(other);
+
 const links = [
-  { href: "/#sobre-mi", label: "Sobre mí" },
-  { href: "/#stack", label: "Stack" },
-  { href: "/#proyectos", label: "Proyectos" },
-  ...(profile.cvUrl ? [{ href: "/#cv", label: "CV" }] : []),
-  { href: "/#contacto", label: "Contacto" },
+  { href: homePath(lang, t.ids.about), label: t.nav.about },
+  { href: homePath(lang, t.ids.stack), label: t.nav.stack },
+  { href: homePath(lang, t.ids.projects), label: t.nav.projects },
+  { href: homePath(lang, t.ids.cv), label: t.nav.cv },
+  { href: homePath(lang, t.ids.contact), label: t.nav.contact },
 ];
 ---
 
 <!-- En móvil no es fija: ocuparía demasiada pantalla y taparía los títulos. -->
 <header class="z-10 border-b border-border bg-background/80 backdrop-blur sm:sticky sm:top-0">
   <nav
-    aria-label="Principal"
+    aria-label={t.nav.aria}
     class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
   >
     <div class="flex items-center gap-6">
       <a
-        href="/"
+        href={homePath(lang)}
         class="term-select -mx-1 px-1 font-mono text-sm"
-        aria-label="Manuel Casinos Pérez, ir al inicio"
+        aria-label={t.nav.homeAria}
       >
         <!-- prettier-ignore -->
         <span><span class="text-accent">manuel</span><span class="text-muted">@portfolio:</span><span data-prompt-path class="text-accent-2">~</span><span class="text-muted">$</span><span aria-hidden="true" class="animate-blink text-accent">_</span></span>
@@ -54,11 +65,22 @@ const links = [
           type="button"
           data-open-pill-modal
           class="term-select inline-flex min-h-11 items-center px-1.5 sm:min-h-0 text-accent font-bold"
-          title="Elegir píldora de Morfeo (Matrix / Abyss)"
+          title={t.nav.pillTitle}
         >
           <!-- prettier-ignore -->
-          <span><span aria-hidden="true" class="text-accent-2 max-sm:hidden">./</span>pill</span>
+          <span><span aria-hidden="true" class="text-accent-2 max-sm:hidden">./</span>{t.nav.pill}</span>
         </button>
+      </li>
+      <li>
+        <a
+          href={otherHref}
+          hreflang={other}
+          lang={other}
+          aria-label={t.nav.langAria}
+          class="term-select inline-flex min-h-11 items-center border border-border px-2 text-xs sm:min-h-0"
+        >
+          {t.nav.langLabel}
+        </a>
       </li>
     </ul>
   </nav>
@@ -80,7 +102,7 @@ const links = [
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const id = entry.target.id;
-          path.textContent = id === "inicio" ? "~" : `~/${id}`;
+          path.textContent = entry.target.hasAttribute("data-home") ? "~" : `~/${id}`;
         }
       },
       { rootMargin: "-45% 0px -50% 0px" },

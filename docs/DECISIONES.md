@@ -123,6 +123,15 @@
 | Usar `https://manuelcasinos.es` como URL pública, sustituyendo la decisión anterior sobre `.dev`. Mantener la raíz como URL canónica y redirigir `www` hacia ella. | Manuel compró el dominio `.es` en OVH y lo conectó al proyecto de Vercel. | `site` en `astro.config.mjs` genera canonical, Open Graph, robots.txt, sitemap y datos estructurados con `.es`. El DNS de `www` se configura en OVH con el valor que indique Vercel. |
 | Sustituir el favicon genérico de verificación por una figura de Neo con gafas y abrigo en la paleta Matrix. | Manuel pidió un favicon personal inspirado en el repositorio y propuso a Neo como referencia. | `favicon.svg` es la fuente vectorial; `favicon.ico` y `apple-touch-icon.png` llevan el mismo diseño para navegadores y móviles. |
 
+## Confirmado — 11 de diciembre de 2026 (sesión con Claude Code)
+
+| Decisión | Motivo | Consecuencias |
+| --- | --- | --- |
+| Portfolio bilingüe con rutas: español en `/` y inglés en `/en`. Sin redirección automática por idioma del navegador. | Mejor para SEO (`hreflang`, una URL por idioma) y sin sorpresas para quien llega. | Un solo código para las dos lenguas (`HomePage.astro`, `ProjectPage.astro`); textos de interfaz en `src/i18n/ui.ts`, contenido en `src/data`. |
+| El CV por defecto es el del idioma de la página; el otro se ofrece como botón extra. | Pedido por Manuel. | `cvFiles` en `src/data/profile.ts`; PDFs en `public/cv/`. |
+| Textos con palabras clave y fórmula X-Y-Z, solo con cifras reales de los CV. | Pedido por Manuel; regla de no inventar métricas de `AGENTS.md`. | Cifras usadas: 3 idiomas, 3 vías de contacto, 4 funciones. |
+| PulseWatch y PartePro aparecen en el recorrido como «en diseño», con firma ASCII por no tener demo. | Aparecen en el CV de Manuel; el estado se dice tal cual. | El estado `planned` se muestra como «en diseño». |
+
 ## Propuestas pendientes
 
 | Propuesta | Estado |

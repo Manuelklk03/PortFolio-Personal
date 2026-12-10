@@ -1,11 +1,5 @@
-// Texto y color de cada estado de proyecto. Lo usan la tarjeta y la página de detalle.
+// Color de cada estado de proyecto. Los textos de estado están en src/i18n/ui.ts.
 import type { Project } from "@/data/projects";
-
-export const statusLabel: Record<Project["status"], string> = {
-  completed: "completado",
-  "in-progress": "en desarrollo",
-  planned: "en diseño",
-};
 
 export const statusColor: Record<Project["status"], string> = {
   completed: "text-accent",

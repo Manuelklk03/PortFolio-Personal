@@ -1,56 +1,61 @@
 ---
 // Contacto como una terminal de correo: se rellena línea a línea y al enviar se abre el programa
 // de correo del visitante con todo escrito (enlace mailto:, sin servidor).
+import { getUi, type Lang } from "../i18n";
+
 interface Props {
   email: string;
+  lang: Lang;
 }
 
-const { email } = Astro.props;
+const { email, lang } = Astro.props;
+const t = getUi(lang).contact.form;
 ---
 
 <form
   data-contact-mail
   data-email={email}
+  data-strings={JSON.stringify(t)}
   novalidate
   class="border border-border bg-surface/60 font-mono text-sm transition-colors focus-within:border-accent"
 >
   <p class="flex flex-wrap justify-between gap-2 border-b border-border px-4 py-2.5 text-xs text-muted">
     <span>
-      <span class="text-accent-2">$</span> mail --to manuel
+      <span class="text-accent-2">$</span> {t.command}
     </span>
-    <span aria-hidden="true">↵ para pasar de línea</span>
+    <span aria-hidden="true">{t.hint}</span>
   </p>
 
   <div class="space-y-3 p-4">
     <label class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-      <span class="w-24 shrink-0 text-accent-2">nombre:</span>
+      <span class="w-24 shrink-0 text-accent-2">{t.name}</span>
       <input
         name="name"
         type="text"
         autocomplete="name"
         spellcheck="false"
         class="min-w-0 flex-1 border-b border-transparent bg-transparent py-1 text-foreground caret-accent outline-none placeholder:text-border focus:border-accent"
-        placeholder="tu nombre"
+        placeholder={t.namePlaceholder}
       />
     </label>
     <label class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-      <span class="w-24 shrink-0 text-accent-2">asunto:</span>
+      <span class="w-24 shrink-0 text-accent-2">{t.subject}</span>
       <input
         name="subject"
         type="text"
         class="min-w-0 flex-1 border-b border-transparent bg-transparent py-1 text-foreground caret-accent outline-none placeholder:text-border focus:border-accent"
-        placeholder="oferta, proyecto, saludo…"
+        placeholder={t.subjectPlaceholder}
       />
     </label>
     <label class="flex flex-col gap-1 sm:flex-row sm:gap-3">
-      <span class="w-24 shrink-0 pt-1 text-accent-2">mensaje:</span>
+      <span class="w-24 shrink-0 pt-1 text-accent-2">{t.message}</span>
       <textarea
         name="message"
         rows="4"
         required
         aria-describedby="contact-mail-status"
         class="min-w-0 flex-1 resize-y border-b border-transparent bg-transparent py-1 text-foreground caret-accent outline-none placeholder:text-border focus:border-accent"
-        placeholder="escribe aquí tu mensaje"
+        placeholder={t.messagePlaceholder}
       ></textarea>
     </label>
 
@@ -66,14 +71,14 @@ const { email } = Astro.props;
         type="submit"
         class="term-select inline-flex items-center gap-2 border border-accent/50 px-5 py-3 text-accent"
       >
-        <span aria-hidden="true">↵</span> enviar
+        <span aria-hidden="true">↵</span> {t.send}
       </button>
       <button
         type="button"
         data-copy-email
         class="term-select inline-flex items-center gap-2 border border-border px-5 py-3 text-foreground"
       >
-        <span aria-hidden="true">⧉</span> copiar correo
+        <span aria-hidden="true">⧉</span> {t.copy}
       </button>
     </div>
   </div>
@@ -85,6 +90,10 @@ const { email } = Astro.props;
   const form = document.querySelector<HTMLFormElement>("[data-contact-mail]");
   const status = form?.querySelector<HTMLElement>("[data-status]");
   const email = form?.dataset.email;
+  // Textos del idioma de la página (los pone el servidor en data-strings).
+  const strings = JSON.parse(form?.dataset.strings ?? "{}") as Record<string, string>;
+  const fill = (text = "", values: Record<string, string> = {}) =>
+    text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
 
   if (form && status && email) {
     const fields = [
@@ -111,7 +120,7 @@ const { email } = Astro.props;
       const message = String(data.get("message") ?? "").trim();
 
       if (!message) {
-        status.textContent = "> error: el mensaje está vacío.";
+        status.textContent = strings.errorEmpty ?? "";
         status.className = "min-h-5 text-red-400";
         form.querySelector("textarea")?.focus();
         return;
@@ -121,10 +130,12 @@ const { email } = Astro.props;
       const params = new URLSearchParams({
         subject:
           subject ||
-          (name ? `Contacto de ${name}` : "Contacto desde el portfolio"),
+          (name
+            ? fill(strings.subjectWithName, { name })
+            : (strings.subjectDefault ?? "")),
         body,
       });
-      status.textContent = "> abriendo tu programa de correo…";
+      status.textContent = strings.opening ?? "";
       status.className = "min-h-5 text-accent";
       // URLSearchParams codifica los espacios como "+": en mailto deben ir como %20.
       window.location.href = `mailto:${email}?${params.toString().replace(/\+/g, "%20")}`;
@@ -135,7 +146,7 @@ const { email } = Astro.props;
       ?.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(email);
-          toast(`copiado ${email}`);
+          toast(fill(strings.copied, { value: email }));
         } catch {
           toast(email);
         }

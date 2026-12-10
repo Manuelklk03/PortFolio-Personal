@@ -1,4 +1,8 @@
-// Proyectos reales de Manuel (datos confirmados en docs/PROYECTOS.md y por Manuel, nov. 2026).
+// Proyectos reales de Manuel (datos de sus CV y de los README de cada proyecto, dic. 2026).
+// Los textos siguen la fórmula X-Y-Z de Google solo con cifras reales: 3 idiomas, 3 vías de
+// contacto y 4 funciones. Lo que está en diseño se dice tal cual, sin inventar avances.
+import type { Lang } from "@/i18n";
+
 export interface ProjectImage {
   // Ruta dentro de public/ (capturas de 1200x750, mejor en .webp).
   src: string;
@@ -6,152 +10,260 @@ export interface ProjectImage {
   alt: string;
 }
 
-export interface Project {
+// Lo que no depende del idioma.
+interface ProjectBase {
   id: string;
   title: string;
   // Siglas que se dibujan en letras de bloque junto al proyecto (2-4 caracteres).
   monogram: string;
-  description: string;
   technologies: string[];
   status: "completed" | "in-progress" | "planned";
-  // Etiqueta corta de tipo y fechas, para el recorrido de la home (datos del CV).
-  kind: string;
-  period?: string;
   image?: string;
-  // Más capturas para el carrusel de la página de detalle (opcional; sin ellas no se muestra).
-  gallery?: ProjectImage[];
+  // Rutas de las capturas del carrusel de la página de detalle (opcional; sin ellas no se muestra).
+  gallery?: string[];
   // Imagen para compartir en redes (JPG de 1200x630); sin ella se usa la general del sitio.
   ogImage?: string;
   repo?: string;
   demo?: string;
+}
+
+// Lo que se traduce.
+interface ProjectText {
+  // Etiqueta corta de tipo y fechas, para el recorrido de la home (datos del CV).
+  kind: string;
+  period?: string;
+  description: string;
   personalContribution: string;
   // Funcionalidades que se listan en la página de detalle (opcional).
   features?: string[];
+  // Texto alternativo de cada captura del carrusel, en el mismo orden que `gallery`.
+  galleryAlts?: string[];
 }
 
-export const projects: Project[] = [
+export interface Project extends Omit<ProjectBase, "gallery">, ProjectText {
+  gallery?: ProjectImage[];
+}
+
+const base: ProjectBase[] = [
   {
     id: "digital-fit",
     title: "Digital Fit",
     monogram: "DF",
-    description:
-      "Aplicación web para organizar el entrenamiento: encontrar centros y lugares públicos donde entrenar, crear y seguir rutinas, registrar lo que haces y ver tu progreso. Fue mi proyecto final de DAW y ahora la estoy renovando como Digital-Fit 2.0.",
-    technologies: [
-      "Angular",
-      "TypeScript",
-      "Java",
-      "Spring Boot",
-      "PostgreSQL",
-      "Docker",
-      "Leaflet",
-    ],
+    technologies: ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker", "Leaflet"],
     status: "in-progress",
-    kind: "Proyecto final de DAW",
-    period: "feb–jun 2026",
     image: "/projects/digital-fit.webp",
     repo: "https://github.com/Manuelklk03/Digital-Fit-Proyecto",
-    personalContribution:
-      "Hice la API REST con Spring Boot, la estructura del frontend en Angular y el funcionamiento de la aplicación. Para los mapas con Leaflet me apoyé en IA. Por ahora se ejecuta en local con Docker; todavía no está publicada.",
-    features: [
-      "Registro e inicio de sesión, con roles de usuario y de administrador",
-      "Entrenamientos propios, copiados del catálogo o de la comunidad, y publicables para otros usuarios",
-      "Historial de entrenamientos realizados y estadísticas de actividad",
-      "Mapa con centros privados y lugares públicos (Leaflet y OpenStreetMap)",
-      "Tickets de soporte con conversación, gestionados por administradores",
-    ],
   },
   {
     id: "cerrajeria-noa",
     title: "Cerrajería NOA",
     monogram: "NOA",
-    description:
-      "Web de una cerrajería de Valencia con servicio a domicilio las 24 horas. Enseña los servicios y los trabajos realizados, está en español, valenciano e inglés, y permite llamar o escribir por WhatsApp en un toque.",
     technologies: ["Next.js", "React"],
     status: "completed",
-    kind: "Web para cliente",
-    period: "ago–sep 2026",
     image: "/projects/cerrajeria-noa.webp",
     gallery: [
-      {
-        src: "/projects/cerrajeria-noa-servicios.webp",
-        alt: "Sección de servicios de Cerrajería NOA, con tarjetas de apertura de puertas y cambio de bombín y cerradura",
-      },
-      {
-        src: "/projects/cerrajeria-noa-trabajos.webp",
-        alt: "Sección de trabajos realizados de Cerrajería NOA, con fotos de aperturas y persianas",
-      },
-      {
-        src: "/projects/cerrajeria-noa-cobertura.webp",
-        alt: "Sección de zona de cobertura de Cerrajería NOA, con el servicio a domicilio en Valencia y alrededores",
-      },
+      "/projects/cerrajeria-noa-servicios.webp",
+      "/projects/cerrajeria-noa-trabajos.webp",
+      "/projects/cerrajeria-noa-cobertura.webp",
     ],
     ogImage: "/projects/cerrajeria-noa-og.jpg",
     demo: "https://cerrajerianoa.es/es",
-    personalContribution:
-      "La hice entera para un cliente real: diseño, desarrollo, los tres idiomas, el mapa, el botón de WhatsApp y la publicación en su propio dominio (cerrajerianoa.es).",
-    features: [
-      "Servicios y trabajos realizados, para que el cliente vea qué se hace antes de llamar",
-      "Español, valenciano e inglés",
-      "Mapa de Google Maps con la ubicación",
-      "Botones de llamada y de WhatsApp para contactar directamente",
-    ],
   },
   {
     id: "valvedex",
     title: "ValveDex",
     monogram: "VDX",
-    description:
-      "Enciclopedia interactiva de los videojuegos de Valve, inspirada en una Pokédex: sagas, juegos, lore, mapas, armas y personajes, cada dato con su fuente. Empiezo por Half-Life, Opposing Force y Blue Shift.",
     technologies: ["React", "Next.js", "TypeScript", "Three.js"],
     status: "in-progress",
-    kind: "Proyecto personal",
     image: "/projects/valvedex.webp",
     repo: "https://github.com/Manuelklk03/ValveDex",
-    personalContribution:
-      "Proyecto personal que desarrollo yo para reforzar React, TypeScript y Next.js con una aplicación completa. Sigue en desarrollo.",
-    features: [
-      "Recorrido por niveles: universos, juegos, apartados y fichas",
-      "Cada universo y cada juego con su propia paleta de color",
-      "Fichas de armas, mapas y personajes con descripción y fuentes",
-      "Contenido por fases: primero Half-Life, Opposing Force y Blue Shift, después el resto de sagas",
-    ],
   },
   {
     id: "pulsewatch",
     title: "PulseWatch",
     monogram: "PW",
-    description:
-      "Monitorización de webs y APIs: se registra un monitor HTTP, se ejecuta una comprobación y se consulta el resultado. Está en fase de diseño: hoy tiene el flujo definido y la arquitectura prevista, todavía sin demo.",
     technologies: ["React", "Python", "FastAPI", "PostgreSQL"],
     status: "planned",
-    kind: "Monitorización web y de APIs",
     repo: "https://github.com/Manuelklk03/PulseWatch",
-    personalContribution:
-      "Proyecto personal en diseño. He definido el flujo de tres pasos y la arquitectura prevista; la implementación está por hacer.",
-    features: [
-      "Registrar un monitor HTTP",
-      "Ejecutar una comprobación y guardar el resultado",
-      "Consultar el resultado de cada comprobación",
-      "Worker programado para repetir las comprobaciones (previsto)",
-    ],
   },
   {
     id: "partepro",
     title: "PartePro",
     monogram: "PP",
-    description:
-      "Gestión de avisos e intervenciones para técnicos a domicilio: recibir un aviso, asignar una visita, registrar la intervención y emitir el parte. Está en fase de diseño: hoy es documentación y plan de trabajo, sin aplicación ejecutable.",
     technologies: ["Vue 3", "TypeScript", "Spring Boot", "PostgreSQL"],
     status: "planned",
-    kind: "Gestión de intervenciones técnicas",
     repo: "https://github.com/Manuelklk03/PartePro",
-    personalContribution:
-      "Proyecto personal en diseño. He documentado el flujo de cuatro pasos y el stack previsto; todavía no hay código de la aplicación ni validación con usuarios.",
-    features: [
-      "Recibir un aviso de un cliente",
-      "Asignar una visita a un técnico",
-      "Registrar la intervención realizada",
-      "Emitir el parte de la intervención",
-    ],
   },
 ];
+
+const text: Record<Lang, Record<string, ProjectText>> = {
+  es: {
+    "digital-fit": {
+      kind: "Proyecto final de DAW",
+      period: "feb–jun 2026",
+      description:
+        "Entregué Digital Fit, mi proyecto final de DAW, una aplicación web para organizar el entrenamiento con 4 funciones: autenticación, entrenamientos, estadísticas y mapa de centros. Conecté Angular y TypeScript con una API REST en Java y Spring Boot, añadí mapas con Leaflet y OpenStreetMap, y la ejecuto con Docker. Ahora la renuevo como Digital-Fit 2.0.",
+      personalContribution:
+        "Hice la API REST con Spring Boot, la estructura del frontend en Angular y el funcionamiento de la aplicación. Para los mapas con Leaflet me apoyé en IA. Por ahora se ejecuta en local con Docker; todavía no está publicada.",
+      features: [
+        "Registro e inicio de sesión, con roles de usuario y de administrador",
+        "Entrenamientos propios, copiados del catálogo o de la comunidad, y publicables para otros usuarios",
+        "Historial de entrenamientos realizados y estadísticas de actividad",
+        "Mapa con centros privados y lugares públicos (Leaflet y OpenStreetMap)",
+        "Tickets de soporte con conversación, gestionados por administradores",
+      ],
+    },
+    "cerrajeria-noa": {
+      kind: "Web para cliente",
+      period: "ago–sep 2026",
+      description:
+        "Publiqué la web de una cerrajería de Valencia con servicio a domicilio las 24 horas, en 3 idiomas (español, valenciano e inglés) y con 3 vías de contacto: llamada, WhatsApp y mapa. La construí con Next.js, diseño responsive, internacionalización (i18n) y SEO on-page.",
+      personalContribution:
+        "La hice entera para un cliente real: diseño, desarrollo, los tres idiomas, el mapa, el botón de WhatsApp y la publicación en su propio dominio (cerrajerianoa.es).",
+      features: [
+        "Servicios y trabajos realizados, para que el cliente vea qué se hace antes de llamar",
+        "Español, valenciano e inglés",
+        "Mapa de Google Maps con la ubicación",
+        "Botones de llamada y de WhatsApp para contactar directamente",
+      ],
+      galleryAlts: [
+        "Sección de servicios de Cerrajería NOA, con tarjetas de apertura de puertas y cambio de bombín y cerradura",
+        "Sección de trabajos realizados de Cerrajería NOA, con fotos de aperturas y persianas",
+        "Sección de zona de cobertura de Cerrajería NOA, con el servicio a domicilio en Valencia y alrededores",
+      ],
+    },
+    valvedex: {
+      kind: "Proyecto personal",
+      description:
+        "Desarrollo ValveDex, una enciclopedia interactiva de los videojuegos de Valve inspirada en una Pokédex, con fichas y escenas interactivas para Half-Life y dos expansiones, con Next.js, TypeScript y Three.js. Organizo el código por funcionalidad y documento el alcance de cada versión.",
+      personalContribution:
+        "Proyecto personal que desarrollo yo para reforzar React, TypeScript y Next.js con una aplicación completa. Sigue en desarrollo.",
+      features: [
+        "Recorrido por niveles: universos, juegos, apartados y fichas",
+        "Cada universo y cada juego con su propia paleta de color",
+        "Fichas de armas, mapas y personajes con descripción y fuentes",
+        "Contenido por fases: primero Half-Life, Opposing Force y Blue Shift, después el resto de sagas",
+      ],
+    },
+    pulsewatch: {
+      kind: "Monitorización web y de APIs",
+      description:
+        "Monitorización de webs y APIs en 3 pasos: registrar un monitor HTTP, ejecutar una comprobación y consultar el resultado. Está en fase de diseño: tiene el flujo definido y la arquitectura prevista (React, Python, FastAPI, PostgreSQL y un worker programado), todavía sin demo.",
+      personalContribution:
+        "Proyecto personal en diseño. He definido el flujo de tres pasos y la arquitectura prevista; la implementación está por hacer.",
+      features: [
+        "Registrar un monitor HTTP",
+        "Ejecutar una comprobación y guardar el resultado",
+        "Consultar el resultado de cada comprobación",
+        "Worker programado para repetir las comprobaciones (previsto)",
+      ],
+    },
+    partepro: {
+      kind: "Gestión de intervenciones técnicas",
+      description:
+        "Gestión de avisos e intervenciones para técnicos a domicilio en 4 pasos: recibir un aviso, asignar una visita, registrar la intervención y emitir el parte. Está en fase de diseño: hoy es documentación y plan de trabajo (Vue 3, TypeScript, Spring Boot y PostgreSQL), sin aplicación ejecutable.",
+      personalContribution:
+        "Proyecto personal en diseño. He documentado el flujo de cuatro pasos y el stack previsto; todavía no hay código de la aplicación ni validación con usuarios.",
+      features: [
+        "Recibir un aviso de un cliente",
+        "Asignar una visita a un técnico",
+        "Registrar la intervención realizada",
+        "Emitir el parte de la intervención",
+      ],
+    },
+  },
+  en: {
+    "digital-fit": {
+      kind: "Final Web Development project",
+      period: "Feb–Jun 2026",
+      description:
+        "I delivered Digital Fit, my final Web Development project, a web app for organising training with 4 features: authentication, workouts, statistics and a fitness centre map. I connected Angular and TypeScript to a Java and Spring Boot REST API, added Leaflet and OpenStreetMap maps, and run it with Docker. I am now rebuilding it as Digital-Fit 2.0.",
+      personalContribution:
+        "I built the REST API with Spring Boot, the Angular frontend structure and how the application works. I used AI as support for the Leaflet maps. For now it runs locally with Docker; it is not published yet.",
+      features: [
+        "Sign-up and login, with user and administrator roles",
+        "Own workouts, copied from the catalogue or the community, and shareable with other users",
+        "History of completed workouts and activity statistics",
+        "Map with private centres and public places (Leaflet and OpenStreetMap)",
+        "Support tickets with a conversation, handled by administrators",
+      ],
+    },
+    "cerrajeria-noa": {
+      kind: "Client website",
+      period: "Aug–Sep 2026",
+      description:
+        "I launched the website of a locksmith in Valencia with a 24-hour home service, in 3 languages (Spanish, Valencian and English) and with 3 contact options: phone call, WhatsApp and a map. I built it with Next.js, responsive design, internationalisation (i18n) and on-page SEO.",
+      personalContribution:
+        "I built all of it for a real client: design, development, the three languages, the map, the WhatsApp button and the launch on their own domain (cerrajerianoa.es).",
+      features: [
+        "Services and completed jobs, so customers see what is done before calling",
+        "Spanish, Valencian and English",
+        "Google Maps map with the location",
+        "Call and WhatsApp buttons to get in touch directly",
+      ],
+      galleryAlts: [
+        "Services section of Cerrajería NOA, with cards for door opening and lock and cylinder changes",
+        "Completed jobs section of Cerrajería NOA, with photos of door openings and shutters",
+        "Coverage area section of Cerrajería NOA, with the home service in Valencia and surrounding areas",
+      ],
+    },
+    valvedex: {
+      kind: "Personal project",
+      description:
+        "I am building ValveDex, an interactive encyclopedia of Valve's video games inspired by a Pokédex, with entries and interactive scenes for Half-Life and two expansions, using Next.js, TypeScript and Three.js. I organise the code by feature and document the scope of each release.",
+      personalContribution:
+        "A personal project I develop myself to strengthen React, TypeScript and Next.js with a complete application. It is still in development.",
+      features: [
+        "Level-by-level navigation: universes, games, sections and entries",
+        "Each universe and each game with its own colour palette",
+        "Weapon, map and character entries with descriptions and sources",
+        "Content in phases: Half-Life, Opposing Force and Blue Shift first, then the other sagas",
+      ],
+    },
+    pulsewatch: {
+      kind: "Website and API monitoring",
+      description:
+        "Website and API monitoring in 3 steps: register an HTTP monitor, run a check and view the result. It is in the design phase: the flow is defined and the architecture is planned (React, Python, FastAPI, PostgreSQL and a scheduled worker), with no demo yet.",
+      personalContribution:
+        "A personal project in design. I have defined the three-step flow and the planned architecture; the implementation is still to do.",
+      features: [
+        "Register an HTTP monitor",
+        "Run a check and store the result",
+        "View the result of each check",
+        "Scheduled worker to repeat the checks (planned)",
+      ],
+    },
+    partepro: {
+      kind: "Field service management",
+      description:
+        "Request and visit management for technicians working at customers' homes, in 4 steps: receive a service request, schedule a visit, record the work and issue a service report. It is in the design phase: today it is documentation and a work plan (Vue 3, TypeScript, Spring Boot and PostgreSQL), with no runnable application.",
+      personalContribution:
+        "A personal project in design. I have documented the four-step flow and the planned stack; there is no application code yet and no validation with users.",
+      features: [
+        "Receive a service request from a customer",
+        "Assign a visit to a technician",
+        "Record the work carried out",
+        "Issue the service report",
+      ],
+    },
+  },
+};
+
+// Proyectos con los textos del idioma pedido, en orden cronológico del recorrido.
+export function getProjects(lang: Lang): Project[] {
+  return base.map(({ gallery, ...project }) => {
+    const copy = text[lang][project.id];
+    if (!copy) throw new Error(`Falta el texto de ${project.id} en ${lang}`);
+    return {
+      ...project,
+      ...copy,
+      gallery: gallery?.map((src, index) => ({
+        src,
+        alt: copy.galleryAlts?.[index] ?? "",
+      })),
+    };
+  });
+}
+
+// Ids para generar una página por proyecto (los mismos en todos los idiomas).
+export const projectIds = base.map((project) => project.id);

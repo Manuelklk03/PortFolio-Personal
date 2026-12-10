@@ -1,6 +1,13 @@
 // Terminal escribible: el visitante teclea comandos y la web responde y navega.
 // Todo se escribe con textContent o elementos creados a mano: nunca se inserta HTML del usuario.
 import { applyTheme, getSavedTheme, openPillModal } from "./theme";
+import type { Ui } from "../i18n/ui";
+
+export type TerminalStrings = Ui["terminal"];
+
+// Sustituye las {marcas} de un texto del diccionario.
+const fill = (text: string, values: Record<string, string>) =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
 
 export interface TerminalData {
   name: string;
@@ -9,10 +16,15 @@ export interface TerminalData {
   github: string;
   linkedin: string;
   cvUrl: string | null;
+  // Textos de la terminal en el idioma de la página.
+  strings: TerminalStrings;
   about: { key: string; value: string }[];
   stack: { base: string[]; learning: string[] };
-  projects: { id: string; title: string; status: string; description: string }[];
+  projects: { id: string; title: string; status: string; description: string; url: string }[];
+  // Ids de las secciones de la página y alias en el otro idioma (about → sobre-mi, etc.).
   sections: string[];
+  sectionAliases: Record<string, string>;
+  homeId: string;
 }
 
 type Line = string | { text: string; href: string };
@@ -26,6 +38,7 @@ const COMMANDS = [
   "stack",
   "cv",
   "contacto",
+  "contact",
   "pill",
   "matrix",
   "theme",
@@ -43,6 +56,7 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
   const output = root.querySelector<HTMLElement>("[data-terminal-output]");
   if (!form || !input || !output) return;
 
+  const t = data.strings;
   const history: string[] = [];
   let historyIndex = 0;
 
@@ -79,20 +93,7 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
 
     switch (command) {
       case "help":
-        print([
-          "comandos disponibles:",
-          "whoami        quién es Manuel y qué hace",
-          "ls            listar los proyectos",
-          "cat <id>      ver un proyecto y su enlace de detalle",
-          "stack         tecnologías base y en aprendizaje",
-          "cd <sección>  ir a sobre-mi, stack, proyectos, cv, contacto o ~",
-          "cv            abrir el currículum",
-          "contacto      correo, GitHub y LinkedIn",
-          "pill          abrir la elección de Morfeo (Píldora Roja vs Azul)",
-          "matrix        activar directamente el tema Matrix",
-          "theme [modo]  ver o cambiar el tema (matrix / abyss)",
-          "clear         limpiar la pantalla",
-        ]);
+        print(t.help);
         return;
       case "whoami":
         print([`${data.name} · ${data.role}`]);
@@ -106,43 +107,45 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
         );
         return;
       case "cat": {
-        if (!arg) return print(["uso: cat <proyecto>  (prueba 'ls')"]);
+        if (!arg) return print([t.catUsage]);
         if (arg === "cv" || arg === "curriculum.pdf") return run("cv");
         const project = data.projects.find((p) => p.id === arg);
         if (!project) {
-          return print([`cat: ${arg}: no existe el archivo o directorio`]);
+          return print([fill(t.catMissing, { arg })]);
         }
         print([
           `${project.title}: ${project.description}`,
           {
-            text: `abrir /proyectos/${project.id}`,
-            href: `/proyectos/${project.id}`,
+            text: fill(t.openProject, { path: project.url }),
+            href: project.url,
           },
         ]);
         return;
       }
       case "stack":
-        print([`base         ${data.stack.base.join(" · ")}`]);
-        print([`aprendiendo  ${data.stack.learning.join(" · ")}`]);
+        print([`${t.stackBase}${data.stack.base.join(" · ")}`]);
+        print([`${t.stackLearning}${data.stack.learning.join(" · ")}`]);
         return;
       case "cd": {
-        const target = arg.replace(/^~?\/?/, "").replace(/\/$/, "");
-        if (!target) {
-          goTo("inicio");
+        const typed = arg.replace(/^~?\/?/, "").replace(/\/$/, "");
+        if (!typed) {
+          goTo(data.homeId);
           return;
         }
+        const target = data.sectionAliases[typed] ?? typed;
         if (!data.sections.includes(target)) {
-          return print([`cd: ${arg}: no existe el directorio`]);
+          return print([fill(t.cdMissing, { arg })]);
         }
         goTo(target);
         return;
       }
       case "cv":
-        if (!data.cvUrl) return print(["cv: todavía no hay currículum publicado"]);
-        print([{ text: "↗ abrir curriculum.pdf", href: data.cvUrl }]);
+        if (!data.cvUrl) return print([t.cvNone]);
+        print([{ text: t.cvOpen, href: data.cvUrl }]);
         window.open(data.cvUrl, "_blank", "noopener");
         return;
       case "contacto":
+      case "contact":
         print([
           { text: data.email, href: `mailto:${data.email}` },
           { text: "github", href: data.github },
@@ -152,24 +155,24 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
       case "pill":
       case "pildora":
       case "morpheus":
-        print(["Abriendo el enlace con Morfeo..."], "text-accent");
+        print([t.pillOpening], "text-accent");
         openPillModal();
         return;
       case "matrix":
-        print(["«Despierta, Neo...» Activando realidad Matrix."], "text-accent");
+        print([t.matrixOn], "text-accent");
         applyTheme("matrix");
         return;
       case "theme": {
         if (!arg) {
-          const current = getSavedTheme() ?? "sin elegir";
-          print([`tema actual: ${current}. Opciones: 'theme matrix' | 'theme abyss' | 'pill'`]);
+          const current = getSavedTheme() ?? t.themeNone;
+          print([fill(t.themeCurrent, { current })]);
           return;
         }
         if (arg === "matrix" || arg === "abyss") {
           applyTheme(arg);
-          print([`tema cambiado a: ${arg}`], "text-accent");
+          print([fill(t.themeChanged, { theme: arg })], "text-accent");
         } else {
-          print([`tema desconocido: ${arg}. Usa 'matrix' o 'abyss'.`]);
+          print([fill(t.themeUnknown, { arg })]);
         }
         return;
       }
@@ -180,7 +183,7 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
         print(history.map((entry, index) => `${String(index + 1).padStart(3)}  ${entry}`));
         return;
       case "date":
-        print([new Date().toLocaleString("es-ES")]);
+        print([new Date().toLocaleString(t.dateLocale)]);
         return;
       case "echo":
         print([arg]);
@@ -188,22 +191,22 @@ export function initTerminal(root: HTMLElement, data: TerminalData): void {
       // Easter eggs
       case "sudo":
         print(
-          [`${data.name.split(" ")[0]?.toLowerCase()} no está en el archivo sudoers. Este incidente será reportado.`],
+          [fill(t.sudo, { user: data.name.split(" ")[0]?.toLowerCase() ?? "" })],
           "text-accent",
         );
         return;
       case "rm":
-        print(["buen intento. Aquí no se borra nada."], "text-accent");
+        print([t.rm], "text-accent");
         return;
       case "exit":
-        print(["no hay salida: ya estás dentro del portfolio."], "text-accent");
+        print([t.exit], "text-accent");
         return;
       case "vim":
       case "nano":
-        print(["mejor no: nadie sabe cómo salir de ahí. Prueba 'help'."], "text-accent");
+        print([t.vim], "text-accent");
         return;
       default:
-        print([`bash: ${command}: orden no encontrada. Prueba 'help'.`]);
+        print([fill(t.notFound, { command })]);
     }
   };
 

@@ -1,22 +1,26 @@
 ---
 // Cierre de la sesión de terminal: secciones, perfiles y `exit` con cursor.
 import { profile } from "@/data/profile";
+import { getUi, homePath, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang);
 
 const year = new Date().getFullYear();
 
-// Las anclas llevan "/" para funcionar también desde las páginas de detalle.
-const sections = [
-  { href: "/#sobre-mi", label: "sobre-mi" },
-  { href: "/#stack", label: "stack" },
-  { href: "/#proyectos", label: "proyectos" },
-  ...(profile.cvUrl ? [{ href: "/#cv", label: "cv" }] : []),
-  { href: "/#contacto", label: "contacto" },
-];
+// Las anclas llevan la ruta de la home para funcionar también desde las páginas de detalle.
+const sections = (["about", "stack", "projects", "cv", "contact"] as const).map(
+  (key) => ({ href: homePath(lang, t.ids[key]), label: t.ids[key] }),
+);
 
 const profiles = [
   { href: profile.github, label: "github", external: true },
   { href: profile.linkedin, label: "linkedin", external: true },
-  { href: `mailto:${profile.email}`, label: "correo", external: false },
+  { href: `mailto:${profile.email}`, label: t.footer.mail, external: false },
 ];
 ---
 
@@ -28,7 +32,7 @@ const profiles = [
 
     <div class="mt-6 grid gap-8 sm:grid-cols-2">
       <nav aria-labelledby="footer-sections">
-        <h2 id="footer-sections" class="text-accent-2">--secciones</h2>
+        <h2 id="footer-sections" class="text-accent-2">{t.footer.sections}</h2>
         <ul class="mt-3 grid grid-cols-2 gap-x-6">
           {
             sections.map((link) => (
@@ -49,7 +53,7 @@ const profiles = [
       </nav>
 
       <nav aria-labelledby="footer-profiles">
-        <h2 id="footer-profiles" class="text-accent-2">--perfiles</h2>
+        <h2 id="footer-profiles" class="text-accent-2">{t.footer.profiles}</h2>
         <ul class="mt-3 grid grid-cols-2 gap-x-6">
           {
             profiles.map((link) => (
@@ -86,7 +90,7 @@ const profiles = [
         data-scroll-top
         class="term-select -mx-1 inline-flex min-h-11 items-center gap-1 px-1 text-accent sm:min-h-0"
       >
-        <span aria-hidden="true">↑</span> volver arriba
+        <span aria-hidden="true">↑</span> {t.footer.backToTop}
       </button>
     </div>
 

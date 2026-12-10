@@ -1,15 +1,22 @@
 ---
 // Vista previa del CV integrada en el estilo terminal: la página se "imprime" al entrar en pantalla.
+import { format, getUi, type Lang } from "../i18n";
+
 interface Props {
+  lang: Lang;
+  // CV del idioma de la página (se muestra y es el que se descarga por defecto).
   url: string;
+  // CV del otro idioma, como opción extra de descarga.
+  altUrl: string;
   name: string;
 }
 
-const { url, name } = Astro.props;
+const { lang, url, altUrl, name } = Astro.props;
+const t = getUi(lang).cv;
 const fileName = url.split("/").pop() ?? "curriculum.pdf";
 ---
 
-<div data-cv-preview data-url={url} class="font-mono">
+<div data-cv-preview data-url={url} data-failed={t.failed} class="font-mono">
   <div class="border border-border bg-surface/60">
     <p
       class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-4 py-2.5 text-xs text-muted"
@@ -30,11 +37,11 @@ const fileName = url.split("/").pop() ?? "curriculum.pdf";
       <div>
         <!-- Mientras pdf.js carga (o si falla) se muestra un aviso en lugar de un hueco vacío. -->
         <p data-cv-status class="px-1 py-10 text-sm text-muted">
-          <span class="text-accent-2">&gt;</span> cargando {fileName}…
+          <span class="text-accent-2">&gt;</span> {format(t.loading, { file: fileName })}
         </p>
         <canvas
           role="img"
-          aria-label={`Vista previa del currículum de ${name}`}
+          aria-label={format(t.previewAria, { name })}
           class="mx-auto hidden shadow-[0_30px_60px_-24px_rgb(0_0_0/0.75),0_0_0_1px_var(--color-border)]"
         ></canvas>
       </div>
@@ -48,7 +55,7 @@ const fileName = url.split("/").pop() ?? "curriculum.pdf";
         download
         class="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 font-medium text-background transition hover:bg-foreground sm:min-h-0"
       >
-        <span aria-hidden="true">↓</span> descargar CV
+        <span aria-hidden="true">↓</span> {t.download}
       </a>
       <a
         href={url}
@@ -56,8 +63,15 @@ const fileName = url.split("/").pop() ?? "curriculum.pdf";
         rel="noopener noreferrer"
         class="term-select inline-flex min-h-11 items-center gap-2 border border-accent/50 px-5 py-2 text-accent sm:min-h-0"
       >
-        <span aria-hidden="true">↗</span> abrir completo
-        <span class="sr-only">(se abre en una pestaña nueva)</span>
+        <span aria-hidden="true">↗</span> {t.openFull}
+        <span class="sr-only">{t.newTab}</span>
+      </a>
+      <a
+        href={altUrl}
+        download
+        class="term-select inline-flex min-h-11 items-center gap-2 border border-border px-5 py-2 text-foreground sm:min-h-0"
+      >
+        <span aria-hidden="true">↓</span> {t.otherLabel}
       </a>
     </div>
   </div>
@@ -82,8 +96,7 @@ const fileName = url.split("/").pop() ?? "curriculum.pdf";
           canvas.classList.remove("hidden");
           canvas.classList.add("cv-print");
         } else {
-          status.textContent =
-            "> no se pudo mostrar la vista previa; usa «abrir completo».";
+          status.textContent = root.dataset.failed ?? "";
         }
       },
       { rootMargin: "300px 0px" },

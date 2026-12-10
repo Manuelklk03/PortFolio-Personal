@@ -1,51 +1,102 @@
-// Datos personales públicos del portfolio.
-interface Profile {
-  name: string;
-  email: string;
-  github: string;
-  linkedin: string;
-  // Ruta del PDF dentro de public/ cuando Manuel lo facilite, p. ej. "/cv/manuel-casinos-perez.pdf".
-  cvUrl: string | null;
-  // Filas de «Sobre mí» (datos confirmados en docs/PROYECTOS.md).
+// Datos personales públicos del portfolio (confirmados en los CV de Manuel, diciembre de 2026).
+// Los textos del CV y de «Sobre mí» siguen la fórmula de Google X-Y-Z («logré X, medido por Y,
+// haciendo Z») solo con cifras reales del CV: nada de métricas inventadas.
+import type { Lang } from "@/i18n";
+
+export const profile = {
+  name: "Manuel Casinos Pérez",
+  email: "manuelcp420@gmail.com",
+  github: "https://github.com/Manuelklk03",
+  linkedin: "https://www.linkedin.com/in/manuel-casinos-perez/",
+};
+
+// Un PDF por idioma (public/cv/). El CV por defecto de cada versión es el de su idioma.
+export const cvFiles: Record<Lang, string> = {
+  es: "/cv/manuel-casinos-perez.pdf",
+  en: "/cv/manuel-casinos-perez-english.pdf",
+};
+
+interface ProfileText {
+  // Puesto que se muestra en la terminal y en los datos estructurados.
+  role: string;
+  // Filas de «Sobre mí».
   about: { key: string; value: string }[];
-  // Texto personal de «Sobre mí», en párrafos (borrador con lo que Manuel pidió contar: Manuel ajustará las palabras).
   aboutText: string[];
   // «¿Qué hago?»: cosas concretas de su CV, no adjetivos.
   whatIDo: string[];
 }
 
-export const profile: Profile = {
-  name: "Manuel Casinos Pérez",
-  email: "manuelcp420@gmail.com",
-  github: "https://github.com/Manuelklk03",
-  linkedin: "https://www.linkedin.com/in/manuel-casinos-perez/",
-  cvUrl: "/cv/manuel-casinos-perez.pdf",
-  about: [
-    { key: "ubicación", value: "Valencia" },
-    {
-      key: "formación",
-      value: "CFGS Desarrollo de Aplicaciones Web · IES Conselleria Campanar · 2024-2026",
-    },
-    {
-      key: "prácticas",
-      value:
-        "Bonatel (distribuidor Vodafone), curso 2025-2026 · App Informática (Patraix), curso 2023-2024",
-    },
-    {
-      key: "idiomas",
-      value: "Español nativo · Inglés lector y conversación sencilla",
-    },
-  ],
-  aboutText: [
-    "Soy Manuel, de Valencia. Acabo de terminar el ciclo de Desarrollo de Aplicaciones Web en el IES Conselleria Campanar.",
-    "Aprendo construyendo. Digital Fit (Angular y Spring Boot) y ValveDex (Next.js) son, por ahora, mis dos proyectos personales, y los dos siguen en camino. Uso la IA como apoyo, pero lo que entra en el código lo reviso y lo decido yo.",
-    "Ya tengo una base con Java, Spring Boot y Angular, y ahora estoy aprendiendo React y Next.js. Me gusta innovar y aprender tecnologías distintas cada día. Busco mi primer puesto como desarrollador web.",
-  ],
-  whatIDo: [
-    "Webs responsive, cuidadas y útiles",
-    "APIs RESTful con Java y Spring Boot, con datos en JPA",
-    "Interfaces con Angular y TypeScript, y vistas de servidor con Thymeleaf",
-    "Webs para clientes reales, del diseño a la publicación",
-    "Aprendiendo React, Next.js, PostgreSQL y Express.js",
-  ],
+export const profileText: Record<Lang, ProfileText> = {
+  es: {
+    role: "Desarrollador web full stack junior en Valencia",
+    about: [
+      { key: "ubicación", value: "Valencia, España · Carné B" },
+      {
+        key: "formación",
+        value: "CFGS Desarrollo de Aplicaciones Web (DAW) · IES Conselleria Campanar · 2024-2026",
+      },
+      {
+        key: "en curso",
+        value:
+          "Desarrollo Full Stack · The Bridge y Santander Open Academy (React, Express, DevOps y Kubernetes)",
+      },
+      {
+        key: "prácticas",
+        value:
+          "Bonatel (distribuidor Vodafone), desarrollo web, 2025-2026 · App Informática (Patraix), sistemas y redes, 2023-2024",
+      },
+      {
+        key: "idiomas",
+        value: "Español nativo · Inglés EF SET 71/100 (C2 MCER), conversación sencilla",
+      },
+    ],
+    aboutText: [
+      "Soy Manuel, desarrollador web full stack junior en Valencia, titulado en Desarrollo de Aplicaciones Web (DAW). Mi base son Java y Spring Boot para APIs REST con JPA y bases de datos relacionales, y Angular y TypeScript para las interfaces.",
+      "Entregué Digital Fit, mi proyecto final, con 4 funciones (autenticación, entrenamientos, estadísticas y mapa de centros), al conectar Angular con una API REST en Spring Boot y ejecutarla con Docker. Publiqué la web de Cerrajería NOA para un cliente real, en 3 idiomas y con 3 vías de contacto, con Next.js y SEO on-page.",
+      "Trabajo en cambios pequeños que se revisan en pull requests, documento las decisiones en el README y uso GitHub Actions y SonarQube Cloud para la calidad del código. Uso la IA como apoyo, pero lo que entra en el código lo reviso y lo decido yo. Busco mi primer puesto como desarrollador web.",
+    ],
+    whatIDo: [
+      "APIs REST con Java, Spring Boot y JPA",
+      "Interfaces con Angular y TypeScript, y vistas de servidor con Thymeleaf",
+      "Webs responsive con React, Next.js y Astro, con SEO on-page",
+      "Webs para clientes reales, del diseño a la publicación",
+      "Aprendiendo PostgreSQL, Express.js y Kubernetes",
+    ],
+  },
+  en: {
+    role: "Junior full stack web developer in Valencia",
+    about: [
+      { key: "location", value: "Valencia, Spain · Category B driving licence" },
+      {
+        key: "education",
+        value: "Higher Vocational Diploma in Web Application Development (DAW) · IES Conselleria Campanar · 2024-2026",
+      },
+      {
+        key: "ongoing",
+        value:
+          "Full Stack Development · The Bridge and Santander Open Academy (React, Express, DevOps and Kubernetes)",
+      },
+      {
+        key: "internships",
+        value:
+          "Bonatel (Vodafone distributor), web development, 2025-2026 · APP Informática (Patraix), IT systems and networks, 2023-2024",
+      },
+      {
+        key: "languages",
+        value: "Spanish native · English EF SET 71/100 (CEFR C2), basic conversational ability",
+      },
+    ],
+    aboutText: [
+      "I am Manuel, a junior full stack web developer in Valencia with a Higher Vocational Diploma in Web Application Development (DAW). My core is Java and Spring Boot for REST APIs with JPA and relational databases, and Angular and TypeScript for user interfaces.",
+      "I delivered Digital Fit, my final project, with 4 features (authentication, workouts, statistics and a fitness centre map), by connecting Angular to a Spring Boot REST API and running it with Docker. I launched the Cerrajería NOA website for a real client, in 3 languages and with 3 contact options, using Next.js and on-page SEO.",
+      "I work in small increments reviewed through pull requests, document decisions in the README, and use GitHub Actions and SonarQube Cloud for code quality. I use AI as support, but I review and decide what goes into the code. I am looking for my first job as a web developer.",
+    ],
+    whatIDo: [
+      "REST APIs with Java, Spring Boot and JPA",
+      "User interfaces with Angular and TypeScript, and server-side views with Thymeleaf",
+      "Responsive websites with React, Next.js and Astro, with on-page SEO",
+      "Websites for real clients, from design to launch",
+      "Learning PostgreSQL, Express.js and Kubernetes",
+    ],
+  },
 };

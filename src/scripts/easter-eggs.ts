@@ -12,6 +12,9 @@ const KONAMI = [
   "a",
 ];
 
+// Los avisos salen en el idioma de la página (<html lang>).
+const isEnglish = () => document.documentElement.lang === "en";
+
 // Mensaje breve en la esquina, también anunciado a lectores de pantalla.
 export function toast(text: string): void {
   const element = document.querySelector<HTMLElement>("[data-toast]");
@@ -30,7 +33,11 @@ export function initEasterEggs(): void {
     if (position === KONAMI.length) {
       position = 0;
       window.dispatchEvent(new CustomEvent("konami"));
-      toast("↑↑↓↓←→←→BA · modo konami activado");
+      toast(
+        isEnglish()
+          ? "↑↑↓↓←→←→BA · konami mode on"
+          : "↑↑↓↓←→←→BA · modo konami activado",
+      );
     }
   });
 
@@ -45,7 +52,7 @@ export function initEasterEggs(): void {
           .trim();
         try {
           await navigator.clipboard.writeText(color);
-          toast(`copiado ${color}`);
+          toast(`${isEnglish() ? "copied" : "copiado"} ${color}`);
         } catch {
           toast(color);
         }

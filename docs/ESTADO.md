@@ -1,13 +1,20 @@
 # Estado actual y relevo
 
-Última actualización: 9 de noviembre de 2026. **Versión 1.0.1** (tag `v1.0.1`).
-Última sesión: favicon de Neo y corrección de la URL canónica de `manuelcasinos.dev` a `manuelcasinos.es`.
+Última actualización: 11 de diciembre de 2026. **Versión publicada: 1.0.1** (tag `v1.0.1`); lo posterior está en «Sin publicar» del CHANGELOG.
+Última sesión: Morfeo cabe en pantalla, recorrido de proyectos, portadas nuevas y versión en inglés con CV por idioma (rama `feature/textos-i18n-cv`).
 
-**Dominio:** `manuelcasinos.es` figura como «Valid Configuration» en Vercel y está conectado a Production. OVH conserva el DNS; el registro A de `@` apunta a `216.198.79.1`. `www` todavía apunta a OVH (`213.186.33.5`): para usarlo, añadir `www.manuelcasinos.es` al proyecto de Vercel y sustituir ese A por el CNAME exacto que muestre Vercel. La nueva URL de Astro se publicará tras el despliegue del cambio.
+**Dominio:** `manuelcasinos.es` funciona en Vercel; `www` redirige (308) a la raíz. DNS en OVH. Search Console se registra como propiedad «Dominio» (TXT en `@`).
 
 ## Resumen del estado real
 
 La web tiene la estructura completa de una página con diseño ASCII art y terminal elegante: cabecera con navegación, nudo 3D ASCII, partículas del nombre interactivas, sobre mí con retrato ASCII + mosaico enfocado, proyectos reales como tarjetas que enlazan a su página de detalle (`/proyectos/<id>`), stack técnico con logos flotantes que toman su color de marca al seleccionarlos, terminal interactiva ejecutable con comandos, visor de CV en PDF integrado y contacto.
+
+**Cambios del 10-11 dic:**
+- Intro de Morfeo: la imagen se dimensiona con la altura de la ventana (`svh`) y el diálogo lleva `data-lenis-prevent`, así que cabe en portátiles y la página ya no aparece desplazada tras elegir píldora.
+- Nudo 3D más visible (`text-accent/45`). Proyectos como recorrido (`ProjectRoute.astro` + `ProjectEntry.astro`), en orden cronológico, con PulseWatch y PartePro «en diseño». Portadas nuevas de Digital Fit y ValveDex.
+- **Inglés:** rutas `/en` y `/en/projects/<id>` (español sigue en `/` y `/proyectos/<id>`). `src/i18n/` (idiomas, rutas y diccionario de interfaz), `src/data/profile.ts` y `src/data/projects.ts` con texto por idioma (`profileText`, `getProjects(lang)`). `HomePage.astro` y `ProjectPage.astro` sirven las dos lenguas. Selector `ES`/`EN` en la cabecera (lleva a la página equivalente), `hreflang`, sitemap con alternates.
+- **CV:** `public/cv/manuel-casinos-perez.pdf` (ES) y `manuel-casinos-perez-english.pdf` (EN). El de la versión actual es el que se previsualiza, se descarga y abre la terminal; el otro es un botón extra.
+- Textos con palabras clave y fórmula X-Y-Z, solo con cifras del CV.
 
 **Cambio del 9 nov:** `public/favicon.svg`, `public/favicon.ico` y `public/apple-touch-icon.png` comparten un retrato vectorial de Neo simplificado para leerse a 16 px. El layout ya enlazaba los tres archivos, así que no necesitó cambios.
 
@@ -54,7 +61,6 @@ La web tiene la estructura completa de una página con diseño ASCII art y termi
 
 ## Próximo paso concreto
 
-1. Integrar el cambio de dominio `.es`, configurar `www` en Vercel y OVH y comprobar HTTPS, redirección a la raíz y URLs canónicas tras el despliegue.
-2. Capturas por secciones de Digital Fit y ValveDex (`gallery` en `src/data/projects.ts`) cuando haya demo o capturas.
-3. Dato pendiente de Manuel: nombre exacto del ciclo de las prácticas de 2023-2024.
-4. ESLint + `npm run lint` y SonarQube; pasada de SEO de contenido con claude-seo.
+1. Revisar la PR de la versión en inglés en la vista previa de Vercel (textos en inglés, CV por idioma) y fusionarla; después publicar `v1.1.0`.
+2. Optimización (LCP móvil al límite, chunk de Three.js, imágenes) y capturas por secciones de Digital Fit y ValveDex (`gallery` en `src/data/projects.ts`) cuando haya demo.
+3. Dato pendiente de Manuel: nombre exacto del ciclo de las prácticas de 2023-2024. ESLint + `npm run lint` y SonarQube.
