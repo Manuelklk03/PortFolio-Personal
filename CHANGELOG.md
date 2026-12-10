@@ -8,6 +8,16 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Añadido
 
+- 2026-12-11: el portfolio está disponible en inglés en `/en` (y `/en/projects/<id>`), con selector de idioma en la cabecera, enlaces `hreflang`, sitemap con las dos versiones, terminal, intro de Morfeo y datos estructurados traducidos. Los textos de interfaz están en `src/i18n/ui.ts` y los de perfil y proyectos en `src/data`.
+- 2026-12-11: CV en inglés (`public/cv/manuel-casinos-perez-english.pdf`): en `/en` es el CV por defecto (visor, descarga y terminal) y en español hay un botón para descargarlo.
+
+### Cambiado
+
+- 2026-12-11: CV en español actualizado con la versión de diciembre de 2026.
+- 2026-12-11: textos de «Sobre mí», «Qué hago», proyectos y metadatos reescritos con palabras clave para selección de personal y la fórmula X-Y-Z de Google, solo con cifras reales de los CV (3 idiomas, 3 vías de contacto, 4 funciones).
+
+### Añadido
+
 - 2026-12-11: los proyectos forman un recorrido: una línea vertical con una parada por proyecto (fechas, tipo y estado) que se rellena al bajar. Entran PulseWatch y PartePro como proyectos en diseño, y el orden pasa a ser cronológico.
 
 ### Cambiado
