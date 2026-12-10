@@ -95,6 +95,12 @@ const es = {
     viewSite: "Ver web",
     newTab: "de {title} (pestaña nueva)",
     techAria: "Tecnologías",
+    scope: "Alcance y aportación",
+    filter: {
+      label: "Filtrar por tecnología",
+      all: "Todos",
+      showing: "Mostrando {n} de {total} proyectos",
+    },
     backCommand: "cd ..",
     backSr: "Volver a proyectos",
     cdPath: "$ cd proyectos/",
@@ -141,6 +147,8 @@ const es = {
     redKey: "roja",
     blueKey: "azul",
     skipKey: "omitir (tema azul)",
+    langLabel: "EN",
+    langAria: "Read this page in English",
   },
   notFound: {
     srTitle: "Página no encontrada (error 404)",
@@ -299,6 +307,12 @@ const en: Ui = {
     viewSite: "View website",
     newTab: "for {title} (new tab)",
     techAria: "Technologies",
+    scope: "Scope and contribution",
+    filter: {
+      label: "Filter by technology",
+      all: "All",
+      showing: "Showing {n} of {total} projects",
+    },
     backCommand: "cd ..",
     backSr: "Back to projects",
     cdPath: "$ cd projects/",
@@ -345,6 +359,8 @@ const en: Ui = {
     redKey: "red",
     blueKey: "blue",
     skipKey: "skip (blue theme)",
+    langLabel: "ES",
+    langAria: "Leer esta página en español",
   },
   notFound: {
     srTitle: "Page not found (error 404)",

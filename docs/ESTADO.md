@@ -15,6 +15,8 @@ La web tiene la estructura completa de una página con diseño ASCII art y termi
 - **Inglés:** rutas `/en` y `/en/projects/<id>` (español sigue en `/` y `/proyectos/<id>`). `src/i18n/` (idiomas, rutas y diccionario de interfaz), `src/data/profile.ts` y `src/data/projects.ts` con texto por idioma (`profileText`, `getProjects(lang)`). `HomePage.astro` y `ProjectPage.astro` sirven las dos lenguas. Selector `ES`/`EN` en la cabecera (lleva a la página equivalente), `hreflang`, sitemap con alternates.
 - **CV:** `public/cv/manuel-casinos-perez.pdf` (ES) y `manuel-casinos-perez-english.pdf` (EN). El de la versión actual es el que se previsualiza, se descarga y abre la terminal; el otro es un botón extra.
 - Textos con palabras clave y fórmula X-Y-Z, solo con cifras del CV.
+- **Proyectos interactivos:** filtro por tecnología y bloque desplegable (alcance y aportación) en cada parada de `ProjectRoute.astro`/`ProjectEntry.astro`. Selector de idioma también en `MatrixIntro.astro`. «Sobre mí» con 4 párrafos (resultados, cómo trabajo, cómo aprendo).
+- Rendimiento (PR #83): LCP móvil 1,7-1,9 s y Buenas prácticas 100 sobre el build; el TBT varía entre pasadas (10-250 ms).
 
 **Cambio del 9 nov:** `public/favicon.svg`, `public/favicon.ico` y `public/apple-touch-icon.png` comparten un retrato vectorial de Neo simplificado para leerse a 16 px. El layout ya enlazaba los tres archivos, así que no necesitó cambios.
 

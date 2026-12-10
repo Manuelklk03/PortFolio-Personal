@@ -123,7 +123,7 @@ const ogImage = image ? `${siteUrl}${image}` : `${siteUrl}/og-default.jpg`;
       <slot />
     </main>
     <Footer lang={lang} />
-    <MatrixIntro lang={lang} />
+    <MatrixIntro lang={lang} paths={paths} />
     <script>
       import { initLenis } from "@/scripts/lenis";
       import { initAsciiField } from "@/scripts/ascii-field";
