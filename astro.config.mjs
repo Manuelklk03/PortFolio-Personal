@@ -9,6 +9,8 @@ export default defineConfig({
   site: "https://manuelcasinos.es",
   // Sin barra final, igual que `trailingSlash: false` de vercel.json: una sola URL por página.
   trailingSlash: "never",
+  // El CSS (≈10 kB comprimido) va dentro del HTML: así no bloquea el primer pintado con una petición extra.
+  build: { inlineStylesheets: "always" },
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
   // Astro descarga estas fuentes al compilar y las sirve desde la propia web.
