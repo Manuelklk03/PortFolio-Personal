@@ -1,0 +1,46 @@
+---
+// Recorrido de proyectos: una línea vertical que une los proyectos en orden y se va
+// rellenando de color al bajar por la página. Cada hijo es un <li> (ProjectEntry).
+---
+
+<div data-route class="relative" style="--route: 0">
+  <!-- Línea de fondo y tramo ya recorrido; son adorno, no contenido. -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute top-2 bottom-2 left-[7px] w-px bg-border"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute top-2 left-[7px] w-px bg-accent shadow-[0_0_8px_var(--color-accent)]"
+    style="height: calc((100% - 1rem) * var(--route))"
+  ></span>
+  <ol class="relative space-y-14 sm:space-y-20">
+    <slot />
+  </ol>
+</div>
+
+<script>
+  const route = document.querySelector<HTMLElement>("[data-route]");
+
+  if (route) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const { top, height } = route.getBoundingClientRect();
+      // El tramo llega hasta un punto a ~60 % de la altura de la ventana.
+      const progress = (window.innerHeight * 0.6 - top) / height;
+      route.style.setProperty(
+        "--route",
+        Math.min(1, Math.max(0, progress)).toFixed(3),
+      );
+    };
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+</script>

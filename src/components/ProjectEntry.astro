@@ -1,6 +1,7 @@
 ---
-// Un proyecto como bloque grande: visual a un lado (captura o firma ASCII) y a otro el texto,
-// el stack y dos acciones («Más detalle» como principal y la salida externa como secundaria). Los bloques alternan de lado. El detalle vive en /proyectos/<id>.
+// Un proyecto como parada del recorrido: marcador sobre la línea, fechas y tipo, y debajo el bloque con
+// la visual (captura o firma ASCII), el texto, el stack y dos acciones («Más detalle» como principal y
+// la salida externa como secundaria). El detalle vive en /proyectos/<id>.
 import type { Project } from "@/data/projects";
 import { blockLetters } from "@/lib/ascii-art";
 import { getTechIcon } from "@/lib/tech-icons";
@@ -8,17 +9,15 @@ import { statusLabel, statusColor } from "@/lib/project-status";
 
 interface Props {
   project: Project;
-  // Posición en la lista: los impares invierten el orden en pantallas anchas.
-  index: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 
-// Los "permisos" dan una pista visual del estado, como en una terminal.
-const permissions: Record<Project["status"], string> = {
-  completed: "drwxr-xr-x",
-  "in-progress": "drwxr-x---",
-  planned: "d---------",
+// Marcador en la línea según el estado: completo, a medias o por empezar.
+const marker: Record<Project["status"], string> = {
+  completed: "●",
+  "in-progress": "◐",
+  planned: "○",
 };
 
 const signature = blockLetters(project.monogram);
@@ -30,106 +29,115 @@ const external = project.demo
   : project.repo
     ? { href: project.repo, label: "Ver código" }
     : null;
-const reversed = index % 2 === 1;
 ---
 
-<li data-reveal>
-  <article
-    class="grid items-center gap-6 lg:grid-cols-2 lg:gap-12"
-    aria-labelledby={`project-${project.id}`}
+<li data-reveal class="relative pl-9 sm:pl-12">
+  <span
+    aria-hidden="true"
+    class:list={[
+      "absolute top-0 left-0 grid size-[15px] place-items-center bg-background font-mono text-[15px] leading-none",
+      statusColor[project.status],
+    ]}
   >
-    <!-- Visual: no añade nada que el texto no diga, así que queda fuera del orden de lectura. -->
-    <a
-      href={detailUrl}
-      tabindex="-1"
-      aria-hidden="true"
-      class:list={[
-        "group flex aspect-[4/3] items-center justify-center overflow-hidden border border-border bg-surface/60 transition-colors hover:border-accent/70",
-        reversed && "lg:order-last",
-      ]}
+    {marker[project.status]}
+  </span>
+
+  <article aria-labelledby={`project-${project.id}`}>
+    <p
+      class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs text-muted"
     >
-      {
-        project.image ? (
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            class="h-full w-full object-cover object-top"
-          />
-        ) : (
-          <pre
-            class="font-mono text-[clamp(10px,2.2vw,18px)] leading-none text-accent-2 transition-colors select-none group-hover:text-accent"
-          >{signature}</pre>
-        )
-      }
-    </a>
+      {project.period && <span class="text-foreground">{project.period}</span>}
+      <span>{project.kind}</span>
+      <span class={statusColor[project.status]}>
+        [{statusLabel[project.status]}]
+      </span>
+    </p>
 
-    <div data-scramble-trigger class="min-w-0 font-mono">
-      <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
-        <span aria-hidden="true" class="text-muted">
-          {permissions[project.status]}
-        </span>
-        <span class={statusColor[project.status]}>
-          [{statusLabel[project.status]}]
-        </span>
-      </p>
-      <h3
-        id={`project-${project.id}`}
-        class="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+    <div class="mt-4 grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+      <!-- Visual: no añade nada que el texto no diga, así que queda fuera del orden de lectura. -->
+      <a
+        href={detailUrl}
+        tabindex="-1"
+        aria-hidden="true"
+        class="group flex aspect-[16/10] items-center justify-center overflow-hidden border border-border bg-surface/60 transition-colors hover:border-accent/70"
       >
-        <span class="sr-only">{project.title}</span>
-        <span aria-hidden="true" data-scramble>{project.title}</span>
-      </h3>
-      <p class="mt-4 max-w-xl font-sans text-base leading-relaxed text-muted">
-        {project.description}
-      </p>
-
-      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
         {
-          project.technologies.map((tech) => {
-            const icon = getTechIcon(tech);
-            return (
-              <li class="inline-flex items-center gap-2 border border-border px-2.5 py-1 text-xs text-muted">
-                {icon.kind === "path" && (
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    class="size-3.5"
-                  >
-                    <path d={icon.path} />
-                  </svg>
-                )}
-                {tech}
-              </li>
-            );
-          })
-        }
-      </ul>
-
-      <div class="mt-7 flex flex-wrap gap-3 text-sm">
-        <a
-          href={detailUrl}
-          class="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 font-medium text-background transition hover:bg-foreground sm:min-h-0"
-        >
-          Más detalle
-          <span aria-hidden="true">→</span>
-          <span class="sr-only">de {project.title}</span>
-        </a>
-        {
-          external && (
-            <a
-              href={external.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="term-select inline-flex min-h-11 items-center gap-2 border border-accent/50 px-5 py-2 text-accent sm:min-h-0"
-            >
-              {external.label}
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only">de {project.title} (pestaña nueva)</span>
-            </a>
+          project.image ? (
+            <img
+              src={project.image}
+              alt=""
+              width="1200"
+              height="750"
+              loading="lazy"
+              class="h-full w-full object-cover object-top"
+            />
+          ) : (
+            <pre
+              class="font-mono text-[clamp(10px,2.2vw,18px)] leading-none text-accent-2 transition-colors select-none group-hover:text-accent"
+            >{signature}</pre>
           )
         }
+      </a>
+
+      <div data-scramble-trigger class="min-w-0 font-mono">
+        <h3
+          id={`project-${project.id}`}
+          class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+        >
+          <span class="sr-only">{project.title}</span>
+          <span aria-hidden="true" data-scramble>{project.title}</span>
+        </h3>
+        <p class="mt-4 max-w-xl font-sans text-base leading-relaxed text-muted">
+          {project.description}
+        </p>
+
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
+          {
+            project.technologies.map((tech) => {
+              const icon = getTechIcon(tech);
+              return (
+                <li class="inline-flex items-center gap-2 border border-border px-2.5 py-1 text-xs text-muted">
+                  {icon.kind === "path" && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      class="size-3.5"
+                    >
+                      <path d={icon.path} />
+                    </svg>
+                  )}
+                  {tech}
+                </li>
+              );
+            })
+          }
+        </ul>
+
+        <div class="mt-7 flex flex-wrap gap-3 text-sm">
+          <a
+            href={detailUrl}
+            class="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 font-medium text-background transition hover:bg-foreground sm:min-h-0"
+          >
+            Más detalle
+            <span aria-hidden="true">→</span>
+            <span class="sr-only">de {project.title}</span>
+          </a>
+          {
+            external && (
+              <a
+                href={external.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="term-select inline-flex min-h-11 items-center gap-2 border border-accent/50 px-5 py-2 text-accent sm:min-h-0"
+              >
+                {external.label}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">de {project.title} (pestaña nueva)</span>
+              </a>
+            )
+          }
+        </div>
       </div>
     </div>
   </article>
