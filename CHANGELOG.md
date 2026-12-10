@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Corregido
+
+- 2026-12-10: la pantalla de Morfeo cabe entera en portátiles (el tamaño de la imagen depende de la altura de la ventana) y, al elegir píldora, la página aparece desde el inicio: la rueda sobre el diálogo ya no desplaza la página de detrás (Lenis).
+
 ## [1.0.1] - 2026-11-09
 
 ### Corregido

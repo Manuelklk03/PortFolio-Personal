@@ -13,6 +13,7 @@ const PILLS = {
   data-matrix-dialog
   aria-labelledby="matrix-title"
   tabindex="-1"
+  data-lenis-prevent
   class="fixed inset-0 z-50 outline-none m-0 h-full max-h-none w-full max-w-none overflow-y-auto border-none bg-[#020402] p-4 backdrop:bg-black open:flex open:flex-col open:items-center"
 >
   <!-- Lluvia de código de Matrix detrás de Morfeo -->
@@ -22,7 +23,7 @@ const PILLS = {
     class="pointer-events-none fixed inset-0 h-full w-full opacity-60"></canvas>
 
   <div
-    class="relative mx-auto my-auto flex w-full max-w-3xl flex-col items-center border border-[#1f3a24] bg-black/70 p-4 font-mono backdrop-blur-sm sm:p-8"
+    class="relative mx-auto my-auto flex w-full max-w-3xl flex-col items-center border border-[#1f3a24] bg-black/70 p-4 font-mono backdrop-blur-sm sm:p-6"
   >
     <div
       class="mb-4 flex w-full items-center justify-between border-b border-[#1f3a24] pb-3 text-xs text-[#7fbf8a]"
@@ -47,7 +48,7 @@ const PILLS = {
     <!-- Morfeo con una píldora en cada mano: caen a las palmas al abrir y flotan -->
     <div
       data-pill-stage
-      class="relative my-3 w-full max-w-[17rem] select-none sm:max-w-[21rem]"
+      class="relative my-2 w-[max(11rem,min(17rem,calc((100svh-30rem)*0.813)))] select-none sm:w-[max(11rem,min(21rem,calc((100svh-23rem)*0.813)))]"
     >
       <img
         src="/intro/morpheus.webp"
@@ -193,6 +194,8 @@ const PILLS = {
       rain.stop();
       dialog.close();
       document.body.classList.remove("overflow-hidden");
+      // La página siempre se muestra desde el inicio, aunque se hubiera desplazado detrás.
+      window.scrollTo(0, 0);
       markIntroDone();
     };
 
@@ -208,6 +211,7 @@ const PILLS = {
       stage.classList.add("is-dropping");
       dialog.showModal();
       document.body.classList.add("overflow-hidden");
+      window.scrollTo(0, 0);
       rain = startRain(canvas);
       // El foco empieza en el propio diálogo, no en una píldora: así ninguna aparece ya
       // seleccionada al entrar. Con teclado, Tab recorre «omitir» y las dos píldoras.
