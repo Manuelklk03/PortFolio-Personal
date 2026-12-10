@@ -6,6 +6,15 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Añadido
+
+- 2026-12-11: los proyectos forman un recorrido: una línea vertical con una parada por proyecto (fechas, tipo y estado) que se rellena al bajar. Entran PulseWatch y PartePro como proyectos en diseño, y el orden pasa a ser cronológico.
+
+### Cambiado
+
+- 2026-12-11: el nudo 3D del inicio se ve más (más opacidad y menos máscara en el borde izquierdo) en los tres temas.
+- 2026-12-11: portadas nuevas de Digital Fit y ValveDex; ValveDex incluye Three.js en su stack. El estado «planificado» pasa a llamarse «en diseño».
+
 ### Corregido
 
 - 2026-12-10: la pantalla de Morfeo cabe entera en portátiles (el tamaño de la imagen depende de la altura de la ventana) y, al elegir píldora, la página aparece desde el inicio: la rueda sobre el diálogo ya no desplaza la página de detrás (Lenis).

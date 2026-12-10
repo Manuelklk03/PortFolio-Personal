@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
+import ProjectRoute from "../components/ProjectRoute.astro";
 import Cursor from "../components/Cursor.astro";
 import CvPreview from "../components/CvPreview.astro";
 import Terminal from "../components/Terminal.astro";
@@ -47,7 +48,7 @@ const swatches = [
 const statusText = {
   completed: "completado",
   "in-progress": "en desarrollo",
-  planned: "planificado",
+  planned: "en diseño",
 } as const;
 // Datos estructurados de la home: página de perfil de Manuel (src/lib/schema.ts).
 const personLd = profilePageSchema(Astro.site);
@@ -228,12 +229,12 @@ const contactLinks = [
     </div>
   </Section>
 
-  <Section id="proyectos" title="Proyectos" command="ls -l">
-    <ul class="space-y-14 sm:space-y-20">
-      {projects.map((project, index) => (
-        <ProjectEntry project={project} index={index} />
+  <Section id="proyectos" title="Proyectos" command="git log --graph">
+    <ProjectRoute>
+      {projects.map((project) => (
+        <ProjectEntry project={project} />
       ))}
-    </ul>
+    </ProjectRoute>
   </Section>
 
   {profile.cvUrl && (

@@ -4,7 +4,7 @@ import type { Project } from "@/data/projects";
 export const statusLabel: Record<Project["status"], string> = {
   completed: "completado",
   "in-progress": "en desarrollo",
-  planned: "planificado",
+  planned: "en diseño",
 };
 
 export const statusColor: Record<Project["status"], string> = {
