@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Cambiado
+
+- 2026-12-11: rendimiento: la intro de Morfeo se abre de inmediato (la lluvia de código arranca 250 ms después), el CSS va dentro del HTML para no bloquear el primer pintado, las imágenes y el CV llevan caché en `vercel.json`, y el retrato de «Sobre mí» no se deforma (`object-cover`). Lighthouse móvil sobre el build: LCP 2,0 → 1,7-1,9 s y Buenas prácticas 96 → 100.
+
 ### Añadido
 
 - 2026-12-11: el portfolio está disponible en inglés en `/en` (y `/en/projects/<id>`), con selector de idioma en la cabecera, enlaces `hreflang`, sitemap con las dos versiones, terminal, intro de Morfeo y datos estructurados traducidos. Los textos de interfaz están en `src/i18n/ui.ts` y los de perfil y proyectos en `src/data`.

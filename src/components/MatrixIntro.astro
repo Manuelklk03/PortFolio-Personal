@@ -219,7 +219,10 @@ const PILLS = {
       dialog.showModal();
       document.body.classList.add("overflow-hidden");
       window.scrollTo(0, 0);
-      rain = startRain(canvas);
+      // La lluvia arranca un instante después para no competir con el primer pintado (TBT).
+      window.setTimeout(() => {
+        if (dialog.open) rain = startRain(canvas);
+      }, 250);
       // El foco empieza en el propio diálogo, no en una píldora: así ninguna aparece ya
       // seleccionada al entrar. Con teclado, Tab recorre «omitir» y las dos píldoras.
       dialog.focus();
@@ -287,7 +290,8 @@ const PILLS = {
     });
 
     // Se abre solo si todavía no se ha elegido ninguna píldora.
-    if (!getSavedTheme()) setTimeout(open, 400);
+    // Se abre de inmediato: con retraso, Morfeo (lo más grande de la primera pantalla) tardaba en pintarse.
+    if (!getSavedTheme()) open();
 
     window.addEventListener("open-matrix-pill", open);
   }
