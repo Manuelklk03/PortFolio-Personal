@@ -1,4 +1,11 @@
 ---
+import { getUi, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = getUi(Astro.props.lang);
 // Diálogo de entrada: Morfeo ofrece la píldora roja (tema Matrix) o la azul (Abyss + Jade).
 // Hasta que se elige, la web se ve en modo neutro. El estarcido de Morfeo lo generó Codex para Manuel
 // (public/intro/morpheus.webp, con el negro convertido en transparencia para que se vea la lluvia).
@@ -34,15 +41,15 @@ const PILLS = {
         data-pill-skip
         class="px-2 py-0.5 text-xs text-[#7fbf8a] hover:bg-[#d6ffe0] hover:text-black focus-visible:bg-[#d6ffe0] focus-visible:text-black"
       >
-        [ omitir · Esc ]
+        {t.intro.skip}
       </button>
     </div>
 
     <h2 id="matrix-title" class="max-w-xl text-center text-sm text-[#d6ffe0] sm:text-base">
-      «Esta es tu última oportunidad. Después de esto, no hay vuelta atrás.»
+      {t.intro.quote}
     </h2>
     <p class="mt-1 text-center text-xs text-[#7fbf8a] sm:text-xs">
-      Elige una píldora para decidir cómo ves este portfolio.
+      {t.intro.choose}
     </p>
 
     <!-- Morfeo con una píldora en cada mano: caen a las palmas al abrir y flotan -->
@@ -52,7 +59,7 @@ const PILLS = {
     >
       <img
         src="/intro/morpheus.webp"
-        alt="Morfeo tendiendo las manos con una píldora roja y otra azul"
+        alt={t.intro.morpheusAlt}
         width="640"
         height="787"
         fetchpriority="high"
@@ -94,8 +101,8 @@ const PILLS = {
       >
         <span class="pill pill--red shrink-0 text-[13px]" aria-hidden="true"></span>
         <span>
-          <span class="block font-bold tracking-wider text-red-300">píldora roja</span>
-          <span class="block text-xs text-red-200/70">entra en la madriguera · la web en verde fósforo (Matrix)</span>
+          <span class="block font-bold tracking-wider text-red-300">{t.intro.red}</span>
+          <span class="block text-xs text-red-200/70">{t.intro.redText}</span>
         </span>
       </button>
       <button
@@ -105,16 +112,16 @@ const PILLS = {
       >
         <span class="pill pill--blue shrink-0 text-[13px]" aria-hidden="true"></span>
         <span>
-          <span class="block font-bold tracking-wider text-sky-300">píldora azul</span>
-          <span class="block text-xs text-sky-200/70">despierta en tu cama · la web en azul abismo y jade</span>
+          <span class="block font-bold tracking-wider text-sky-300">{t.intro.blue}</span>
+          <span class="block text-xs text-sky-200/70">{t.intro.blueText}</span>
         </span>
       </button>
     </div>
 
     <p class="mt-5 text-center text-xs text-[#7fbf8a]">
-      <kbd class="border border-[#1f3a24] px-1">R</kbd> roja ·
-      <kbd class="border border-[#1f3a24] px-1">A</kbd> azul ·
-      <kbd class="border border-[#1f3a24] px-1">Esc</kbd> omitir (tema azul)
+      <kbd class="border border-[#1f3a24] px-1">R</kbd> {t.intro.redKey} ·
+      <kbd class="border border-[#1f3a24] px-1">A</kbd> {t.intro.blueKey} ·
+      <kbd class="border border-[#1f3a24] px-1">Esc</kbd> {t.intro.skipKey}
     </p>
   </div>
   <div data-pill-flash aria-hidden="true" class="pill-flash"></div>

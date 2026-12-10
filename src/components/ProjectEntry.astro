@@ -5,13 +5,16 @@
 import type { Project } from "@/data/projects";
 import { blockLetters } from "@/lib/ascii-art";
 import { getTechIcon } from "@/lib/tech-icons";
-import { statusLabel, statusColor } from "@/lib/project-status";
+import { statusColor } from "@/lib/project-status";
+import { format, getUi, projectPath, type Lang } from "@/i18n";
 
 interface Props {
+  lang: Lang;
   project: Project;
 }
 
-const { project } = Astro.props;
+const { lang, project } = Astro.props;
+const t = getUi(lang).project;
 
 // Marcador en la línea según el estado: completo, a medias o por empezar.
 const marker: Record<Project["status"], string> = {
@@ -21,13 +24,13 @@ const marker: Record<Project["status"], string> = {
 };
 
 const signature = blockLetters(project.monogram);
-const detailUrl = `/proyectos/${project.id}`;
+const detailUrl = projectPath(lang, project.id);
 
 // Salida externa: la web si existe; si no, el código.
 const external = project.demo
-  ? { href: project.demo, label: "Abrir web" }
+  ? { href: project.demo, label: t.openWeb }
   : project.repo
-    ? { href: project.repo, label: "Ver código" }
+    ? { href: project.repo, label: t.viewCode }
     : null;
 ---
 
@@ -49,7 +52,7 @@ const external = project.demo
       {project.period && <span class="text-foreground">{project.period}</span>}
       <span>{project.kind}</span>
       <span class={statusColor[project.status]}>
-        [{statusLabel[project.status]}]
+        [{t.status[project.status]}]
       </span>
     </p>
 
@@ -91,7 +94,7 @@ const external = project.demo
           {project.description}
         </p>
 
-        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.techAria}>
           {
             project.technologies.map((tech) => {
               const icon = getTechIcon(tech);
@@ -119,9 +122,9 @@ const external = project.demo
             href={detailUrl}
             class="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 font-medium text-background transition hover:bg-foreground sm:min-h-0"
           >
-            Más detalle
+            {t.detail}
             <span aria-hidden="true">→</span>
-            <span class="sr-only">de {project.title}</span>
+            <span class="sr-only">{format(t.ofProject, { title: project.title })}</span>
           </a>
           {
             external && (
@@ -133,7 +136,7 @@ const external = project.demo
               >
                 {external.label}
                 <span aria-hidden="true">↗</span>
-                <span class="sr-only">de {project.title} (pestaña nueva)</span>
+                <span class="sr-only">{format(t.newTab, { title: project.title })}</span>
               </a>
             )
           }

@@ -1,9 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getUi } from "../i18n";
+
+const t = getUi("es");
 ---
 
 <Layout
-  title="Página no encontrada · Manuel Casinos Pérez"
+  title={t.meta.notFoundTitle}
   description="La página que buscas no existe o se ha movido."
   image="/og-default.jpg"
   url="/404"
@@ -11,12 +14,17 @@ import Layout from "../layouts/Layout.astro";
 >
   <section class="mx-auto max-w-5xl px-4 py-32 font-mono">
     <h1 class="text-2xl sm:text-3xl">
-      <span class="sr-only">Página no encontrada (error 404)</span>
+      <span class="sr-only">{t.notFound.srTitle}</span>
       <!-- prettier-ignore -->
-      <span aria-hidden="true"><span class="text-accent">~</span> <span class="text-muted">$</span> cd <span class="text-accent-2">esta-página</span></span>
+      <span aria-hidden="true"><span class="text-accent">~</span> <span class="text-muted">$</span> cd <span class="text-accent-2">{t.notFound.dir}</span></span>
     </h1>
     <p class="mt-4 text-muted">
-      bash: cd: esta-página: no existe el archivo o directorio (404)
+      {t.notFound.message}
+    </p>
+    <p class="mt-2 text-sm text-muted">
+      <a href="/en" hreflang="en" lang="en" class="term-select -mx-1 px-1 text-accent">
+        {t.notFound.english}
+      </a>
     </p>
     <div class="mt-10 flex flex-wrap gap-3 text-sm">
       <a
@@ -29,7 +37,7 @@ import Layout from "../layouts/Layout.astro";
         href="/#proyectos"
         class="term-select inline-flex items-center gap-2 border border-border px-5 py-3 text-foreground"
       >
-        <span aria-hidden="true">$</span> ls proyectos
+        <span aria-hidden="true">$</span> {t.notFound.projects}
       </a>
     </div>
   </section>

@@ -1,18 +1,19 @@
 // Datos estructurados (schema.org) para buscadores. Solo hechos ya publicados en la web:
 // no se añaden fechas, métricas ni valoraciones. La URL base sale de `site` (astro.config.mjs).
-import { profile } from "@/data/profile";
+import { profile, profileText } from "@/data/profile";
 import { techStack } from "@/data/tech";
 import type { Project } from "@/data/projects";
+import { getUi, homePath, projectPath, type Lang } from "@/i18n";
 
 const url = (path: string, site: URL | undefined) =>
   site ? new URL(path, site).href : undefined;
 
-export function personSchema(site: URL | undefined) {
+export function personSchema(site: URL | undefined, lang: Lang) {
   return {
     "@type": "Person",
     name: profile.name,
-    jobTitle: "Desarrollador web",
-    url: url("/", site),
+    jobTitle: profileText[lang].role,
+    url: url(homePath(lang), site),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Valencia",
@@ -24,25 +25,32 @@ export function personSchema(site: URL | undefined) {
 }
 
 // Home: una página de perfil cuya entidad principal es la persona.
-export function profilePageSchema(site: URL | undefined) {
+export function profilePageSchema(site: URL | undefined, lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    mainEntity: personSchema(site),
+    inLanguage: lang,
+    mainEntity: personSchema(site, lang),
   };
 }
 
 // Página de proyecto: migas de pan y el proyecto (código si hay repositorio, obra si no).
-export function projectSchema(project: Project, site: URL | undefined) {
-  const pageUrl = url(`/proyectos/${project.id}`, site);
+export function projectSchema(
+  project: Project,
+  site: URL | undefined,
+  lang: Lang,
+) {
+  const t = getUi(lang);
+  const pageUrl = url(projectPath(lang, project.id), site);
   const author = {
     "@type": "Person",
     name: profile.name,
-    url: url("/", site),
+    url: url(homePath(lang), site),
   };
   const shared = {
     name: project.title,
     description: project.description,
+    inLanguage: lang,
     url: pageUrl,
     keywords: project.technologies.join(", "),
     author,
@@ -54,12 +62,17 @@ export function projectSchema(project: Project, site: URL | undefined) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: url("/", site) },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: t.nav.homeAria.split(",")[0],
+            item: url(homePath(lang), site),
+          },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Proyectos",
-            item: url("/#proyectos", site),
+            name: t.nav.projects,
+            item: url(homePath(lang, t.ids.projects), site),
           },
           { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
         ],

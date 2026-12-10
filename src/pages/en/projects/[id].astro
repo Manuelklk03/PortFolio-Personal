@@ -1,0 +1,21 @@
+---
+import ProjectPage from "../../../components/ProjectPage.astro";
+import { getProjects } from "@/data/projects";
+
+// Cada página recibe también el proyecto anterior y el siguiente (circular).
+export function getStaticPaths() {
+  const projects = getProjects("en");
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      previous: projects[(index - 1 + projects.length) % projects.length],
+      next: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, previous, next } = Astro.props;
+---
+
+<ProjectPage lang="en" project={project} previous={previous} next={next} />

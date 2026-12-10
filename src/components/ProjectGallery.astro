@@ -3,13 +3,16 @@
 // Funciona sin JavaScript (se desliza con el dedo, el ratón o el teclado); el script solo
 // añade los botones anterior/siguiente y el contador. No se pinta si el proyecto no tiene capturas.
 import type { ProjectImage } from "@/data/projects";
+import { format, getUi, type Lang } from "@/i18n";
 
 interface Props {
+  lang: Lang;
   title: string;
   images: ProjectImage[];
 }
 
-const { title, images } = Astro.props;
+const { lang, title, images } = Astro.props;
+const t = getUi(lang).gallery;
 ---
 
 {
@@ -17,13 +20,13 @@ const { title, images } = Astro.props;
     <section
       data-gallery
       data-reveal
-      aria-roledescription="carrusel"
+      aria-roledescription={t.carousel}
       aria-labelledby="gallery-title"
       class="mt-12"
     >
       <div class="flex items-end justify-between gap-4">
         <h2 id="gallery-title" class="text-sm text-accent-2">
-          $ ls capturas/
+          {t.heading}
         </h2>
         <div class="flex items-center gap-2 text-sm" hidden data-gallery-controls>
           <span class="text-muted" aria-live="polite" data-gallery-count />
@@ -33,7 +36,7 @@ const { title, images } = Astro.props;
             class="term-select inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-accent disabled:opacity-40 sm:min-h-9 sm:min-w-9"
           >
             <span aria-hidden="true">←</span>
-            <span class="sr-only">Captura anterior de {title}</span>
+            <span class="sr-only">{format(t.prev, { title })}</span>
           </button>
           <button
             type="button"
@@ -41,7 +44,7 @@ const { title, images } = Astro.props;
             class="term-select inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-accent disabled:opacity-40 sm:min-h-9 sm:min-w-9"
           >
             <span aria-hidden="true">→</span>
-            <span class="sr-only">Captura siguiente de {title}</span>
+            <span class="sr-only">{format(t.next, { title })}</span>
           </button>
         </div>
       </div>
@@ -49,14 +52,14 @@ const { title, images } = Astro.props;
       <ul
         data-gallery-track
         tabindex="0"
-        aria-label={`Capturas de ${title}`}
+        aria-label={format(t.aria, { title })}
         class="gallery-track mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto"
       >
         {images.map((image, index) => (
           <li
             class="w-[92%] shrink-0 snap-center sm:w-[85%]"
-            aria-roledescription="diapositiva"
-            aria-label={`${index + 1} de ${images.length}`}
+            aria-roledescription={t.slide}
+            aria-label={format(t.slideLabel, { n: index + 1, total: images.length })}
           >
             <a
               href={image.src}
@@ -73,7 +76,7 @@ const { title, images } = Astro.props;
                 decoding="async"
                 class="aspect-[16/10] w-full object-cover object-top"
               />
-              <span class="sr-only">(abre la captura a tamaño completo en otra pestaña)</span>
+              <span class="sr-only">{t.openFull}</span>
             </a>
           </li>
         ))}
