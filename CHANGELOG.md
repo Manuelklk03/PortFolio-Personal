@@ -6,6 +6,15 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Añadido
+
+- 2026-12-11: el recorrido de proyectos es interactivo: filtro por tecnología (con aviso «Mostrando N de M» para lectores de pantalla y las tecnologías activas resaltadas en cada tarjeta) y, en cada proyecto, un bloque desplegable con el alcance y mi aportación (HTML nativo `<details>`, funciona con teclado).
+- 2026-12-11: selector de idioma ES/EN también en la pantalla de píldoras de Morfeo.
+
+### Cambiado
+
+- 2026-12-11: «Sobre mí» reescrito (ES y EN) con resultados en formato X-Y-Z, palabras clave para selección de personal, cómo trabajo (pull requests, README, GitHub Actions, SonarQube Cloud, Docker) y cómo aprendo («me gusta entender cómo funciona lo que construyo»).
+
 ### Cambiado
 
 - 2026-12-11: rendimiento: la intro de Morfeo se abre de inmediato (la lluvia de código arranca 250 ms después), el CSS va dentro del HTML para no bloquear el primer pintado, las imágenes y el CV llevan caché en `vercel.json`, y el retrato de «Sobre mí» no se deforma (`object-cover`). Lighthouse móvil sobre el build: LCP 2,0 → 1,7-1,9 s y Buenas prácticas 96 → 100.

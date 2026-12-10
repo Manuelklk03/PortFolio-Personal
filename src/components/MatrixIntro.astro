@@ -1,11 +1,16 @@
 ---
-import { getUi, type Lang } from "../i18n";
+import { getUi, homePath, otherLang, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
+  // Ruta de la página en cada idioma, para el selector.
+  paths?: Partial<Record<Lang, string>>;
 }
 
-const t = getUi(Astro.props.lang);
+const { lang, paths } = Astro.props;
+const t = getUi(lang);
+const other = otherLang(lang);
+const otherHref = paths?.[other] ?? homePath(other);
 // Diálogo de entrada: Morfeo ofrece la píldora roja (tema Matrix) o la azul (Abyss + Jade).
 // Hasta que se elige, la web se ve en modo neutro. El estarcido de Morfeo lo generó Codex para Manuel
 // (public/intro/morpheus.webp, con el negro convertido en transparencia para que se vea la lluvia).
@@ -36,6 +41,15 @@ const PILLS = {
       class="mb-4 flex w-full items-center justify-between border-b border-[#1f3a24] pb-3 text-xs text-[#7fbf8a]"
     >
       <span>morpheus@matrix:~$ ./choose_pill.sh</span>
+      <a
+        href={otherHref}
+        hreflang={other}
+        lang={other}
+        aria-label={t.intro.langAria}
+        class="ml-auto mr-2 border border-[#1f3a24] px-2 py-0.5 text-xs text-[#7fbf8a] hover:bg-[#d6ffe0] hover:text-black focus-visible:bg-[#d6ffe0] focus-visible:text-black"
+      >
+        {t.intro.langLabel}
+      </a>
       <button
         type="button"
         data-pill-skip

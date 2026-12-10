@@ -1,28 +1,74 @@
 ---
-// Recorrido de proyectos: una línea vertical que une los proyectos en orden y se va
-// rellenando de color al bajar por la página. Cada hijo es un <li> (ProjectEntry).
+// Recorrido de proyectos: una barra para filtrar por tecnología y una línea vertical que une los
+// proyectos en orden y se va rellenando de color al bajar. Cada hijo es un <li> (ProjectEntry).
+import { getUi, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+  // Tecnologías de todos los proyectos, para los botones del filtro.
+  technologies: string[];
+  total: number;
+}
+
+const { lang, technologies, total } = Astro.props;
+const t = getUi(lang).project.filter;
 ---
 
-<div data-route class="relative" style="--route: 0">
-  <!-- Línea de fondo y tramo ya recorrido; son adorno, no contenido. -->
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute top-2 bottom-2 left-[7px] w-px bg-border"
-  ></span>
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute top-2 left-[7px] w-px bg-accent shadow-[0_0_8px_var(--color-accent)]"
-    style="height: calc((100% - 1rem) * var(--route))"
-  ></span>
-  <ol class="relative space-y-14 sm:space-y-20">
-    <slot />
-  </ol>
+<div data-route-root data-showing={t.showing} data-total={total}>
+  <!-- Filtro: sin JavaScript se ven todos los proyectos y la barra no se muestra. -->
+  <div data-route-filter hidden class="mb-10 font-mono text-sm">
+    <p class="text-xs text-muted">{t.label}</p>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      <li>
+        <button
+          type="button"
+          data-tech=""
+          aria-pressed="true"
+          class="term-select min-h-11 border border-border px-3 py-1 text-xs text-muted aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background sm:min-h-0"
+        >
+          {t.all}
+        </button>
+      </li>
+      {
+        technologies.map((tech) => (
+          <li>
+            <button
+              type="button"
+              data-tech={tech}
+              aria-pressed="false"
+              class="term-select min-h-11 border border-border px-3 py-1 text-xs text-muted aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background sm:min-h-0"
+            >
+              {tech}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p data-route-status role="status" class="mt-3 min-h-5 text-xs text-muted"></p>
+  </div>
+
+  <div data-route class="relative" style="--route: 0">
+    <!-- Línea de fondo y tramo ya recorrido; son adorno, no contenido. -->
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-2 bottom-2 left-[7px] w-px bg-border"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-2 left-[7px] w-px bg-accent shadow-[0_0_8px_var(--color-accent)]"
+      style="height: calc((100% - 1rem) * var(--route))"
+    ></span>
+    <ol class="relative space-y-14 sm:space-y-20">
+      <slot />
+    </ol>
+  </div>
 </div>
 
 <script>
-  const route = document.querySelector<HTMLElement>("[data-route]");
+  const root = document.querySelector<HTMLElement>("[data-route-root]");
+  const route = root?.querySelector<HTMLElement>("[data-route]");
 
-  if (route) {
+  if (root && route) {
     let queued = false;
     const update = () => {
       queued = false;
@@ -42,5 +88,45 @@
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     update();
+
+    // Filtro por tecnología: un botón activo a la vez; pulsarlo de nuevo vuelve a mostrar todos.
+    const filter = root.querySelector<HTMLElement>("[data-route-filter]");
+    const status = root.querySelector<HTMLElement>("[data-route-status]");
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-tech]")];
+    const items = [...root.querySelectorAll<HTMLElement>("[data-project]")];
+
+    if (filter && status) {
+      filter.hidden = false;
+      let active = "";
+
+      const apply = (tech: string) => {
+        active = tech;
+        chips.forEach((chip) =>
+          chip.setAttribute("aria-pressed", String((chip.dataset.tech ?? "") === active)),
+        );
+        let shown = 0;
+        items.forEach((item) => {
+          const match = !active || (item.dataset.techs ?? "").split("|").includes(active);
+          item.hidden = !match;
+          if (match) shown += 1;
+          item.querySelectorAll<HTMLElement>("[data-tech-tag]").forEach((tag) => {
+            tag.toggleAttribute("data-active", Boolean(active) && tag.dataset.techTag === active);
+          });
+        });
+        status.textContent = active
+          ? (root.dataset.showing ?? "")
+              .replace("{n}", String(shown))
+              .replace("{total}", root.dataset.total ?? "")
+          : "";
+        schedule();
+      };
+
+      chips.forEach((chip) =>
+        chip.addEventListener("click", () => {
+          const tech = chip.dataset.tech ?? "";
+          apply(tech === active ? "" : tech);
+        }),
+      );
+    }
   }
 </script>

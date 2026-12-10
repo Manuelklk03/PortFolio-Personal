@@ -34,7 +34,12 @@ const external = project.demo
     : null;
 ---
 
-<li data-reveal class="relative pl-9 sm:pl-12">
+<li
+  data-reveal
+  data-project
+  data-techs={project.technologies.join("|")}
+  class="relative pl-9 sm:pl-12"
+>
   <span
     aria-hidden="true"
     class:list={[
@@ -56,7 +61,7 @@ const external = project.demo
       </span>
     </p>
 
-    <div class="mt-4 grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+    <div class="mt-4 grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
       <!-- Visual: no añade nada que el texto no diga, así que queda fuera del orden de lectura. -->
       <a
         href={detailUrl}
@@ -99,7 +104,10 @@ const external = project.demo
             project.technologies.map((tech) => {
               const icon = getTechIcon(tech);
               return (
-                <li class="inline-flex items-center gap-2 border border-border px-2.5 py-1 text-xs text-muted">
+                <li
+                  data-tech-tag={tech}
+                  class="inline-flex items-center gap-2 border border-border px-2.5 py-1 text-xs text-muted transition-colors data-active:border-accent data-active:text-accent"
+                >
                   {icon.kind === "path" && (
                     <svg
                       viewBox="0 0 24 24"
@@ -141,6 +149,44 @@ const external = project.demo
             )
           }
         </div>
+
+        <!-- Detalle desplegable (HTML nativo, funciona sin JavaScript y con teclado). -->
+        <details class="group mt-6 border-t border-border pt-3 text-sm">
+          <summary
+            class="term-select -mx-1 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-accent sm:min-h-0 [&::-webkit-details-marker]:hidden"
+          >
+            <span aria-hidden="true" class="group-open:hidden">+</span>
+            <span aria-hidden="true" class="hidden group-open:inline">−</span>
+            {t.scope}
+          </summary>
+          <div class="mt-4 space-y-5">
+            {
+              project.features && project.features.length > 0 && (
+                <div>
+                  <h4 class="text-xs text-accent-2">
+                    {project.status === "completed" ? t.featuresDone : t.featuresPlanned}
+                  </h4>
+                  <ul class="mt-2 space-y-2 font-sans text-sm leading-snug text-muted">
+                    {project.features.map((feature) => (
+                      <li class="flex gap-2">
+                        <span aria-hidden="true" class="font-mono text-accent">
+                          &gt;
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+            <div>
+              <h4 class="text-xs text-accent-2">{t.role}</h4>
+              <p class="mt-2 border-l-2 border-accent/60 pl-3 font-sans text-sm leading-relaxed text-muted">
+                {project.personalContribution}
+              </p>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </article>
