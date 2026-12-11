@@ -65,8 +65,15 @@ const ogImage = image ? `${siteUrl}${image}` : `${siteUrl}/og-default.jpg`;
           document.documentElement.dataset.theme = "matrix";
         } else if (theme !== "abyss") {
           document.documentElement.dataset.theme = "neutral";
-          // Sin píldora elegida la página no se ve hasta que Morfeo está abierto (lo retira MatrixIntro).
-          // El plazo es solo una red de seguridad por si el script de la intro no llega a cargar.
+        }
+        // Morfeo se abre solo sin píldora elegida, o si se acaba de cambiar de idioma desde la propia
+        // intro (MatrixIntro deja la marca). Hasta que está abierta la página no se ve: lo retira
+        // MatrixIntro; el plazo es solo una red de seguridad por si su script no llega a cargar.
+        let reopen = false;
+        try {
+          reopen = Date.now() - Number(sessionStorage.getItem("portfolio-intro-reopen")) < 10000;
+        } catch {}
+        if ((theme !== "matrix" && theme !== "abyss") || reopen) {
           document.documentElement.classList.add("intro-pending");
           setTimeout(() => document.documentElement.classList.remove("intro-pending"), 6000);
         }
