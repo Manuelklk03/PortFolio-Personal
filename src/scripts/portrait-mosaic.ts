@@ -1,10 +1,9 @@
 // Retrato de «Sobre mí»: los caracteres del ASCII salen dispersos, vuelan cada uno a su sitio
 // (primero los de la cara) y al encajar se convierten en el bloque de color de la foto.
 // Después el mosaico se enfoca (bloques grandes → pequeños → foto nítida).
-// A veces, al terminar, aparecen unas gafas de Neo en los ojos (neo-glasses.ts).
-import { playNeoGlasses } from "./neo-glasses";
+// Al terminar, unas gafas de Neo aparecen en los ojos y se repiten cada pocos segundos (neo-glasses.ts).
+import { startNeoGlassesLoop } from "./neo-glasses";
 
-const GLASSES_CHANCE = 0.6;
 const SPREAD_MS = 1700; // cuánto tarda en salir el último carácter
 const FLIGHT_MS = 850; // duración del vuelo de cada carácter
 const FLIGHT_PADDING = 90; // margen (px CSS) por fuera de la foto por el que pueden volar
@@ -205,9 +204,6 @@ async function run(
   await wait(450);
   landed.remove();
 
-  // Con la foto ya nítida, a veces se ponen las gafas.
-  if (Math.random() < GLASSES_CHANCE) {
-    await wait(700);
-    playNeoGlasses(root);
-  }
+  // Con la foto ya nítida, las gafas empiezan a salir cada pocos segundos.
+  startNeoGlassesLoop(root);
 }

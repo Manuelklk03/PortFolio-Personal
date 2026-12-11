@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Cambiado
+
+- 2026-12-11: las gafas de Neo del retrato salen enseguida al terminar el montaje y se repiten cada pocos segundos (≈6-7 s) mientras el retrato está a la vista y la pestaña activa; antes salían una sola vez y el 60 % de las veces.
+
 ## [1.1.0] - 2026-12-11
 
 ### Añadido
