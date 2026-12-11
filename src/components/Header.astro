@@ -1,5 +1,6 @@
 ---
-import { getUi, homePath, otherLang, type Lang } from "../i18n";
+import { getUi, homePath, type Lang } from "../i18n";
+import LangSwitch from "./LangSwitch.astro";
 
 interface Props {
   lang: Lang;
@@ -9,9 +10,6 @@ interface Props {
 
 const { lang, paths } = Astro.props;
 const t = getUi(lang);
-const other = otherLang(lang);
-// Si la página no tiene versión en el otro idioma, el selector lleva a su inicio.
-const otherHref = paths?.[other] ?? homePath(other);
 
 const links = [
   { href: homePath(lang, t.ids.about), label: t.nav.about },
@@ -42,9 +40,9 @@ const links = [
         aria-hidden="true"
         class="scroll-progress font-mono text-xs text-border max-lg:hidden!"
       >
-        <span class="col-start-1 row-start-1">░░░░░░░░░░░░░░░░</span>
+        <span class="col-start-1 row-start-1">░░░░░░░░░░</span>
         <span data-fill class="col-start-1 row-start-1 text-accent">
-          ████████████████
+          ██████████
         </span>
       </span>
     </div>
@@ -72,21 +70,18 @@ const links = [
         </button>
       </li>
       <li>
-        <a
-          href={otherHref}
-          hreflang={other}
-          lang={other}
-          aria-label={t.nav.langAria}
-          class="term-select inline-flex min-h-11 items-center border border-border px-2 text-xs sm:min-h-0"
-        >
-          {t.nav.langLabel}
-        </a>
+        <LangSwitch lang={lang} paths={paths} />
       </li>
     </ul>
   </nav>
 </header>
 
 <script>
+  import { initLangSwitch } from "../scripts/lang-switch";
+
+  // Incluye el enlace de idioma de la pantalla de Morfeo, que también está en cada página.
+  initLangSwitch();
+
   const path = document.querySelector<HTMLElement>("[data-prompt-path]");
   const sections = document.querySelectorAll<HTMLElement>("main section[id]");
   const pillBtn = document.querySelector<HTMLButtonElement>("[data-open-pill-modal]");

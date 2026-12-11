@@ -1,5 +1,6 @@
 ---
-import { getUi, homePath, otherLang, type Lang } from "../i18n";
+import { getUi, type Lang } from "../i18n";
+import LangSwitch from "./LangSwitch.astro";
 
 interface Props {
   lang: Lang;
@@ -9,8 +10,6 @@ interface Props {
 
 const { lang, paths } = Astro.props;
 const t = getUi(lang);
-const other = otherLang(lang);
-const otherHref = paths?.[other] ?? homePath(other);
 // Diálogo de entrada: Morfeo ofrece la píldora roja (tema Matrix) o la azul (Abyss + Jade).
 // Hasta que se elige, la web se ve en modo neutro. El estarcido de Morfeo lo generó Codex para Manuel
 // (public/intro/morpheus.webp, con el negro convertido en transparencia para que se vea la lluvia).
@@ -38,18 +37,10 @@ const PILLS = {
     class="relative mx-auto my-auto flex w-full max-w-3xl flex-col items-center border border-[#1f3a24] bg-black/70 p-4 font-mono backdrop-blur-sm sm:p-6"
   >
     <div
-      class="mb-4 flex w-full items-center justify-between border-b border-[#1f3a24] pb-3 text-xs text-[#7fbf8a]"
+      class="mb-4 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#1f3a24] pb-3 text-xs text-[#7fbf8a]"
     >
       <span>morpheus@matrix:~$ ./choose_pill.sh</span>
-      <a
-        href={otherHref}
-        hreflang={other}
-        lang={other}
-        aria-label={t.intro.langAria}
-        class="ml-auto mr-2 border border-[#1f3a24] px-2 py-0.5 text-xs text-[#7fbf8a] hover:bg-[#d6ffe0] hover:text-black focus-visible:bg-[#d6ffe0] focus-visible:text-black"
-      >
-        {t.intro.langLabel}
-      </a>
+      <LangSwitch lang={lang} paths={paths} variant="intro" />
       <button
         type="button"
         data-pill-skip
@@ -210,13 +201,15 @@ const PILLS = {
   if (dialog && canvas && stage && flash && pageFlash) {
     let rain: Rain = { stop: () => {}, setInterval: () => {} };
     let choosing = false;
+    // En la primera visita la página se muestra desde el inicio; al reabrir con «./pill» se conserva
+    // el lugar donde estaba el lector (y la sección a la que lleva el cambio de idioma).
+    let resetScroll = true;
 
     const close = () => {
       rain.stop();
       dialog.close();
       document.body.classList.remove("overflow-hidden");
-      // La página siempre se muestra desde el inicio, aunque se hubiera desplazado detrás.
-      window.scrollTo(0, 0);
+      if (resetScroll) window.scrollTo(0, 0);
       markIntroDone();
     };
 
@@ -232,7 +225,7 @@ const PILLS = {
       stage.classList.add("is-dropping");
       dialog.showModal();
       document.body.classList.add("overflow-hidden");
-      window.scrollTo(0, 0);
+      if (resetScroll) window.scrollTo(0, 0);
       // La lluvia arranca un instante después para no competir con el primer pintado (TBT).
       window.setTimeout(() => {
         if (dialog.open) rain = startRain(canvas);
@@ -307,6 +300,9 @@ const PILLS = {
     // Se abre de inmediato: con retraso, Morfeo (lo más grande de la primera pantalla) tardaba en pintarse.
     if (!getSavedTheme()) open();
 
-    window.addEventListener("open-matrix-pill", open);
+    window.addEventListener("open-matrix-pill", () => {
+      resetScroll = false;
+      open();
+    });
   }
 </script>

@@ -80,7 +80,7 @@ html[data-theme="neutral"] {
       /* Con una línea de tiempo de scroll la duración debe ser auto (el atajo la pone a 0). */
       animation-duration: auto;
       animation-timeline: scroll(root);
-      animation-timing-function: steps(16, end);
+      animation-timing-function: steps(10, end);
     }
   }
 }
