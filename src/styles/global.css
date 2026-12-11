@@ -85,6 +85,21 @@ html[data-theme="neutral"] {
   }
 }
 
+/* Sin píldora elegida, la página no se ve hasta que Morfeo está abierto: así, al llegar (o al cambiar de
+   idioma en la intro) lo primero que se ve es Morfeo y no un instante de la web. Lo activa el script del
+   <head> de Layout.astro y lo retira MatrixIntro.astro al cerrar. */
+html.intro-pending {
+  background-color: #020402;
+}
+
+html.intro-pending body {
+  visibility: hidden;
+}
+
+html.intro-pending dialog[data-matrix-dialog] {
+  visibility: visible;
+}
+
 @keyframes portrait-photo-in {
   from {
     clip-path: inset(0 0 100% 0);
