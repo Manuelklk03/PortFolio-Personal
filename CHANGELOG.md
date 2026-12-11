@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.1.3] - 2026-12-11
+
 ### Corregido
 
 - 2026-12-11: al cambiar de idioma desde la pantalla de Morfeo, la página nueva vuelve a abrir Morfeo aunque ya hubiera un tema guardado (antes solo se abría si no había tema, así que parecía que la intro se saltaba). Conserva la posición de la página.
