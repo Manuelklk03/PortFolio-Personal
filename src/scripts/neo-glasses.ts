@@ -1,7 +1,8 @@
 // Gafas de Neo sobre el retrato de «Sobre mí»: al terminar el montaje de la foto, a veces aparecen
 // en los ojos, reflejan la lluvia de código de Matrix, un destello recorre las lentes y se apagan.
 // Diseño: lentes pequeñas, estrechas y sin aro (casi «flotando»), puente y patillas de alambre fino.
-// Entran y salen como un monitor CRT (una línea que se abre / se cierra), solo con transform y opacity.
+// Entran y salen como un monitor CRT (una línea que se abre / se cierra) con transform y opacity;
+// el resplandor es fijo, no se anima.
 const NAMESPACE = "http://www.w3.org/2000/svg";
 // Centro de las gafas sobre el retrato recortado (en %): la línea de los ojos y el punto medio entre ellos.
 const EYES = { x: 47.5, y: 37.1, width: 46 };
@@ -10,14 +11,14 @@ const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
 const SHOW_MS = 2800;
 
 const GLYPHS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789";
-const COLUMNS = 7;
+const COLUMNS = 5;
 const ROWS = 9;
 
 // Una columna de código por cada hueco de la lente: caracteres apilados que luego se desplazan hacia abajo.
 function codeColumns(startX: number): string {
   let out = "";
   for (let c = 0; c < COLUMNS; c++) {
-    const x = startX + c * 9.6;
+    const x = startX + c * 13;
     let chars = "";
     for (let r = 0; r < ROWS; r++) {
       const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)] ?? "0";
@@ -82,11 +83,11 @@ export function playNeoGlasses(root: HTMLElement): void {
   // Encendido: una línea que se traza de lado a lado, se abre en vertical y parpadea una vez.
   const on = host.animate(
     [
-      { opacity: 1, transform: "scale(0, 0.04)", filter: "drop-shadow(0 0 10px var(--color-accent)) brightness(2.4)", offset: 0 },
+      { opacity: 1, transform: "scale(0, 0.04)", offset: 0 },
       { opacity: 1, transform: "scale(1, 0.04)", offset: 0.4, easing: EASE_OUT },
-      { opacity: 1, transform: "scale(1, 1)", filter: "drop-shadow(0 0 7px var(--color-accent)) brightness(1.6)", offset: 0.75 },
+      { opacity: 1, transform: "scale(1, 1)", offset: 0.75 },
       { opacity: 0.3, transform: "scale(1, 1)", offset: 0.84 },
-      { opacity: 1, transform: "scale(1, 1)", filter: "drop-shadow(0 0 3px var(--color-accent)) brightness(1)", offset: 1 },
+      { opacity: 1, transform: "scale(1, 1)", offset: 1 },
     ],
     { duration: 560, easing: EASE_OUT, fill: "forwards" },
   );
@@ -135,7 +136,7 @@ export function playNeoGlasses(root: HTMLElement): void {
             {
               opacity: 1,
               transform: "translateX(0) scale(1.05, 0.04)",
-              filter: "drop-shadow(0 0 10px var(--color-accent)) brightness(2.2)",
+             
               offset: 0.62,
               easing: EASE_IN_OUT,
             },
