@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Añadido
+
+- 2026-12-11: el recorrido de proyectos es más visual y animado: cada fila cerrada muestra una miniatura de la portada (o las siglas del proyecto) y sus tecnologías con icono; la línea de `main` se rellena al bajar y cada nodo se enciende cuando la línea llega; la miniatura hace zoom al pasar el ratón y el detalle entra escalonado al abrir una fila. Con `prefers-reduced-motion` no hay movimiento y sin JavaScript todo sigue visible.
+
 ### Cambiado
 
 - 2026-12-11: las gafas de Neo del retrato salen enseguida al terminar el montaje y se repiten cada pocos segundos (≈6-7 s) mientras el retrato está a la vista y la pestaña activa; antes salían una sola vez y el 60 % de las veces.
