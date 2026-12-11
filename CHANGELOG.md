@@ -8,8 +8,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Añadido
 
-- 2026-12-11: el recorrido de proyectos es interactivo: filtro por tecnología (con aviso «Mostrando N de M» para lectores de pantalla y las tecnologías activas resaltadas en cada tarjeta) y, en cada proyecto, un bloque desplegable con el alcance y mi aportación (HTML nativo `<details>`, funciona con teclado).
-- 2026-12-11: selector de idioma ES/EN también en la pantalla de píldoras de Morfeo.
+- 2026-12-11: el recorrido de proyectos se rediseña como un `git log --graph`: cada proyecto es un commit en un grafo con carriles (terminado = `main`, en desarrollo = rama `feature`, en diseño = rama `draft`) y `HEAD` apunta al último abierto. Cada fila se despliega en su sitio con el detalle (vistas de portada y capturas, funcionalidades como diff, aportación, stack y enlaces), con «expandir todo» y teclado (flechas, Inicio, Fin). Sin JavaScript se ven todos desplegados.
+- 2026-12-11: selector de idioma ES | EN como control segmentado bien visible (cabecera y pantalla de Morfeo, donde además muestra el nombre del idioma). Al cambiar de idioma desde la home se llega a la misma sección en el otro idioma, también al reabrir la intro con `./pill`.
+- 2026-12-11: a veces, al terminar el montaje del retrato de «Sobre mí», aparecen unas gafas de Neo en los ojos: lentes estrechas sin aro que reflejan la lluvia de código, con encendido y apagado tipo CRT. No se muestran con `prefers-reduced-motion`.
+- 2026-12-11: las páginas de detalle de proyecto muestran rama, fechas y tipo (cabecera y ficha), las funcionalidades como diff, la aportación como mensaje de commit y un `git log --oneline` con todos los proyectos para saber dónde estás en el recorrido.
 
 ### Cambiado
 
@@ -31,7 +33,7 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Añadido
 
-- 2026-12-11: los proyectos forman un recorrido: una línea vertical con una parada por proyecto (fechas, tipo y estado) que se rellena al bajar. Entran PulseWatch y PartePro como proyectos en diseño, y el orden pasa a ser cronológico.
+- 2026-12-11: entran PulseWatch y PartePro como proyectos en diseño, y el orden de los proyectos pasa a ser cronológico (Digital Fit, Cerrajería NOA, ValveDex, PulseWatch y PartePro).
 
 ### Cambiado
 
