@@ -137,6 +137,20 @@ const PILLS = {
   import { applyTheme, getSavedTheme, type Theme } from "../scripts/theme";
   import { markIntroDone } from "../scripts/intro-gate";
 
+  // Marca que deja el cambio de idioma hecho desde Morfeo: la página nueva vuelve a abrir la intro,
+  // aunque ya hubiera un tema guardado (Layout.astro la lee antes de pintar para no mostrar la web).
+  const REOPEN_KEY = "portfolio-intro-reopen";
+  const REOPEN_MS = 10000;
+  const takeReopenMark = (): boolean => {
+    try {
+      const marked = Date.now() - Number(sessionStorage.getItem(REOPEN_KEY)) < REOPEN_MS;
+      sessionStorage.removeItem(REOPEN_KEY);
+      return marked;
+    } catch {
+      return false;
+    }
+  };
+
   const dialog = document.querySelector<HTMLDialogElement>("[data-matrix-dialog]");
   const canvas = dialog?.querySelector<HTMLCanvasElement>("[data-matrix-rain]");
   const stage = dialog?.querySelector<HTMLElement>("[data-pill-stage]");
@@ -297,9 +311,25 @@ const PILLS = {
       }
     });
 
-    // Se abre solo si todavía no se ha elegido ninguna píldora.
-    // Se abre de inmediato: con retraso, Morfeo (lo más grande de la primera pantalla) tardaba en pintarse.
-    if (!getSavedTheme()) open();
+    // Cambiar de idioma desde Morfeo deja la intro abierta en la página nueva.
+    dialog.querySelectorAll<HTMLAnchorElement>("a[data-lang-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        try {
+          sessionStorage.setItem(REOPEN_KEY, String(Date.now()));
+        } catch {}
+      });
+    });
+
+    // Se abre solo si todavía no se ha elegido ninguna píldora, o si se llega desde su cambio de idioma
+    // (entonces se conserva la posición de la página). Se abre de inmediato: con retraso, Morfeo (lo más
+    // grande de la primera pantalla) tardaba en pintarse.
+    const reopened = takeReopenMark();
+    if (!getSavedTheme()) {
+      open();
+    } else if (reopened) {
+      resetScroll = false;
+      open();
+    }
 
     window.addEventListener("open-matrix-pill", () => {
       resetScroll = false;
