@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
 import ProjectJourney from "../components/ProjectJourney.astro";
-import Cursor from "../components/Cursor.astro";
 import CvPreview from "../components/CvPreview.astro";
 import Terminal from "../components/Terminal.astro";
 import ContactMail from "../components/ContactMail.astro";
@@ -125,8 +124,6 @@ const contactLinks = [
   url={homePath(lang)}
   jsonLd={personLd}
 >
-  <Cursor />
-
   <section
     id={t.ids.home}
     data-home

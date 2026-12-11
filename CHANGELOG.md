@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Corregido
+
+- El cursor de terminal personalizado ahora carga también en las páginas de detalle de proyecto (y en el 404): `Cursor` pasa de `HomePage.astro` a `Layout.astro`.
+
 ## [1.1.3] - 2026-12-11
 
 ### Corregido
