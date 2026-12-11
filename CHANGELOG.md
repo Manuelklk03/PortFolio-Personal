@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.1.0] - 2026-12-11
+
 ### Añadido
 
 - 2026-12-11: el recorrido de proyectos se rediseña como un `git log --graph`: cada proyecto es un commit en un grafo con carriles (terminado = `main`, en desarrollo = rama `feature`, en diseño = rama `draft`) y `HEAD` apunta al último abierto. Cada fila se despliega en su sitio con el detalle (vistas de portada y capturas, funcionalidades como diff, aportación, stack y enlaces), con «expandir todo» y teclado (flechas, Inicio, Fin). Sin JavaScript se ven todos desplegados.
@@ -42,6 +44,9 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Corregido
 
+- 2026-12-11: al cambiar de idioma desde la pantalla de Morfeo ya no se vuelve a la portada: la intro reabierta con `./pill` conserva la posición de la página.
+- 2026-12-11: el texto oculto de las capturas de la galería ensanchaba la página en móvil (700 px en lugar de 390).
+- 2026-12-11: la barra de progreso de la cabecera es más corta y el selector de idioma cabe sin partir el menú en dos líneas.
 - 2026-12-10: la pantalla de Morfeo cabe entera en portátiles (el tamaño de la imagen depende de la altura de la ventana) y, al elegir píldora, la página aparece desde el inicio: la rueda sobre el diálogo ya no desplaza la página de detrás (Lenis).
 
 ## [1.0.1] - 2026-11-09
