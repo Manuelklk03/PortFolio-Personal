@@ -65,6 +65,10 @@ const ogImage = image ? `${siteUrl}${image}` : `${siteUrl}/og-default.jpg`;
           document.documentElement.dataset.theme = "matrix";
         } else if (theme !== "abyss") {
           document.documentElement.dataset.theme = "neutral";
+          // Sin píldora elegida la página no se ve hasta que Morfeo está abierto (lo retira MatrixIntro).
+          // El plazo es solo una red de seguridad por si el script de la intro no llega a cargar.
+          document.documentElement.classList.add("intro-pending");
+          setTimeout(() => document.documentElement.classList.remove("intro-pending"), 6000);
         }
       } catch {}
     </script>

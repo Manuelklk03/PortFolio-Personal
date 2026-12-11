@@ -1,18 +1,28 @@
-// Gafas de Neo sobre el retrato de «Sobre mí»: al terminar el montaje de la foto, a veces aparecen
-// en los ojos, reflejan la lluvia de código de Matrix, un destello recorre las lentes y se apagan.
+// Gafas de Neo sobre el retrato de «Sobre mí»: al terminar el montaje de la foto aparecen en los ojos,
+// reflejan la lluvia de código de Matrix y se apagan; vuelven a salir de vez en cuando.
 // Diseño: lentes pequeñas, estrechas y sin aro (casi «flotando»), puente y patillas de alambre fino.
-// Entran y salen como un monitor CRT (una línea que se abre / se cierra) con transform y opacity;
-// el resplandor es fijo, no se anima.
+//
+// Secuencia (≈ 6 s): se trazan como una línea y se abren como un monitor CRT, un destello las enciende,
+// el código cae reflejado en las lentes y un brillo las recorre; a media pausa un glitch las sacude;
+// se apagan en una línea y se deshacen en una ráfaga de caracteres que suben.
+// Todo con transform y opacity; el resplandor es fijo, no se anima.
 const NAMESPACE = "http://www.w3.org/2000/svg";
 // Centro de las gafas sobre el retrato recortado (en %): la línea de los ojos y el punto medio entre ellos.
 const EYES = { x: 47.5, y: 37.1, width: 46 };
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
-const SHOW_MS = 2000;
+
+const SHOW_MS = 4200; // tiempo con las gafas encendidas
+const FIRST_DELAY_MS = 1600; // espera tras terminar el montaje del retrato
+const GAP_MIN_MS = 16000; // espera entre apariciones
+const GAP_MAX_MS = 26000;
 
 const GLYPHS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789";
 const COLUMNS = 5;
 const ROWS = 9;
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)] ?? "0";
 
 // Una columna de código por cada hueco de la lente: caracteres apilados que luego se desplazan hacia abajo.
 function codeColumns(startX: number): string {
@@ -21,8 +31,7 @@ function codeColumns(startX: number): string {
     const x = startX + c * 13;
     let chars = "";
     for (let r = 0; r < ROWS; r++) {
-      const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)] ?? "0";
-      chars += `<tspan x="${x}" dy="${r === 0 ? 0 : 7}">${glyph}</tspan>`;
+      chars += `<tspan x="${x}" dy="${r === 0 ? 0 : 7}">${glyph()}</tspan>`;
     }
     out += `<text data-code y="-2" font-size="7" font-family="monospace" fill="var(--color-accent)" opacity="0">${chars}</text>`;
   }
@@ -30,7 +39,8 @@ function codeColumns(startX: number): string {
 }
 
 // Dibuja las gafas: dos lentes oscuras y brillantes con un ligero giro hacia fuera, sin aro, unidas por
-// un puente de alambre. Dentro de cada lente: el código reflejado, un reflejo diagonal y un brillo nítido.
+// un puente de alambre. Dentro de cada lente: el código reflejado, un reflejo diagonal, un brillo que
+// recorre la lente y una capa de destello que se enciende al arrancar.
 function buildGlasses(): SVGSVGElement {
   const svg = document.createElementNS(NAMESPACE, "svg");
   svg.setAttribute("viewBox", "0 0 200 60");
@@ -43,6 +53,7 @@ function buildGlasses(): SVGSVGElement {
         ${codeColumns(x + 4)}
         <path d="M${x - 4} 15 L${x + 34} 15 L${x + 14} 41 L${x - 6} 41 Z" fill="white" opacity="0.07" />
         <path d="M${x + 8} 16 L${x + 20} 16 L${x + 9} 40 L${x - 3} 40 Z" fill="var(--color-accent)" opacity="0.16" />
+        <rect data-flash x="${x}" y="15" width="70" height="26" fill="var(--color-accent)" opacity="0" />
         <rect data-shine x="${x - 34}" y="0" width="24" height="60" fill="url(#neo-shine)" transform="skewX(-22)" />
       </g>
       <rect x="${x}" y="15" width="70" height="26" rx="13" fill="none" stroke="var(--color-accent)" stroke-opacity="0.35" stroke-width="0.8" />
@@ -69,93 +80,143 @@ function buildGlasses(): SVGSVGElement {
   return svg;
 }
 
+// Ráfaga de caracteres que suben desde las lentes al apagarse: es lo que queda de las gafas.
+async function glyphBurst(root: HTMLElement): Promise<void> {
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = `position:absolute;left:${EYES.x}%;top:${EYES.y}%;width:${EYES.width}%;aspect-ratio:200/60;translate:-50% -45%;pointer-events:none;`;
+  const animations: Animation[] = [];
+  for (let i = 0; i < 16; i++) {
+    const span = document.createElement("span");
+    span.textContent = glyph();
+    const lensSide = i % 2 === 0 ? 24 : 70; // % del ancho: cada ráfaga sale de una lente
+    span.style.cssText = `position:absolute;left:${lensSide + (Math.random() - 0.5) * 34}%;top:48%;font:700 11px monospace;color:var(--color-accent);opacity:0;text-shadow:0 0 6px var(--color-accent);`;
+    layer.appendChild(span);
+    animations.push(
+      span.animate(
+        [
+          { opacity: 0, transform: "translateY(0)" },
+          { opacity: 1, transform: "translateY(-8px)", offset: 0.2 },
+          { opacity: 0, transform: `translateY(${-26 - Math.random() * 26}px)` },
+        ],
+        { duration: 700 + Math.random() * 400, delay: Math.random() * 160, easing: EASE_OUT, fill: "both" },
+      ),
+    );
+  }
+  root.appendChild(layer);
+  await Promise.all(animations.map((a) => a.finished));
+  layer.remove();
+}
+
 // Devuelve una promesa que se cumple cuando las gafas ya se han apagado y retirado.
 async function playNeoGlasses(root: HTMLElement): Promise<void> {
-
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
-  host.style.cssText = `position:absolute;left:${EYES.x}%;top:${EYES.y}%;width:${EYES.width}%;aspect-ratio:200/60;translate:-50% -45%;pointer-events:none;transform-origin:center;opacity:0;filter:drop-shadow(0 0 3px var(--color-accent));`;
+  host.style.cssText = `position:absolute;left:${EYES.x}%;top:${EYES.y}%;width:${EYES.width}%;aspect-ratio:200/60;translate:-50% -45%;pointer-events:none;transform-origin:center;opacity:0;filter:drop-shadow(0 0 4px var(--color-accent));`;
   const svg = buildGlasses();
   svg.style.cssText = "display:block;width:100%;height:100%;overflow:visible;";
   host.appendChild(svg);
   root.appendChild(host);
 
-  // Encendido: una línea que se traza de lado a lado, se abre en vertical y parpadea una vez.
-  const on = host.animate(
-    [
-      { opacity: 1, transform: "scale(0, 0.04)", offset: 0 },
-      { opacity: 1, transform: "scale(1, 0.04)", offset: 0.4, easing: EASE_OUT },
-      { opacity: 1, transform: "scale(1, 1)", offset: 0.75 },
-      { opacity: 0.3, transform: "scale(1, 1)", offset: 0.84 },
-      { opacity: 1, transform: "scale(1, 1)", offset: 1 },
-    ],
-    { duration: 560, easing: EASE_OUT, fill: "forwards" },
-  );
-
   const code = [...svg.querySelectorAll<SVGTextElement>("[data-code]")];
   const shines = [...svg.querySelectorAll<SVGRectElement>("[data-shine]")];
+  const flashes = [...svg.querySelectorAll<SVGRectElement>("[data-flash]")];
 
-  return on.finished
-    .then(() => {
-      // El código de Matrix aparece reflejado en las lentes y cae sin parar mientras están encendidas.
-      code.forEach((column, i) => {
-        const delay = Math.random() * 300;
-        column.animate([{ opacity: 0 }, { opacity: 0.5 + Math.random() * 0.4 }], {
-          duration: 350,
-          delay,
-          easing: "ease-out",
-          fill: "forwards",
-        });
-        column.animate([{ translate: "0 0" }, { translate: "0 14px" }], {
-          duration: 520 + (i % 4) * 140,
-          delay,
-          iterations: Infinity,
-          easing: "linear",
-        });
+  try {
+    // 1. Encendido: una línea que se traza de lado a lado, se abre en vertical y parpadea dos veces.
+    await host.animate(
+      [
+        { opacity: 1, transform: "scale(0, 0.04)", offset: 0 },
+        { opacity: 1, transform: "scale(1, 0.04)", offset: 0.3, easing: EASE_OUT },
+        { opacity: 1, transform: "scale(1, 1)", offset: 0.62 },
+        { opacity: 0.25, transform: "scale(1, 1)", offset: 0.7 },
+        { opacity: 1, transform: "scale(1, 1)", offset: 0.78 },
+        { opacity: 0.45, transform: "scale(1, 1)", offset: 0.86 },
+        { opacity: 1, transform: "scale(1, 1)", offset: 1 },
+      ],
+      { duration: 900, easing: EASE_OUT, fill: "forwards" },
+    ).finished;
+
+    // Destello de las lentes al arrancar: se encienden de golpe y se asientan.
+    flashes.forEach((flash) =>
+      flash.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 650, easing: "ease-out", fill: "forwards" }),
+    );
+
+    // 2. El código de Matrix aparece reflejado en las lentes y cae sin parar mientras están encendidas.
+    code.forEach((column, i) => {
+      const delay = Math.random() * 400;
+      column.animate([{ opacity: 0 }, { opacity: 0.5 + Math.random() * 0.4 }], {
+        duration: 450,
+        delay,
+        easing: "ease-out",
+        fill: "forwards",
       });
-      // Un destello recorre cada lente una vez, de izquierda a derecha.
+      column.animate([{ translate: "0 0" }, { translate: "0 14px" }], {
+        duration: 560 + (i % 4) * 150,
+        delay,
+        iterations: Infinity,
+        easing: "linear",
+      });
+    });
+
+    // Un brillo recorre cada lente al principio y otra vez hacia la mitad, de izquierda a derecha.
+    [700, SHOW_MS * 0.55].forEach((start) =>
       shines.forEach((shine, i) =>
         shine.animate([{ translate: "0 0" }, { translate: "170px 0" }], {
-          duration: 750,
-          delay: 600 + i * 140,
+          duration: 900,
+          delay: start + i * 160,
           easing: EASE_IN_OUT,
           fill: "both",
         }),
-      );
-      return new Promise<void>((resolve) => setTimeout(resolve, SHOW_MS));
-    })
-    // Apagado: un pequeño glitch lateral, se aplasta en una línea y la línea se encoge hasta un punto.
-    .then(
-      () =>
-        host.animate(
-          [
-            { opacity: 1, transform: "translateX(0) scale(1, 1)", offset: 0 },
-            { opacity: 1, transform: "translateX(-3px) scale(1, 1)", offset: 0.1 },
-            { opacity: 0.5, transform: "translateX(3px) scale(1, 1)", offset: 0.2 },
-            { opacity: 1, transform: "translateX(0) scale(1, 1)", offset: 0.3 },
-            {
-              opacity: 1,
-              transform: "translateX(0) scale(1.05, 0.04)",
-             
-              offset: 0.62,
-              easing: EASE_IN_OUT,
-            },
-            { opacity: 1, transform: "translateX(0) scale(0, 0.04)", offset: 0.9 },
-            { opacity: 0, transform: "translateX(0) scale(0, 0.04)", offset: 1 },
-          ],
-          { duration: 520, easing: EASE_OUT, fill: "forwards" },
-        ).finished,
-    )
-    .then(() => host.remove())
-    .catch(() => host.remove());
+      ),
+    );
+
+    // Glitch a mitad de pausa: las gafas se sacuden un instante.
+    await wait(SHOW_MS * 0.5);
+    await host.animate(
+      [
+        { transform: "translateX(0)", opacity: 1 },
+        { transform: "translateX(-4px)", opacity: 0.6, offset: 0.2 },
+        { transform: "translateX(3px)", opacity: 1, offset: 0.4 },
+        { transform: "translateX(-2px)", opacity: 0.7, offset: 0.65 },
+        { transform: "translateX(0)", opacity: 1 },
+      ],
+      { duration: 260, easing: "linear" },
+    ).finished;
+    await wait(SHOW_MS * 0.5 - 260);
+
+    // 3. Apagado: sacudida, se aplasta en una línea con un destello y la línea se encoge hasta un punto.
+    const off = host.animate(
+      [
+        { opacity: 1, transform: "translateX(0) scale(1, 1)", offset: 0 },
+        { opacity: 1, transform: "translateX(-3px) scale(1, 1)", offset: 0.1 },
+        { opacity: 0.5, transform: "translateX(3px) scale(1, 1)", offset: 0.2 },
+        { opacity: 1, transform: "translateX(0) scale(1, 1)", offset: 0.3 },
+        { opacity: 1, transform: "translateX(0) scale(1.06, 0.04)", offset: 0.62, easing: EASE_IN_OUT },
+        { opacity: 1, transform: "translateX(0) scale(0, 0.04)", offset: 0.9 },
+        { opacity: 0, transform: "translateX(0) scale(0, 0.04)", offset: 1 },
+      ],
+      { duration: 760, easing: EASE_OUT, fill: "forwards" },
+    );
+    flashes.forEach((flash) =>
+      flash.animate([{ opacity: 0 }, { opacity: 0.7, offset: 0.55 }, { opacity: 0 }], {
+        duration: 760,
+        easing: "ease-out",
+      }),
+    );
+    // La ráfaga de caracteres sale cuando la línea ya casi se ha cerrado.
+    await wait(480);
+    const burst = glyphBurst(root);
+    await off.finished;
+    host.remove();
+    await burst;
+  } catch {
+    host.remove();
+  }
 }
 
-// Las gafas salen poco después de terminar el montaje y se repiten cada pocos segundos mientras el
+// Las gafas salen poco después de terminar el montaje y se repiten cada cierto tiempo mientras el
 // retrato está a la vista y la pestaña activa. Con prefers-reduced-motion no aparecen.
-const FIRST_DELAY_MS = 400;
-const GAP_MIN_MS = 2500;
-const GAP_MAX_MS = 4500;
-
 export function startNeoGlassesLoop(root: HTMLElement): void {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -168,7 +229,6 @@ export function startNeoGlassesLoop(root: HTMLElement): void {
   );
   observer.observe(root);
 
-  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
   const run = async () => {
     await wait(FIRST_DELAY_MS);
     while (root.isConnected) {

@@ -6,6 +6,14 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Cambiado
+
+- 2026-12-11: las gafas de Neo salen con más calma (la primera a los ~1,6 s y luego cada 16-26 s), se quedan ~4 s y tienen un efecto nuevo: se trazan y se abren como un monitor CRT con parpadeo y destello, el código cae reflejado en las lentes, un brillo las recorre dos veces, un glitch las sacude a media pausa y al apagarse se deshacen en una ráfaga de caracteres.
+
+### Corregido
+
+- 2026-12-11: para quien aún no ha elegido tema, la página ya no se ve un instante antes de la pantalla de Morfeo (también al cambiar de idioma desde la intro): se oculta hasta que Morfeo está abierto.
+
 ## [1.1.1] - 2026-12-11
 
 ### Añadido
