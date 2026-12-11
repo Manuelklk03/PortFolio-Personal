@@ -1,0 +1,106 @@
+---
+// Selector de idioma como control segmentado [ES | EN]: el idioma actual va relleno y el otro es un
+// enlace a la página equivalente. Se usa en la cabecera y en la pantalla de Morfeo (variante «intro»,
+// que además muestra el nombre del idioma: en la cabecera no cabe sin partir la barra en dos líneas).
+// En la home, el script de lang-switch.ts añade al enlace la sección en la que está el lector.
+import { getUi, homePath, languages, otherLang, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  // Ruta de la página actual en cada idioma.
+  paths?: Partial<Record<Lang, string>>;
+  variant?: "header" | "intro";
+}
+
+const { lang, paths, variant = "header" } = Astro.props;
+const t = getUi(lang);
+const other = otherLang(lang);
+// Si la página no tiene versión en el otro idioma, el enlace lleva a su inicio.
+const otherHref = paths?.[other] ?? homePath(other);
+const isHome = otherHref === homePath(other);
+
+// Id de cada sección en este idioma → id en el otro idioma (la portada no lleva ancla).
+const ids = t.ids;
+const otherIds = getUi(other).ids;
+const sections = Object.fromEntries(
+  (Object.keys(ids) as (keyof typeof ids)[]).map((key) => [
+    ids[key],
+    key === "home" ? "" : otherIds[key],
+  ]),
+);
+
+const names: Record<Lang, string> = { es: "Español", en: "English" };
+
+const styles = {
+  header: {
+    group: "border-accent/60 text-accent",
+    on: "bg-accent text-background font-bold",
+    off: "term-select",
+  },
+  intro: {
+    group: "border-[#2f6b3a] text-[#d6ffe0]",
+    on: "bg-[#d6ffe0] text-black font-bold",
+    off: "hover:bg-[#d6ffe0] hover:text-black focus-visible:bg-[#d6ffe0] focus-visible:text-black",
+  },
+}[variant];
+---
+
+<div
+  role="group"
+  aria-label={t.nav.langGroup}
+  class:list={[
+    "inline-flex items-stretch border font-mono text-xs",
+    styles.group,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={["items-center pl-2.5 pr-1", variant === "intro" ? "inline-flex" : "hidden"]}
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      class="size-4"
+    >
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path>
+    </svg>
+  </span>
+  {
+    languages.map((code) =>
+      code === lang ? (
+        <span
+          lang={code}
+          aria-current="true"
+          class:list={[
+            "inline-flex min-h-11 items-center gap-1.5 px-3 sm:min-h-9",
+            styles.on,
+          ]}
+        >
+          {code.toUpperCase()}
+          {variant === "intro" && <span class="max-sm:hidden">{names[code]}</span>}
+        </span>
+      ) : (
+        <a
+          href={otherHref}
+          hreflang={code}
+          lang={code}
+          aria-label={t.nav.langAria}
+          data-lang-link
+          data-home={isHome ? "" : undefined}
+          data-sections={JSON.stringify(sections)}
+          class:list={[
+            "inline-flex min-h-11 items-center gap-1.5 px-3 sm:min-h-9",
+            styles.off,
+          ]}
+        >
+          {code.toUpperCase()}
+          {variant === "intro" && <span class="max-sm:hidden">{names[code]}</span>}
+        </a>
+      ),
+    )
+  }
+</div>

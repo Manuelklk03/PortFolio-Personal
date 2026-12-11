@@ -1,8 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
-import ProjectEntry from "../components/ProjectEntry.astro";
-import ProjectRoute from "../components/ProjectRoute.astro";
+import ProjectJourney from "../components/ProjectJourney.astro";
 import Cursor from "../components/Cursor.astro";
 import CvPreview from "../components/CvPreview.astro";
 import Terminal from "../components/Terminal.astro";
@@ -30,17 +29,6 @@ const projects = getProjects(lang);
 // CV de la versión actual (el que se muestra y descarga por defecto) y el del otro idioma.
 const cvUrl = cvFiles[lang];
 const altCvUrl = cvFiles[otherLang(lang)];
-// Tecnologías de los proyectos para el filtro, de más a menos usadas.
-const techCount = new Map<string, number>();
-for (const project of projects) {
-  for (const tech of project.technologies) {
-    techCount.set(tech, (techCount.get(tech) ?? 0) + 1);
-  }
-}
-const allTechnologies = [...techCount.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .map(([tech]) => tech);
-
 // Retrato de Manuel para «Sobre mí», al estilo de neofetch (se genera al compilar):
 // primero se ve en ASCII y la foto se monta encima fila a fila. Sin foto, sus iniciales.
 // 42 filas: con caracteres de ancho 0,6 y alto 1,1 el bloque tiene la misma proporción que el recorte.
@@ -273,11 +261,7 @@ const contactLinks = [
     title={t.sections.projects.title}
     command={t.sections.projects.command}
   >
-    <ProjectRoute lang={lang} technologies={allTechnologies} total={projects.length}>
-      {projects.map((project) => (
-        <ProjectEntry lang={lang} project={project} />
-      ))}
-    </ProjectRoute>
+    <ProjectJourney lang={lang} projects={projects} />
   </Section>
 
   <Section
