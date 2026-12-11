@@ -8,7 +8,7 @@ const NAMESPACE = "http://www.w3.org/2000/svg";
 const EYES = { x: 47.5, y: 37.1, width: 46 };
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
-const SHOW_MS = 2800;
+const SHOW_MS = 2000;
 
 const GLYPHS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789";
 const COLUMNS = 5;
@@ -69,8 +69,8 @@ function buildGlasses(): SVGSVGElement {
   return svg;
 }
 
-export function playNeoGlasses(root: HTMLElement): void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+// Devuelve una promesa que se cumple cuando las gafas ya se han apagado y retirado.
+async function playNeoGlasses(root: HTMLElement): Promise<void> {
 
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -95,7 +95,7 @@ export function playNeoGlasses(root: HTMLElement): void {
   const code = [...svg.querySelectorAll<SVGTextElement>("[data-code]")];
   const shines = [...svg.querySelectorAll<SVGRectElement>("[data-shine]")];
 
-  on.finished
+  return on.finished
     .then(() => {
       // El código de Matrix aparece reflejado en las lentes y cae sin parar mientras están encendidas.
       code.forEach((column, i) => {
@@ -148,4 +148,39 @@ export function playNeoGlasses(root: HTMLElement): void {
     )
     .then(() => host.remove())
     .catch(() => host.remove());
+}
+
+// Las gafas salen poco después de terminar el montaje y se repiten cada pocos segundos mientras el
+// retrato está a la vista y la pestaña activa. Con prefers-reduced-motion no aparecen.
+const FIRST_DELAY_MS = 400;
+const GAP_MIN_MS = 2500;
+const GAP_MAX_MS = 4500;
+
+export function startNeoGlassesLoop(root: HTMLElement): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let inView = false;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      inView = Boolean(entry?.isIntersecting);
+    },
+    { threshold: 0.3 },
+  );
+  observer.observe(root);
+
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+  const run = async () => {
+    await wait(FIRST_DELAY_MS);
+    while (root.isConnected) {
+      // Si el retrato no se ve o la pestaña está en segundo plano, espera sin animar.
+      if (!inView || document.visibilityState !== "visible") {
+        await wait(800);
+        continue;
+      }
+      await playNeoGlasses(root);
+      await wait(GAP_MIN_MS + Math.random() * (GAP_MAX_MS - GAP_MIN_MS));
+    }
+    observer.disconnect();
+  };
+  void run();
 }
