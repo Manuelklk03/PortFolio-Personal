@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.1.1] - 2026-12-11
+
 ### Añadido
 
 - 2026-12-11: el recorrido de proyectos es más visual y animado: cada fila cerrada muestra una miniatura de la portada (o las siglas del proyecto) y sus tecnologías con icono; la línea de `main` se rellena al bajar y cada nodo se enciende cuando la línea llega; la miniatura hace zoom al pasar el ratón y el detalle entra escalonado al abrir una fila. Con `prefers-reduced-motion` no hay movimiento y sin JavaScript todo sigue visible.
