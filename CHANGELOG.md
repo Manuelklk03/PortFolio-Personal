@@ -6,6 +6,9 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Corregido
+- Revisión de accesibilidad de lo nuevo: los fondos en lienzo atienden cambio de tema y de tamaño con movimiento reducido, el pie del visor de capturas se anuncia a lectores de pantalla, los muestrarios de color y los enlaces del índice tienen objetivos táctiles mayores y las capturas se precargan también en táctil.
+
 ## [1.2.1] - 2026-12-18
 
 ### Corregido
