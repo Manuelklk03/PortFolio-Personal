@@ -52,6 +52,12 @@ const base: ProjectBase[] = [
     technologies: ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker", "Leaflet"],
     status: "in-progress",
     image: "/projects/digital-fit.webp",
+    gallery: [
+      "/projects/digital-fit-mi-espacio.webp",
+      "/projects/digital-fit-entrenamientos.webp",
+      "/projects/digital-fit-mapa.webp",
+      "/projects/digital-fit-progreso.webp",
+    ],
     repo: "https://github.com/Manuelklk03/Digital-Fit-Proyecto",
   },
   {
@@ -126,6 +132,12 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "Historial de entrenamientos realizados y estadísticas de actividad",
         "Mapa con centros privados y lugares públicos (Leaflet y OpenStreetMap)",
         "Tickets de soporte con conversación, gestionados por administradores",
+      ],
+      galleryAlts: [
+        "Digital Fit, Mi espacio: bienvenida con acceso rápido y guía de primeros pasos con barra de progreso",
+        "Digital Fit, catálogo de entrenamientos base con filtros, nivel, duración y botón para añadirlos a tus entrenamientos",
+        "Digital Fit, mapa de Valencia con gimnasios, zonas de calistenia y polideportivos, y la lista de lugares encontrados",
+        "Digital Fit, progreso: resumen de actividad con entrenamientos realizados, minutos, media por entreno y duración de las últimas sesiones",
       ],
     },
     "cerrajeria-noa": {
@@ -221,6 +233,12 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "History of completed workouts and activity statistics",
         "Map with private centres and public places (Leaflet and OpenStreetMap)",
         "Support tickets with a conversation, handled by administrators",
+      ],
+      galleryAlts: [
+        "Digital Fit, My space: welcome with quick actions and a getting-started guide with a progress bar",
+        "Digital Fit, base workout catalogue with filters, level, duration and a button to add them to your workouts",
+        "Digital Fit, map of Valencia with gyms, calisthenics areas and sports centres, plus the list of places found",
+        "Digital Fit, progress: activity summary with completed workouts, minutes, average per workout and the duration of recent sessions",
       ],
     },
     "cerrajeria-noa": {
