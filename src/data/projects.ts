@@ -79,6 +79,14 @@ const base: ProjectBase[] = [
     repo: "https://github.com/Manuelklk03/ValveDex",
   },
   {
+    id: "furniro",
+    title: "Furniro",
+    monogram: "FUR",
+    technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Docker", "CI/CD"],
+    status: "completed",
+    repo: "https://github.com/migueldonaire/furniro-bootcamp-fullstack",
+  },
+  {
     id: "pulsewatch",
     title: "PulseWatch",
     monogram: "PW",
@@ -143,6 +151,20 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "Cada universo y cada juego con su propia paleta de color",
         "Fichas de armas, mapas y personajes con descripción y fuentes",
         "Contenido por fases: primero Half-Life, Opposing Force y Blue Shift, después el resto de sagas",
+      ],
+    },
+    furniro: {
+      kind: "Proyecto final de bootcamp en equipo",
+      period: "dic 2026",
+      description:
+        "Construí Furniro en equipo, la tienda online de muebles que fue el proyecto final del bootcamp Full Stack de The Bridge: tres semanas trabajando como una empresa real, con GitHub Flow, pull requests revisadas, staging y CI/CD. Estuve en el equipo del checkout, con el flujo completo de compra, desde el carrito hasta la confirmación del pedido.",
+      personalContribution:
+        "Equipo del checkout con Pablo, revisión de código entre compañeros y defensa final el 17 de diciembre de 2026. Proyecto formativo en equipo, no un empleo.",
+      features: [
+        "Catálogo con filtros y búsqueda",
+        "Ficha de producto y carrito",
+        "Checkout con resumen, IVA, envío y métodos de pago",
+        "Backoffice y API con JWT y Swagger",
       ],
     },
     pulsewatch: {
@@ -218,6 +240,20 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "Each universe and each game with its own colour palette",
         "Weapon, map and character entries with descriptions and sources",
         "Content in phases: Half-Life, Opposing Force and Blue Shift first, then the other sagas",
+      ],
+    },
+    furniro: {
+      kind: "Team bootcamp final project",
+      period: "Dec 2026",
+      description:
+        "I built Furniro as part of a team, the online furniture store that was the final project of The Bridge Full Stack bootcamp: three weeks working like a real company, with GitHub Flow, reviewed pull requests, staging and CI/CD. I was on the checkout team, building the complete purchase flow, from cart to order confirmation.",
+      personalContribution:
+        "Checkout team with Pablo, peer code reviews and final defence on 17 December 2026. A team training project, not a job.",
+      features: [
+        "Catalogue with filters and search",
+        "Product page and cart",
+        "Checkout with summary, VAT, shipping and payment methods",
+        "Back office and API with JWT and Swagger",
       ],
     },
     pulsewatch: {
