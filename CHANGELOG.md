@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Cambiado
+
+- Rendimiento en portátil: el nudo 3D ASCII se dibuja en un lienzo diminuto y se escribe como un solo bloque de texto (antes copiaba el lienzo entero y reconstruía una tabla HTML en cada fotograma), a 24 fps; el nombre en partículas deja de repintarse con el ratón quieto o lejos; y el fondo de rejilla solo repinta la zona con actividad y se apaga con el ratón quieto. Con la CPU frenada 4x: inicio en reposo de 22 a 60 fps y de 101 % a 34 % de CPU; con el ratón sobre el inicio de 17 a unos 55 fps.
+
 ### Corregido
 
 - Las capturas y portadas de `/projects/` se revalidan en cada visita (antes se cacheaban un día y a algunos navegadores les seguía saliendo la imagen antigua de Digital Fit). Es una petición condicional con ETag, así que si no han cambiado pesa casi nada.
