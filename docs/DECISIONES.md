@@ -155,6 +155,13 @@
 | Stack Next.js (App Router) + React + TypeScript. | Astro + React + TypeScript (25 oct 2026), antes de escribir código. |
 | Proteger `main` en GitHub y configurar `pull.ff only`. | Sin protección: solo se sigue el flujo de ramas y PR (25 oct 2026). |
 
+## Dirección de diseño de la fase de proyectos (18 dic 2026, acordada)
+
+- **Proyectos como capítulos** con índice lateral y visor de vistas, sin pin ni scroll horizontal ni captura de rueda (Manuel rechazó pestañas y cualquier cosa que bloquee el scroll). La dirección salió del agente `frontend-stack:design-director`, con `frontend-stack` como líder y `emil-design-eng` y `antislop-motion` de apoyo.
+- **GSAP no se añade**: el diseño no necesita pin ni scrub; bastan IntersectionObserver, CSS y Lenis (ya instalado), y GSAP suma peso en móvil.
+- **Fondos por sección** solo en CSS o en lienzo 2D ligero, pausados fuera de pantalla; sin WebGL ni `backdrop-filter`/`blur` grandes.
+- Los proyectos «en diseño» muestran un plano con su alcance real, nunca capturas inventadas.
+
 ## Cómo registrar nuevas decisiones
 
 Añade fecha, decisión, motivo y consecuencias relevantes. Identifica si está acordada, propuesta o sustituida. Cuando Manuel cambie una decisión, marca la anterior como sustituida y registra la nueva para que las siguientes IA no la recuperen por error.
