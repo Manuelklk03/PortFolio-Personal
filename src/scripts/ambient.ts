@@ -185,6 +185,21 @@ function setup(host: HTMLElement, mode: Mode) {
 
   build();
   drawLive(0, 0);
+
+  // Tamaño y tema se atienden también con movimiento reducido (fotograma estático).
+  let resizeTimer = 0;
+  new ResizeObserver(() => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      build();
+      drawLive(0, 0);
+    }, 150);
+  }).observe(host);
+  window.addEventListener("themechange", () => {
+    color = accentColor();
+    drawStatic();
+    drawLive(0, 0);
+  });
   if (reduced) return;
 
   let visible = false;
@@ -199,15 +214,6 @@ function setup(host: HTMLElement, mode: Mode) {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
     else if (visible) start();
-  });
-  let resizeTimer = 0;
-  new ResizeObserver(() => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(build, 150);
-  }).observe(host);
-  window.addEventListener("themechange", () => {
-    color = accentColor();
-    drawStatic();
   });
 }
 

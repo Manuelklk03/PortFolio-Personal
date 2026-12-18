@@ -44,7 +44,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <ol class="flex flex-wrap gap-2 lg:block lg:gap-0">
         {
           projects.map((project, index) => (
-            <li class="lg:relative lg:pb-5 lg:pl-6 lg:last:pb-0">
+            <li class="lg:relative lg:pb-3 lg:pl-6 lg:last:pb-0">
               <span
                 aria-hidden="true"
                 class:list={[
@@ -65,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
               <a
                 href={`#chapter-${project.id}`}
                 data-chapter-link={project.id}
-                class="term-select inline-flex min-h-11 items-center gap-2 border border-border px-3 font-mono text-xs text-muted transition-colors hover:text-foreground aria-[current=true]:border-accent aria-[current=true]:text-accent lg:min-h-0 lg:border-0 lg:px-0 lg:py-0.5 lg:text-sm lg:aria-[current=true]:translate-x-1"
+                class="term-select inline-flex min-h-11 items-center gap-2 border border-border px-3 font-mono text-xs text-muted transition-colors hover:text-foreground aria-[current=true]:border-accent aria-[current=true]:text-accent lg:min-h-0 lg:border-0 lg:px-0 lg:py-1.5 lg:text-sm lg:aria-[current=true]:translate-x-1"
               >
                 <span aria-hidden="true" class="hidden text-muted/70 lg:inline">{pad(index + 1)}</span>
                 {project.title}
@@ -192,6 +192,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
                   <p
                     data-caption
                     hidden
+                    aria-live="polite"
                     class="border-t border-border px-3 py-2 font-sans text-xs leading-snug text-muted"
                   >
                     {shots[0]?.alt}
@@ -407,7 +408,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
         shots.forEach((shot) => {
           shot.loading = "eager";
         });
-      chapter.addEventListener("pointerenter", preload, { once: true });
+      // Se precargan al acercarse al capítulo (también en táctil, donde no hay pointerenter).
+      const near = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return;
+          preload();
+          near.disconnect();
+        },
+        { rootMargin: "600px 0px" },
+      );
+      near.observe(chapter);
       chapter.addEventListener("focusin", preload, { once: true });
 
       chapter.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));
