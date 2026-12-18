@@ -8,6 +8,7 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Corregido
 
+- Las capturas y portadas de `/projects/` se revalidan en cada visita (antes se cacheaban un día y a algunos navegadores les seguía saliendo la imagen antigua de Digital Fit). Es una petición condicional con ETag, así que si no han cambiado pesa casi nada.
 - «Sobre mí» en escritorio ya no deja huecos grandes a la izquierda: el retrato y la presentación van en una fila, y la historia, la ficha de datos y «ls que-hago/» se reparten en dos columnas debajo. En pantallas menores de 1024 px todo se apila.
 
 ### Cambiado
