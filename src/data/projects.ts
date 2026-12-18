@@ -84,6 +84,13 @@ const base: ProjectBase[] = [
     monogram: "FUR",
     technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Docker", "CI/CD"],
     status: "completed",
+    image: "/projects/furniro.webp",
+    gallery: [
+      "/projects/furniro-productos.webp",
+      "/projects/furniro-pedidos.webp",
+      "/projects/furniro-detalle-pedido.webp",
+      "/projects/furniro-api.webp",
+    ],
     repo: "https://github.com/migueldonaire/furniro-bootcamp-fullstack",
   },
   {
@@ -165,6 +172,12 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "Ficha de producto y carrito",
         "Checkout con resumen, IVA, envío y métodos de pago",
         "Backoffice y API con JWT y Swagger",
+      ],
+      galleryAlts: [
+        "Backoffice de Furniro: listado de productos con imagen, categoría, precio sin IVA, stock y estado",
+        "Backoffice de Furniro: listado de pedidos con filtros por estado y búsqueda por pedido o cliente",
+        "Backoffice de Furniro: detalle de un pedido con productos, IVA, envío, total, cliente y dirección de entrega",
+        "Documentación Swagger de la API de Furniro, con los endpoints de autenticación, productos y pedidos",
       ],
     },
     pulsewatch: {
@@ -254,6 +267,12 @@ const text: Record<Lang, Record<string, ProjectText>> = {
         "Product page and cart",
         "Checkout with summary, VAT, shipping and payment methods",
         "Back office and API with JWT and Swagger",
+      ],
+      galleryAlts: [
+        "Furniro back office: product list with image, category, price before VAT, stock and status",
+        "Furniro back office: order list with status filters and search by order or customer",
+        "Furniro back office: order detail with products, VAT, shipping, total, customer and delivery address",
+        "Swagger documentation of the Furniro API, with the authentication, products and orders endpoints",
       ],
     },
     pulsewatch: {
