@@ -166,11 +166,12 @@ const contactLinks = [
     title={t.sections.about.title}
     command={t.sections.about.command}
   >
+    <!-- Fila 1: retrato + presentación. Fila 2: historia a la izquierda y datos a la derecha,
+         para que ninguna columna se quede con huecos grandes junto a un texto largo. -->
     <div
       data-reveal
-      class="grid items-start gap-x-10 gap-y-6 sm:grid-cols-[auto_1fr]"
+      class="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[auto_1fr]"
     >
-      <div>
       <div data-portrait class="relative w-fit">
         <pre
           aria-hidden="true"
@@ -186,26 +187,15 @@ const contactLinks = [
           />
         )}
       </div>
-      <WhatIDo lang={lang} class="mt-8 hidden sm:block" />
-      </div>
       <div>
         <!-- prettier-ignore -->
         <p class="font-mono text-sm"><span class="text-accent">manuel</span><span class="text-muted">@</span><span class="text-accent">portfolio</span></p>
         <p aria-hidden="true" class="font-mono text-sm text-border select-none">
           ──────────────────
         </p>
-        <div class="mt-4 max-w-xl space-y-4 text-base leading-relaxed text-foreground/90 sm:text-lg">
-          {text.aboutText.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-        <dl class="mt-8 grid gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-[9rem_1fr] sm:text-base">
-          {text.about.map((row) => (
-            <Fragment>
-              <dt class="text-accent-2">{row.key}</dt>
-              <dd class="text-foreground">{row.value}</dd>
-            </Fragment>
-          ))}
-        </dl>
-        <WhatIDo lang={lang} class="mt-8 sm:hidden" />
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-foreground/90 sm:text-lg">
+          {text.aboutText[0]}
+        </p>
         <p class="mt-6 flex gap-1 font-mono select-none">
           {swatches.map((name) => (
             <button
@@ -220,6 +210,25 @@ const contactLinks = [
             </button>
           ))}
         </p>
+      </div>
+    </div>
+    <div
+      data-reveal
+      class="mt-10 grid items-start gap-x-10 gap-y-8 lg:grid-cols-2"
+    >
+      <div class="max-w-xl space-y-4 text-base leading-relaxed text-foreground/90 sm:text-lg">
+        {text.aboutText.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div>
+        <dl class="grid gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-[9rem_1fr] sm:text-base">
+          {text.about.map((row) => (
+            <Fragment>
+              <dt class="text-accent-2">{row.key}</dt>
+              <dd class="text-foreground">{row.value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+        <WhatIDo lang={lang} class="mt-8" />
       </div>
     </div>
   </Section>
