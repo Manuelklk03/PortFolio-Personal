@@ -7,8 +7,8 @@ const es = {
   meta: {
     homeTitle: "Manuel Casinos Pérez · Desarrollador full stack junior en Valencia",
     homeDescription:
-      "Desarrollador web full stack junior en Valencia: Java, Spring Boot, Angular y React. Entregué una app con API REST y Docker y una web de cliente en 3 idiomas.",
-    ogAlt: "Manuel Casinos Pérez, desarrollador web full stack junior en Valencia",
+      "Desarrollador full stack junior en Valencia: Java, Spring Boot, Angular y React. Entregué una app con API REST y Docker y una web de cliente en 3 idiomas.",
+    ogAlt: "Manuel Casinos Pérez, desarrollador full stack junior en Valencia",
     projectTitle: "{title} · Manuel Casinos Pérez",
     projectShot: "Captura de {title}",
     notFoundTitle: "Página no encontrada · Manuel Casinos Pérez",
@@ -37,9 +37,9 @@ const es = {
     langGroup: "Idioma",
   },
   hero: {
-    role: "Desarrollador web full stack junior en Valencia.",
-    h1: "Manuel Casinos Pérez, desarrollador web full stack junior en Valencia",
-    stackLine: "Java · Spring Boot · Angular · TypeScript",
+    role: "Desarrollador full stack junior en Valencia.",
+    h1: "Manuel Casinos Pérez, desarrollador full stack junior en Valencia",
+    stackLine: "Java · Spring Boot · Angular · TypeScript · MongoDB · DevOps",
     projectsCommand: "ls proyectos",
     cvCommand: "cat cv.pdf",
     contactCommand: "cd contacto",
@@ -226,8 +226,8 @@ const en: Ui = {
   meta: {
     homeTitle: "Manuel Casinos Pérez · Junior Full Stack Developer in Valencia",
     homeDescription:
-      "Junior full stack web developer in Valencia: Java, Spring Boot, Angular and React. I delivered an app with a REST API and Docker and a client website in 3 languages.",
-    ogAlt: "Manuel Casinos Pérez, junior full stack web developer in Valencia",
+      "Junior full stack developer in Valencia: Java, Spring Boot, Angular and React. I delivered an app with a REST API and Docker and a client website in 3 languages.",
+    ogAlt: "Manuel Casinos Pérez, junior full stack developer in Valencia",
     projectTitle: "{title} · Manuel Casinos Pérez",
     projectShot: "Screenshot of {title}",
     notFoundTitle: "Page not found · Manuel Casinos Pérez",
@@ -256,9 +256,9 @@ const en: Ui = {
     langGroup: "Language",
   },
   hero: {
-    role: "Junior full stack web developer in Valencia.",
-    h1: "Manuel Casinos Pérez, junior full stack web developer in Valencia",
-    stackLine: "Java · Spring Boot · Angular · TypeScript",
+    role: "Junior full stack developer in Valencia.",
+    h1: "Manuel Casinos Pérez, junior full stack developer in Valencia",
+    stackLine: "Java · Spring Boot · Angular · TypeScript · MongoDB · DevOps",
     projectsCommand: "ls projects",
     cvCommand: "cat cv.pdf",
     contactCommand: "cd contact",

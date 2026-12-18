@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Cambiado
+
+- 2026-12-18: textos alineados con LinkedIn y GitHub tras completar el bootcamp Full Stack de The Bridge (dic 2026): cabecera «Desarrollador full stack junior» con MongoDB y DevOps añadidos a la línea de stack, formación como bootcamp completado conservando Santander Open Academy, Express y Kubernetes, idiomas EF SET como lectura C1/escucha C2, «qué hago» con NestJS/MongoDB/Docker/CI/CD sin quitar la línea de aprendizaje, y proyecto Furniro añadido tras ValveDex con captura del checkout. En español e inglés.
+
 ## [1.1.4] - 2026-12-11
 
 ### Corregido

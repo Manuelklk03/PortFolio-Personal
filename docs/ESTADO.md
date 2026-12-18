@@ -1,6 +1,6 @@
 # Estado actual y relevo
 
-Última actualización: 11 de diciembre de 2026. **Versión publicada: 1.1.4** (tag `v1.1.4`); lo posterior está en «Sin publicar» del CHANGELOG.
+Última actualización: 18 de diciembre de 2026. **Versión publicada: 1.1.4** (tag `v1.1.4`); lo posterior está en «Sin publicar» del CHANGELOG.
 Última sesión: recorrido de proyectos como `git log --graph`, selector de idioma visible, gafas de Neo y detalle de proyecto mejorado (rama `feature/recorrido-proyectos`).
 
 **Dominio:** `manuelcasinos.es` funciona en Vercel; `www` redirige (308) a la raíz. DNS en OVH. Search Console se registra como propiedad «Dominio» (TXT en `@`).
@@ -8,6 +8,8 @@
 ## Resumen del estado real
 
 La web tiene la estructura completa de una página con diseño ASCII art y terminal elegante: cabecera con navegación, nudo 3D ASCII, partículas del nombre interactivas, sobre mí con retrato ASCII + mosaico enfocado, proyectos reales como tarjetas que enlazan a su página de detalle (`/proyectos/<id>`), stack técnico con logos flotantes que toman su color de marca al seleccionarlos, terminal interactiva ejecutable con comandos, visor de CV en PDF integrado y contacto.
+
+**Cambios del 18 dic:** textos alineados con LinkedIn/GitHub (bootcamp The Bridge completado dic 2026, cabecera con MongoDB y DevOps, Furniro tras ValveDex, EF SET lectura C1/escucha C2), en ES y EN. `npm run check` sin errores y `npm run build` correcto (15 páginas). Pendiente: sustituir los PDF de CV cuando Manuel pase los nuevos post-bootcamp.
 
 **Cambios del 10-11 dic:**
 - Intro de Morfeo: la imagen se dimensiona con la altura de la ventana (`svh`) y el diálogo lleva `data-lenis-prevent`, así que cabe en portátiles y la página ya no aparece desplazada tras elegir píldora.
