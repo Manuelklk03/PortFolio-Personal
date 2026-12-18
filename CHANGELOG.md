@@ -6,6 +6,10 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Corregido
+
+- «Sobre mí» en escritorio ya no deja huecos grandes a la izquierda: el retrato y la presentación van en una fila, y la historia, la ficha de datos y «ls que-hago/» se reparten en dos columnas debajo. En pantallas menores de 1024 px todo se apila.
+
 ### Cambiado
 
 - CV en español y en inglés sustituidos por las versiones actualizadas (`public/cv/`).
