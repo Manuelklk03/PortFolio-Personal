@@ -166,8 +166,8 @@ const contactLinks = [
     title={t.sections.about.title}
     command={t.sections.about.command}
   >
-    <!-- Fila 1: retrato + presentación. Fila 2: historia a la izquierda y datos a la derecha,
-         para que ninguna columna se quede con huecos grandes junto a un texto largo. -->
+    <!-- Fila 1: retrato junto a la presentación y la ficha. Fila 2: tres tarjetas (logros, cómo trabajo
+         y qué busco). Fila 3: «ls que-hago/». Ninguna columna se queda con huecos junto a un texto largo. -->
     <div
       data-reveal
       class="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[auto_1fr]"
@@ -196,6 +196,14 @@ const contactLinks = [
         <p class="mt-4 max-w-xl text-base leading-relaxed text-foreground/90 sm:text-lg">
           {text.aboutText[0]}
         </p>
+        <dl class="mt-6 grid max-w-2xl gap-x-6 gap-y-2 font-mono text-sm sm:grid-cols-[7rem_1fr]">
+          {text.about.map((row) => (
+            <Fragment>
+              <dt class="text-accent-2">{row.key}</dt>
+              <dd class="text-foreground">{row.value}</dd>
+            </Fragment>
+          ))}
+        </dl>
         <p class="mt-6 flex gap-1 font-mono select-none">
           {swatches.map((name) => (
             <button
@@ -212,25 +220,28 @@ const contactLinks = [
         </p>
       </div>
     </div>
-    <div
-      data-reveal
-      class="mt-10 grid items-start gap-x-10 gap-y-8 lg:grid-cols-2"
-    >
-      <div class="max-w-xl space-y-4 text-base leading-relaxed text-foreground/90 sm:text-lg">
-        {text.aboutText.slice(1).map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-      <div>
-        <dl class="grid gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-[9rem_1fr] sm:text-base">
-          {text.about.map((row) => (
-            <Fragment>
-              <dt class="text-accent-2">{row.key}</dt>
-              <dd class="text-foreground">{row.value}</dd>
-            </Fragment>
-          ))}
-        </dl>
-        <WhatIDo lang={lang} class="mt-8" />
-      </div>
-    </div>
+    <ul data-reveal class="mt-10 grid gap-4 lg:grid-cols-3">
+      {
+        text.aboutText.slice(1).map((paragraph, index) => (
+          <li class="group flex flex-col border border-border bg-surface/40 p-5 transition-colors duration-300 hover:border-accent/60 motion-reduce:transition-none">
+            <p class="flex items-baseline justify-between gap-3 font-mono text-xs text-muted">
+              <span>
+                <span aria-hidden="true">$ </span>
+                {t.about.cards[index]?.command}
+              </span>
+              <span aria-hidden="true" class="text-accent">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </p>
+            <h3 class="mt-3 text-lg font-semibold tracking-tight text-foreground">
+              {t.about.cards[index]?.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-foreground/85 sm:text-base">{paragraph}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <WhatIDo lang={lang} class="mt-10" />
   </Section>
 
   <Section

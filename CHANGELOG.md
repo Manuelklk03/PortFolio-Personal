@@ -7,6 +7,7 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 ## Sin publicar
 
 ### Cambiado
+- Sobre mí: la ficha va junto al retrato y el texto largo se reparte en tres tarjetas (qué he hecho, cómo trabajo, qué busco); «ls que-hago/» es una rejilla de fichas numeradas a todo el ancho. Sin huecos junto al texto y la sección baja de 1440 a ~1550 px en lugar de alargarse con la columna de texto.
 - Proyectos como capítulos (`ProjectChapters.astro`, sustituye al recorrido `git log`): índice lateral con anclas y capítulo activo, un capítulo por proyecto con su portada en una ventana de terminal, visor de vistas (flechas, miniaturas, teclado, gesto, contador y ampliación en `<dialog>`), diff de funcionalidades y enlace al caso completo. Los proyectos en diseño muestran un plano de su alcance previsto, sin inventar capturas. Solo scroll normal de página, sin cálculos por fotograma al hacer scroll.
 - Rendimiento en portátil: el nudo 3D ASCII se dibuja en un lienzo diminuto y se escribe como un solo bloque de texto (antes copiaba el lienzo entero y reconstruía una tabla HTML en cada fotograma), a 24 fps; el nombre en partículas deja de repintarse con el ratón quieto o lejos; y el fondo de rejilla solo repinta la zona con actividad y se apaga con el ratón quieto. Con la CPU frenada 4x: inicio en reposo de 22 a 60 fps y de 101 % a 34 % de CPU; con el ratón sobre el inicio de 17 a unos 55 fps.
 
