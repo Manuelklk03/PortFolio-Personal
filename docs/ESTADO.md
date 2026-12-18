@@ -1,13 +1,13 @@
 # Estado actual y relevo
 
-Última actualización: 18 de diciembre de 2026. **Versión publicada: 1.2.0** (tag `v1.2.0`); lo posterior está en «Sin publicar» del CHANGELOG.
+Última actualización: 18 de diciembre de 2026. **Versión publicada: 1.2.1** (tag `v1.2.1`); lo posterior está en «Sin publicar» del CHANGELOG.
 Última sesión: proyectos como capítulos, Sobre mí editorial, fondos por sección, mejoras de rendimiento, capturas de Furniro y Digital Fit, galería nueva, LinkedIn y CV actualizados.
 
 **Dominio:** `manuelcasinos.es` funciona en Vercel; `www` redirige (308) a la raíz. DNS en OVH. Search Console se registra como propiedad «Dominio» (TXT en `@`).
 
 ## Resumen del estado real
 
-**Cambios del 18 dic (v1.2.0):** `ProjectChapters.astro` sustituye al recorrido `git log` (índice lateral, capítulo por proyecto, visor de vistas y plano para los proyectos en diseño); Sobre mí con ficha junto al retrato y tres tarjetas; fondos propios por sección (`Section.astro` con `ambient` y `src/scripts/ambient.ts`); nudo 3D y rejilla de fondo más ligeros; portadas y capturas nuevas de Furniro y Digital Fit; galería de detalle rehecha; enlace de LinkedIn y CV nuevos; capturas con revalidación en `vercel.json`. Sin GSAP (decisión en `docs/DECISIONES.md`).
+**Cambios del 18 dic (v1.2.0 y v1.2.1):** textos de PartePro y enlace de Digital Fit ajustados a sus repositorios (v1.2.1). `ProjectChapters.astro` sustituye al recorrido `git log` (índice lateral, capítulo por proyecto, visor de vistas y plano para los proyectos en diseño); Sobre mí con ficha junto al retrato y tres tarjetas; fondos propios por sección (`Section.astro` con `ambient` y `src/scripts/ambient.ts`); nudo 3D y rejilla de fondo más ligeros; portadas y capturas nuevas de Furniro y Digital Fit; galería de detalle rehecha; enlace de LinkedIn y CV nuevos; capturas con revalidación en `vercel.json`. Sin GSAP (decisión en `docs/DECISIONES.md`).
 
 La web tiene la estructura completa de una página con diseño ASCII art y terminal elegante: cabecera con navegación, nudo 3D ASCII, partículas del nombre interactivas, sobre mí con retrato ASCII + mosaico enfocado, proyectos reales como tarjetas que enlazan a su página de detalle (`/proyectos/<id>`), stack técnico con logos flotantes que toman su color de marca al seleccionarlos, terminal interactiva ejecutable con comandos, visor de CV en PDF integrado y contacto.
 

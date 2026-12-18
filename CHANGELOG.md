@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.2.1] - 2026-12-18
+
 ### Corregido
 - PartePro: el texto ya no dice que no hay código; refleja la base de frontend en Vue 3 y el esqueleto de backend en Spring Boot que hay en su repositorio. El repositorio de Digital Fit apunta a su nombre actual (`Digital-Fit-2.0`).
 
