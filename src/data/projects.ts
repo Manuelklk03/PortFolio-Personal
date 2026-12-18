@@ -79,7 +79,7 @@ const base: ProjectBase[] = [
     id: "valvedex",
     title: "ValveDex",
     monogram: "VDX",
-    technologies: ["React", "Next.js", "TypeScript", "Three.js"],
+    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js", "GSAP"],
     status: "in-progress",
     image: "/projects/valvedex.webp",
     repo: "https://github.com/Manuelklk03/ValveDex",

@@ -9,6 +9,7 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 ## [1.2.1] - 2026-12-18
 
 ### Corregido
+- Prácticas 2023-2024 con el nombre de su ciclo (CFGM SMR, IES Conselleria Campanar), zona de trabajo igualada con el README de GitHub (remoto en España, Europa o donde sea si aceptan residentes) y ValveDex con Tailwind CSS y GSAP.
 - PartePro: el texto ya no dice que no hay código; refleja la base de frontend en Vue 3 y el esqueleto de backend en Spring Boot que hay en su repositorio. El repositorio de Digital Fit apunta a su nombre actual (`Digital-Fit-2.0`).
 
 ## [1.2.0] - 2026-12-18
