@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { AsciiEffect } from "three/addons/effects/AsciiEffect.js";
 
 export interface AsciiSceneControls {
   setPaused: (paused: boolean) => void;
@@ -33,19 +32,45 @@ export function startAsciiScene(
   knot.rotation.set(0.4, 0.6, 0);
   scene.add(knot);
 
-  const effect = new AsciiEffect(renderer, " .:-=+*#%@", {
-    invert: true,
-    resolution: 0.18,
-  });
-  // Hereda el color del contenedor (text-accent) y deja ver el fondo.
-  effect.domElement.style.color = "inherit";
-  effect.domElement.style.backgroundColor = "transparent";
-  container.appendChild(effect.domElement);
+  // En vez de AsciiEffect (que copia el lienzo entero y reconstruye una tabla HTML en cada
+  // fotograma) se dibuja el nudo en un lienzo diminuto de una celda por píxel, se leen esos
+  // píxeles y se escribe un único bloque de texto. Mismo aspecto, mucho menos trabajo.
+  const RAMP = " .:-=+*#%@";
+  const CELL_W = 6.2;
+  const CELL_H = 10.5;
+  const output = document.createElement("pre");
+  output.style.cssText = `margin:0;color:inherit;background:transparent;font:${CELL_H}px/${CELL_H}px monospace;letter-spacing:0;white-space:pre;overflow:hidden;position:absolute;inset:0;`;
+  container.appendChild(output);
+  let cols = 1;
+  let rows = 1;
+  let pixels = new Uint8Array(4);
+  const context = renderer.getContext();
 
-  const render = () => effect.render(scene, camera);
+  const render = () => {
+    renderer.render(scene, camera);
+    context.readPixels(0, 0, cols, rows, context.RGBA, context.UNSIGNED_BYTE, pixels);
+    const lines: string[] = [];
+    // readPixels devuelve las filas de abajo arriba: se recorren al revés.
+    for (let y = rows - 1; y >= 0; y--) {
+      let line = "";
+      const offset = y * cols * 4;
+      for (let x = 0; x < cols; x++) {
+        const level = (pixels[offset + x * 4] ?? 0) / 255;
+        line += RAMP[Math.min(RAMP.length - 1, Math.floor(level * RAMP.length))];
+      }
+      lines.push(line);
+    }
+    output.textContent = lines.join("\n");
+  };
 
   const resize = () => {
     const { width, height } = container.getBoundingClientRect();
+    cols = Math.max(1, Math.floor(width / CELL_W));
+    rows = Math.max(1, Math.floor(height / CELL_H));
+    pixels = new Uint8Array(cols * rows * 4);
+    // El lienzo tiene una celda por píxel; la cámara usa la proporción real para que no se deforme.
+    renderer.setPixelRatio(1);
+    renderer.setSize(cols, rows, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     // El nudo se coloca en la mitad derecha para dejar libre el texto del inicio.
@@ -54,7 +79,6 @@ export function startAsciiScene(
       camera.position.z *
       Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     knot.position.x = visibleHeight * camera.aspect * 0.22;
-    effect.setSize(width, height);
     render();
   };
   resize();
@@ -69,9 +93,9 @@ export function startAsciiScene(
 
   const tick = (now: number) => {
     frameId = requestAnimationFrame(tick);
-    // Unos 30 fotogramas por segundo bastan y ahorran batería.
+    // Unos 24 fotogramas por segundo bastan para un giro lento y ahorran batería.
     const delta = now - last;
-    if (delta < 33) return;
+    if (delta < 42) return;
     last = now;
     // El tiempo solo avanza mientras se anima, así al reanudar no da saltos.
     time += Math.min(delta, 100) / 1000;

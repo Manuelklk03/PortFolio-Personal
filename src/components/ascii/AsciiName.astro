@@ -83,6 +83,11 @@ const art = lines
       let charWidth = 0;
       let frameId: number | null = null;
       const pointer = { x: -9999, y: -9999 };
+      // Tamaño del nombre y último movimiento del ratón: el bucle solo corre si el ratón está
+      // cerca del nombre y se está moviendo; si no, las partículas se asientan y se para.
+      let areaWidth = 0;
+      let areaHeight = 0;
+      let lastMove = 0;
       let dustColor = "#ddf7f0";
 
       const setup = (intro: boolean) => {
@@ -96,6 +101,8 @@ const art = lines
 
         const computed = getComputedStyle(pre);
         const rect = pre.getBoundingClientRect();
+        areaWidth = rect.width;
+        areaHeight = rect.height;
         const dpr = Math.min(window.devicePixelRatio, 2);
         // Tamaño en píxeles de dispositivo enteros: un canvas con medidas fraccionarias se reescala y se ve borroso.
         const pixelWidth = Math.round(rect.width * dpr);
@@ -170,7 +177,12 @@ const art = lines
         }
 
         // Sin movimiento, con el ratón lejos o fuera de pantalla, el bucle se para.
-        const pointerNear = pointer.x > -RADIUS && pointer.y > -RADIUS;
+        const pointerNear =
+          performance.now() - lastMove < 150 &&
+          pointer.x > -RADIUS &&
+          pointer.y > -RADIUS &&
+          pointer.x < areaWidth + RADIUS &&
+          pointer.y < areaHeight + RADIUS;
         frameId =
           visible && (moving || pointerNear)
             ? requestAnimationFrame(draw)
@@ -188,6 +200,7 @@ const art = lines
         const rect = canvas.getBoundingClientRect();
         pointer.x = event.clientX - rect.left;
         pointer.y = event.clientY - rect.top;
+        lastMove = performance.now();
         play();
       };
 
