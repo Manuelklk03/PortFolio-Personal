@@ -68,4 +68,4 @@ La web tiene la estructura completa de una página con diseño ASCII art y termi
 
 1. Revisar en producción la `v1.1.4` (recorrido de proyectos, selector de idioma, gafas de Neo, detalle de proyecto) en escritorio y móvil.
 2. Optimización (LCP móvil al límite, chunk de Three.js, imágenes) y capturas por secciones de Digital Fit y ValveDex (`gallery` en `src/data/projects.ts`) cuando haya demo.
-3. Dato pendiente de Manuel: nombre exacto del ciclo de las prácticas de 2023-2024. ESLint + `npm run lint` y SonarQube.
+3. ESLint + `npm run lint` y SonarQube. Digital Fit: añadir su demo cuando la beta 2.0 esté desplegada (hoy `digital-fit.netlify.app` devuelve 404).
