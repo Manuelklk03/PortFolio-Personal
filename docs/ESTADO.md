@@ -1,6 +1,6 @@
 # Estado actual y relevo
 
-Última actualización: 18 de diciembre de 2026. **Versión publicada: 1.2.1** (tag `v1.2.1`); lo posterior está en «Sin publicar» del CHANGELOG.
+Última actualización: 18 de diciembre de 2026. **Versión publicada: 1.2.2** (tag `v1.2.2`); lo posterior está en «Sin publicar» del CHANGELOG.
 Última sesión: proyectos como capítulos, Sobre mí editorial, fondos por sección, mejoras de rendimiento, capturas de Furniro y Digital Fit, galería nueva, LinkedIn y CV actualizados.
 
 **Dominio:** `manuelcasinos.es` funciona en Vercel; `www` redirige (308) a la raíz. DNS en OVH. Search Console se registra como propiedad «Dominio» (TXT en `@`).
