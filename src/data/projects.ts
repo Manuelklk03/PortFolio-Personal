@@ -58,7 +58,7 @@ const base: ProjectBase[] = [
       "/projects/digital-fit-mapa.webp",
       "/projects/digital-fit-progreso.webp",
     ],
-    repo: "https://github.com/Manuelklk03/Digital-Fit-Proyecto",
+    repo: "https://github.com/Manuelklk03/Digital-Fit-2.0",
   },
   {
     id: "cerrajeria-noa",
@@ -208,9 +208,9 @@ const text: Record<Lang, Record<string, ProjectText>> = {
     partepro: {
       kind: "Gestión de intervenciones técnicas",
       description:
-        "Gestión de avisos e intervenciones para técnicos a domicilio en 4 pasos: recibir un aviso, asignar una visita, registrar la intervención y emitir el parte. Está en fase de diseño: hoy es documentación y plan de trabajo (Vue 3, TypeScript, Spring Boot y PostgreSQL), sin aplicación ejecutable.",
+        "Gestión de avisos e intervenciones para técnicos a domicilio en 4 pasos: recibir un aviso, asignar una visita, registrar la intervención y emitir el parte. Está en fase de diseño: hay una base de frontend en Vue 3 y TypeScript y un esqueleto de backend en Spring Boot con migración de base de datos, pero el recorrido todavía no se puede usar.",
       personalContribution:
-        "Proyecto personal en diseño. He documentado el flujo de cuatro pasos y el stack previsto; todavía no hay código de la aplicación ni validación con usuarios.",
+        "Proyecto personal en diseño. He documentado el flujo de cuatro pasos y el stack, y he creado la base de frontend y el esqueleto del backend; faltan el recorrido funcional, la demo y la validación con usuarios.",
       features: [
         "Recibir un aviso de un cliente",
         "Asignar una visita a un técnico",
@@ -309,9 +309,9 @@ const text: Record<Lang, Record<string, ProjectText>> = {
     partepro: {
       kind: "Field service management",
       description:
-        "Request and visit management for technicians working at customers' homes, in 4 steps: receive a service request, schedule a visit, record the work and issue a service report. It is in the design phase: today it is documentation and a work plan (Vue 3, TypeScript, Spring Boot and PostgreSQL), with no runnable application.",
+        "Request and visit management for technicians working at customers' homes, in 4 steps: receive a service request, schedule a visit, record the work and issue a service report. It is in the design phase: there is a Vue 3 and TypeScript front-end base and a Spring Boot back-end skeleton with a database migration, but the flow cannot be used yet.",
       personalContribution:
-        "A personal project in design. I have documented the four-step flow and the planned stack; there is no application code yet and no validation with users.",
+        "A personal project in design. I have documented the four-step flow and the stack, and built the front-end base and the back-end skeleton; the working flow, a demo and validation with users are still missing.",
       features: [
         "Receive a service request from a customer",
         "Assign a visit to a technician",

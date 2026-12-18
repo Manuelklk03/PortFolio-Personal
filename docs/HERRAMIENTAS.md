@@ -54,7 +54,7 @@ Manuel quiere usar estas librerías cuando se llegue a la fase de diseño y anim
 | shadcn/ui | Componentes accesibles (botones, diálogos, menús…) que se copian al proyecto y se estilan con Tailwind. | Tiene guía de instalación para Astro: sus componentes son de React y se usan como islas solo si son interactivos. Se inicializa con su CLI. Su tema usa variables CSS: adaptarlas a la paleta del portfolio en lugar de mantener dos sistemas de colores. Añadir solo los componentes que se usen. |
 | React Bits | Componentes animados y efectos de texto/fondo para dar personalidad. | Elegir la variante TypeScript + Tailwind. Se copian componentes concretos (se pueden añadir con el CLI de shadcn). Usar pocos y con intención; revisar sus dependencias antes de añadir cada uno. |
 | GSAP | Animaciones (entrada de secciones, scroll con ScrollTrigger, texto). | En Astro, para animar HTML estático basta un `<script>` en el componente `.astro`. Dentro de islas de React, usar `@gsap/react` y su hook `useGSAP` para limpiar las animaciones. Registrar los plugins de GSAP que se usen. |
-| Three.js + React Three Fiber (+ drei) | Escenas 3D. Su uso en ValveDex está pendiente de confirmar; aquí solo si Manuel lo decide. | Pesadas: cargar solo donde se usen. |
+| Three.js + React Three Fiber (+ drei) | Escenas 3D. ValveDex ya la usa (Three.js y React Three Fiber, confirmado en su `package.json`); en este portfolio, solo si Manuel lo decide. | Pesadas: cargar solo donde se usen. |
 | Lenis | Scroll suave. | En Astro se inicia en un `<script>` del layout (no necesita React). Si se usa con GSAP ScrollTrigger, sincronizarlos (Lenis debe avisar a ScrollTrigger en cada scroll). Comprobar que los enlaces a secciones (`#proyectos`…) siguen funcionando. |
 
 Criterios comunes:

@@ -63,7 +63,6 @@ La web tiene la estructura completa de una página con diseño ASCII art y termi
 
 ## Datos o decisiones pendientes de Manuel
 
-- ¿ValveDex usa Three.js / React Three Fiber? (solo afecta a `docs/HERRAMIENTAS.md`).
 
 ## Próximo paso concreto
 
