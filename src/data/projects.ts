@@ -84,7 +84,6 @@ const base: ProjectBase[] = [
     monogram: "FUR",
     technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Docker", "CI/CD"],
     status: "completed",
-    image: "/projects/furniro.webp",
     repo: "https://github.com/migueldonaire/furniro-bootcamp-fullstack",
   },
   {
