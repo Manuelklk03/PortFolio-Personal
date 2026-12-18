@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
-import ProjectJourney from "../components/ProjectJourney.astro";
+import ProjectChapters from "../components/ProjectChapters.astro";
 import CvPreview from "../components/CvPreview.astro";
 import Terminal from "../components/Terminal.astro";
 import ContactMail from "../components/ContactMail.astro";
@@ -278,7 +278,7 @@ const contactLinks = [
     title={t.sections.projects.title}
     command={t.sections.projects.command}
   >
-    <ProjectJourney lang={lang} projects={projects} />
+    <ProjectChapters lang={lang} projects={projects} />
   </Section>
 
   <Section

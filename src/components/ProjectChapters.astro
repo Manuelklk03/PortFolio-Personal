@@ -1,0 +1,469 @@
+---
+// Proyectos como capítulos: un índice lateral (un `git log` compacto con anclas reales) y un capítulo
+// por proyecto con su portada en una ventana de terminal, un visor de vistas (flechas, miniaturas,
+// teclado, gesto y ampliación) y el detalle. Todo es scroll normal de página: no hay pin, ni scroll
+// horizontal, ni captura de rueda. Sin JavaScript se ve la portada y los textos de cada capítulo.
+// Los proyectos sin capturas (en diseño) muestran un plano con el alcance previsto, sin inventar nada.
+import type { Project } from "@/data/projects";
+import { blockLetters } from "@/lib/ascii-art";
+import { getTechIcon } from "@/lib/tech-icons";
+import { statusColor } from "@/lib/project-status";
+import { format, getUi, projectPath, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+
+const { lang, projects } = Astro.props;
+const ui = getUi(lang);
+const t = ui.project;
+const c = t.chapters;
+
+// Rama de cada estado, como en git: terminado en main, en desarrollo en feature/, en diseño en design/.
+const branchName = (project: Project) =>
+  project.status === "completed"
+    ? "main"
+    : `${project.status === "in-progress" ? "feature" : "design"}/${project.id}`;
+
+// Vistas de cada proyecto: la portada y las capturas de la galería, si las tiene.
+const views = (project: Project) => [
+  ...(project.image
+    ? [{ src: project.image, alt: format(c.coverAlt, { title: project.title }) }]
+    : []),
+  ...(project.gallery ?? []),
+];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<div data-chapters class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
+  <aside class="lg:order-first">
+    <p class="max-w-2xl font-mono text-xs leading-relaxed text-muted lg:max-w-none">{c.intro}</p>
+    <nav aria-label={c.railAria} class="mt-5 lg:sticky lg:top-24">
+      <ol class="flex flex-wrap gap-2 lg:block lg:gap-0">
+        {
+          projects.map((project, index) => (
+            <li class="lg:relative lg:pb-5 lg:pl-6 lg:last:pb-0">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute top-2 bottom-0 left-[5px] hidden w-px bg-border",
+                  index === projects.length - 1 ? "lg:hidden" : "lg:block",
+                ]}
+              />
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute top-[7px] left-0 hidden size-[11px] rounded-full border lg:block",
+                  project.status === "completed" && "border-accent bg-accent",
+                  project.status === "in-progress" &&
+                    "border-accent bg-[linear-gradient(90deg,var(--color-accent)_50%,var(--color-background)_50%)]",
+                  project.status === "planned" && "border-dashed border-muted bg-background",
+                ]}
+              />
+              <a
+                href={`#chapter-${project.id}`}
+                data-chapter-link={project.id}
+                class="term-select inline-flex min-h-11 items-center gap-2 border border-border px-3 font-mono text-xs text-muted transition-colors hover:text-foreground aria-[current=true]:border-accent aria-[current=true]:text-accent lg:min-h-0 lg:border-0 lg:px-0 lg:py-0.5 lg:text-sm lg:aria-[current=true]:translate-x-1"
+              >
+                <span aria-hidden="true" class="hidden text-muted/70 lg:inline">{pad(index + 1)}</span>
+                {project.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </aside>
+
+  <div class="min-w-0">
+    {
+      projects.map((project, index) => {
+        const shots = views(project);
+        const detailUrl = projectPath(lang, project.id);
+        const external = project.demo
+          ? { href: project.demo, label: t.openWeb }
+          : project.repo
+            ? { href: project.repo, label: t.viewCode }
+            : null;
+        const status = project.status;
+        return (
+          <article
+            id={`chapter-${project.id}`}
+            data-chapter
+            data-chapter-id={project.id}
+            aria-labelledby={`chapter-title-${project.id}`}
+            class="scroll-mt-24 border-t border-border pt-6 pb-14 first:border-t-0 first:pt-0 lg:pb-20"
+          >
+            <header data-reveal>
+              <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs text-muted">
+                <span aria-hidden="true" class="text-muted/70">
+                  {pad(index + 1)}/{pad(projects.length)}
+                </span>
+                <span>
+                  <span aria-hidden="true">$ </span>
+                  {c.checkout}
+                  <span class="text-accent-2"> {branchName(project)}</span>
+                </span>
+                {project.period && <span class="text-foreground">{project.period}</span>}
+                <span>{project.kind}</span>
+                <span class={statusColor[status]}>[{t.status[status]}]</span>
+              </p>
+              <h3
+                id={`chapter-title-${project.id}`}
+                class="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+              >
+                {project.title}
+              </h3>
+            </header>
+
+            <div data-reveal data-stage class="mt-6">
+              {shots.length > 0 ? (
+                <div class="border border-border bg-surface/40">
+                  <div class="flex items-center gap-3 border-b border-border px-3 py-2 font-mono text-[11px] text-muted">
+                    <span aria-hidden="true" class="flex gap-1.5">
+                      <span class="size-2 rounded-full bg-border"></span>
+                      <span class="size-2 rounded-full bg-border"></span>
+                      <span class="size-2 rounded-full bg-accent/70"></span>
+                    </span>
+                    <span class="min-w-0 truncate">~/proyectos/{project.id}</span>
+                    <span
+                      data-counter
+                      aria-hidden="true"
+                      hidden
+                      class="ml-auto shrink-0 tabular-nums text-accent"
+                    >
+                      1/{shots.length}
+                    </span>
+                  </div>
+                  <div
+                    data-viewport
+                    tabindex="0"
+                    role="group"
+                    aria-roledescription="carousel"
+                    aria-label={format(c.viewsAria, { title: project.title })}
+                    class="relative aspect-[16/10] touch-pan-y overflow-hidden bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {shots.map((shot, shotIndex) => (
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        width="1200"
+                        height="750"
+                        loading={index === 0 && shotIndex === 0 ? "eager" : "lazy"}
+                        data-shot={shotIndex}
+                        hidden={shotIndex > 0}
+                        class="absolute inset-0 h-full w-full object-cover object-top"
+                      />
+                    ))}
+                    {shots.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          data-prev
+                          hidden
+                          aria-label={c.prev}
+                          class="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center border border-accent/60 bg-background/80 font-mono text-lg text-accent backdrop-blur-sm transition hover:bg-accent hover:text-background focus-visible:outline-2 focus-visible:outline-accent"
+                        >
+                          <span aria-hidden="true">←</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-next
+                          hidden
+                          aria-label={c.next}
+                          class="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center border border-accent/60 bg-background/80 font-mono text-lg text-accent transition hover:bg-accent hover:text-background focus-visible:outline-2 focus-visible:outline-accent"
+                        >
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      data-zoom
+                      hidden
+                      aria-label={c.zoom}
+                      class="absolute top-2 right-2 grid size-11 place-items-center border border-border bg-background/80 font-mono text-base text-foreground transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-9"
+                    >
+                      <span aria-hidden="true">⤢</span>
+                    </button>
+                  </div>
+                  <p
+                    data-caption
+                    hidden
+                    class="border-t border-border px-3 py-2 font-sans text-xs leading-snug text-muted"
+                  >
+                    {shots[0]?.alt}
+                  </p>
+                  {shots.length > 1 && (
+                    <div
+                      data-thumbs
+                      hidden
+                      class="grid grid-cols-4 gap-2 border-t border-border p-2 sm:grid-cols-6"
+                    >
+                      {shots.map((shot, shotIndex) => (
+                        <button
+                          type="button"
+                          data-thumb={shotIndex}
+                          aria-pressed={shotIndex === 0 ? "true" : "false"}
+                          aria-label={format(c.viewOf, { n: shotIndex + 1, total: shots.length })}
+                          class="relative aspect-[16/10] overflow-hidden border border-border opacity-55 transition hover:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-pressed:border-accent aria-pressed:opacity-100"
+                        >
+                          <img
+                            src={shot.src}
+                            alt=""
+                            width="1200"
+                            height="750"
+                            loading="lazy"
+                            class="h-full w-full object-cover object-top"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div class="border border-dashed border-border bg-surface/30 p-4 sm:p-6">
+                  <p class="font-mono text-[11px] text-muted">
+                    <span aria-hidden="true">// </span>{c.blueprint}
+                  </p>
+                  <div class="mt-4 grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)]">
+                    <pre
+                      aria-hidden="true"
+                      class="overflow-hidden font-mono text-[clamp(10px,2.4vw,18px)] leading-none text-accent-2 select-none">{blockLetters(project.monogram)}</pre>
+                    <ul class="grid gap-2 sm:grid-cols-2">
+                      {(project.features ?? []).slice(0, 4).map((feature) => (
+                        <li class="border border-dashed border-muted/60 px-3 py-2 font-sans text-xs leading-snug text-muted">
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p class="mt-4 font-mono text-xs text-accent-2">{c.noDemo}</p>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+              <div data-reveal class="min-w-0">
+                <p class="max-w-xl font-sans text-base leading-relaxed text-muted">
+                  {project.description}
+                </p>
+                <div class="mt-6 font-mono">
+                  <h4 class="text-xs text-accent-2">{t.role}</h4>
+                  <p class="mt-2 max-w-xl border-l-2 border-accent/60 pl-3 font-sans text-sm leading-relaxed text-muted">
+                    {project.personalContribution}
+                  </p>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-3 font-mono text-sm">
+                  <a
+                    href={detailUrl}
+                    class="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2 font-medium text-background transition hover:bg-foreground sm:min-h-0"
+                  >
+                    {c.fullCase}
+                    <span aria-hidden="true">→</span>
+                    <span class="sr-only">{format(t.ofProject, { title: project.title })}</span>
+                  </a>
+                  {external && (
+                    <a
+                      href={external.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="term-select inline-flex min-h-11 items-center gap-2 border border-accent/50 px-5 py-2 text-accent sm:min-h-0"
+                    >
+                      {external.label}
+                      <span aria-hidden="true">↗</span>
+                      <span class="sr-only">{format(t.newTab, { title: project.title })}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div data-reveal class="min-w-0 font-mono">
+                {project.features && project.features.length > 0 && (
+                  <div>
+                    <h4 class="text-xs text-accent-2">
+                      {status === "completed" ? t.featuresDone : t.featuresPlanned}
+                    </h4>
+                    <ul class="mt-2 border border-border bg-surface/40">
+                      {project.features.map((feature) => (
+                        <li class="flex gap-3 border-b border-border/60 bg-accent/5 px-3 py-1.5 last:border-b-0">
+                          <span aria-hidden="true" class="font-bold text-accent select-none">
+                            +
+                          </span>
+                          <span class="font-sans text-sm leading-snug text-foreground/90">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.techAria}>
+                  {project.technologies.map((tech) => {
+                    const icon = getTechIcon(tech);
+                    return (
+                      <li class="inline-flex items-center gap-2 border border-border px-2.5 py-1 text-xs text-muted">
+                        {icon.kind === "path" && (
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            class="size-3.5"
+                          >
+                            <path d={icon.path} />
+                          </svg>
+                        )}
+                        {tech}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <dialog
+    data-lightbox
+    data-lenis-prevent
+    aria-label={c.zoom}
+    class="m-auto max-h-[92svh] max-w-[min(96vw,1400px)] border border-accent/40 bg-background p-0 text-foreground backdrop:bg-black/80"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-border px-3 py-2 font-mono text-xs text-muted">
+      <span data-lightbox-title class="min-w-0 truncate"></span>
+      <button
+        type="button"
+        data-lightbox-close
+        class="term-select min-h-11 border border-border px-3 text-accent sm:min-h-0 sm:py-1"
+      >
+        {c.close} <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+    <div data-lightbox-stage></div>
+    <p data-lightbox-caption class="border-t border-border px-3 py-2 font-sans text-xs text-muted"></p>
+  </dialog>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-chapters]");
+
+  if (root) {
+    const chapters = [...root.querySelectorAll<HTMLElement>("[data-chapter]")];
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-chapter-link]")];
+    const lightbox = root.querySelector<HTMLDialogElement>("[data-lightbox]");
+
+    // Índice: marca el capítulo que cruza la franja central de la ventana (sin leer layout en cada scroll).
+    const setCurrent = (id: string) =>
+      links.forEach((link) =>
+        link.setAttribute("aria-current", String(link.dataset.chapterLink === id)),
+      );
+    if (chapters[0]?.dataset.chapterId) setCurrent(chapters[0].dataset.chapterId);
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+            setCurrent(entry.target.dataset.chapterId ?? "");
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    chapters.forEach((chapter) => spy.observe(chapter));
+
+    // Visor de vistas de cada capítulo.
+    chapters.forEach((chapter) => {
+      const viewport = chapter.querySelector<HTMLElement>("[data-viewport]");
+      if (!viewport) return;
+      const shots = [...viewport.querySelectorAll<HTMLImageElement>("[data-shot]")];
+      const thumbs = [...chapter.querySelectorAll<HTMLButtonElement>("[data-thumb]")];
+      const counter = chapter.querySelector<HTMLElement>("[data-counter]");
+      const caption = chapter.querySelector<HTMLElement>("[data-caption]");
+      const title = chapter.querySelector("h3")?.textContent?.trim() ?? "";
+      let current = 0;
+
+      // Con JavaScript aparecen las ayudas que sin él no funcionarían.
+      chapter.querySelectorAll<HTMLElement>("[data-prev], [data-next], [data-zoom], [data-thumbs], [data-caption], [data-counter]")
+        .forEach((el) => {
+          el.hidden = false;
+        });
+
+      const show = (n: number) => {
+        current = (n + shots.length) % shots.length;
+        shots.forEach((shot, i) => {
+          shot.hidden = i !== current;
+        });
+        thumbs.forEach((thumb, i) => thumb.setAttribute("aria-pressed", String(i === current)));
+        if (counter) counter.textContent = `${current + 1}/${shots.length}`;
+        if (caption) caption.textContent = shots[current]?.alt ?? "";
+      };
+
+      // Al acercarse, se cargan todas las vistas del capítulo para que el cambio sea instantáneo.
+      const preload = () =>
+        shots.forEach((shot) => {
+          shot.loading = "eager";
+        });
+      chapter.addEventListener("pointerenter", preload, { once: true });
+      chapter.addEventListener("focusin", preload, { once: true });
+
+      chapter.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));
+      chapter.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
+      thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+
+      viewport.addEventListener("keydown", (event) => {
+        if (shots.length < 2) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          show(current + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(current - 1);
+        }
+      });
+
+      // Gesto horizontal en pantallas táctiles; el vertical sigue siendo scroll de página (touch-pan-y).
+      let startX = 0;
+      let startY = 0;
+      viewport.addEventListener("pointerdown", (event) => {
+        startX = event.clientX;
+        startY = event.clientY;
+      });
+      viewport.addEventListener("pointerup", (event) => {
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (event.pointerType === "touch" && shots.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          show(current + (dx < 0 ? 1 : -1));
+        }
+      });
+
+      // Ampliación en un <dialog> nativo (foco atrapado, Esc para cerrar).
+      const openZoom = () => {
+        const shot = shots[current];
+        const stage = lightbox?.querySelector("[data-lightbox-stage]");
+        if (!lightbox || !shot || !stage) return;
+        const img = document.createElement("img");
+        img.src = shot.currentSrc || shot.src;
+        img.alt = shot.alt;
+        img.className = "block max-h-[78svh] w-auto max-w-full";
+        stage.replaceChildren(img);
+        const cap = lightbox.querySelector("[data-lightbox-caption]");
+        if (cap) cap.textContent = shot.alt;
+        const head = lightbox.querySelector("[data-lightbox-title]");
+        if (head) head.textContent = `${title} · ${current + 1}/${shots.length}`;
+        lightbox.showModal();
+      };
+      chapter.querySelector("[data-zoom]")?.addEventListener("click", openZoom);
+      shots.forEach((shot) => shot.addEventListener("click", openZoom));
+    });
+
+    lightbox?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => lightbox.close());
+    // Clic fuera de la imagen (en el fondo) cierra el diálogo.
+    lightbox?.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+</script>
