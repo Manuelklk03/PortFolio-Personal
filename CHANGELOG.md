@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.2.0] - 2026-12-18
+
 ### Cambiado
 - Fondos propios por sección, ligeros: puntos en Sobre mí, circuito con pulsos en Stack (lienzo), líneas de grafo en Proyectos, trama de código en CV, señal ASCII en Contacto (lienzo) y líneas de terminal en Terminal. Los lienzos solo corren con la sección a la vista y la pestaña activa, a ~24 fps y con la densidad del píxel limitada; con `prefers-reduced-motion` pintan un único fotograma.
 - Sobre mí: la ficha va junto al retrato y el texto largo se reparte en tres tarjetas (qué he hecho, cómo trabajo, qué busco); «ls que-hago/» es una rejilla de fichas numeradas a todo el ancho. Sin huecos junto al texto y la sección baja de 1440 a ~1550 px en lugar de alargarse con la columna de texto.
