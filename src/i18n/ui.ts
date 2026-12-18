@@ -55,6 +55,11 @@ const es = {
   about: {
     portraitAlt: "Foto de Manuel Casinos Pérez",
     whatIDoTitle: "$ ls que-hago/",
+    cards: [
+      { command: "cat logros.md", title: "Qué he hecho" },
+      { command: "cat como-trabajo.md", title: "Cómo trabajo" },
+      { command: "cat busco.md", title: "Qué busco" },
+    ],
     swatchLabel: "Copiar el color {name} del tema",
   },
   stack: { base: "--base", learning: "--aprendiendo" },
@@ -276,6 +281,11 @@ const en: Ui = {
   about: {
     portraitAlt: "Photo of Manuel Casinos Pérez",
     whatIDoTitle: "$ ls what-i-do/",
+    cards: [
+      { command: "cat results.md", title: "What I have done" },
+      { command: "cat how-i-work.md", title: "How I work" },
+      { command: "cat looking-for.md", title: "What I am looking for" },
+    ],
     swatchLabel: "Copy the theme's {name} colour",
   },
   stack: { base: "--base", learning: "--learning" },
