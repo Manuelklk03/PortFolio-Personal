@@ -163,6 +163,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.about}
+    ambient="dots"
     title={t.sections.about.title}
     command={t.sections.about.command}
   >
@@ -246,6 +247,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.stack}
+    ambient="circuit"
     title={t.sections.stack.title}
     command={t.sections.stack.command}
   >
@@ -275,6 +277,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.projects}
+    ambient="graph"
     title={t.sections.projects.title}
     command={t.sections.projects.command}
   >
@@ -283,6 +286,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.cv}
+    ambient="code"
     title={t.sections.cv.title}
     command={t.sections.cv.command}
   >
@@ -298,6 +302,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.contact}
+    ambient="signal"
     title={t.sections.contact.title}
     command={t.sections.contact.command}
   >
@@ -328,6 +333,7 @@ const contactLinks = [
 
   <Section
     id={t.ids.terminal}
+    ambient="scan"
     title={t.sections.terminal.title}
     command={t.sections.terminal.command}
   >
@@ -347,6 +353,7 @@ const contactLinks = [
     import { initReveal } from "@/scripts/reveal";
     import { initScramble } from "@/scripts/scramble";
     import { initEasterEggs } from "@/scripts/easter-eggs";
+    import { initAmbient } from "@/scripts/ambient";
     import { initPortraitMosaic } from "@/scripts/portrait-mosaic";
     import { whenIntroDone } from "@/scripts/intro-gate";
     initScramble();
@@ -354,6 +361,8 @@ const contactLinks = [
     const portraitRoot = document.querySelector<HTMLElement>("[data-portrait]");
     // El retrato se anima cuando ya se ha elegido píldora y se entra en la página.
     if (portraitRoot) whenIntroDone(() => initPortraitMosaic(portraitRoot));
+    // Fondos de sección en lienzo (circuito y señal): también esperan a la elección de píldora.
+    whenIntroDone(initAmbient);
     // La entrada del inicio la hacen las partículas del nombre; aquí solo las secciones.
     initReveal();
   </script>

@@ -1,20 +1,46 @@
 ---
 // Sección con título de terminal: `~/id $ comando`. El título real queda para lectores de pantalla.
+type Ambient = "dots" | "circuit" | "graph" | "code" | "signal" | "scan";
+
 interface Props {
   id: string;
   title: string;
   command: string;
+  // Fondo propio de la sección (decorativo): puntos, circuito, grafo, código, señal o líneas de terminal.
+  ambient?: Ambient;
 }
 
-const { id, title, command } = Astro.props;
+const { id, title, command, ambient } = Astro.props;
+
+// «circuit» y «signal» se dibujan en lienzo (src/scripts/ambient.ts); el resto es CSS puro.
+const canvasModes: Ambient[] = ["circuit", "signal"];
+const fade = "[mask-image:radial-gradient(ellipse_85%_75%_at_50%_50%,#000_25%,transparent_100%)]";
+const ambientClass: Record<Ambient, string> = {
+  dots: "bg-[radial-gradient(circle_at_1px_1px,color-mix(in_oklab,var(--color-accent)_30%,transparent)_1px,transparent_0)] bg-[length:24px_24px] [mask-image:radial-gradient(ellipse_70%_75%_at_30%_40%,#000_0%,transparent_78%)]",
+  graph:
+    "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--color-accent)_11%,transparent)_1px,transparent_1px)] bg-[length:120px_100%] [mask-image:linear-gradient(transparent,#000_18%,#000_82%,transparent)]",
+  code: "bg-[repeating-linear-gradient(0deg,color-mix(in_oklab,var(--color-accent)_10%,transparent)_0_1px,transparent_1px_16px)] [mask-image:radial-gradient(ellipse_70%_65%_at_75%_45%,#000_0%,transparent_80%)]",
+  scan: "bg-[repeating-linear-gradient(0deg,color-mix(in_oklab,var(--color-foreground)_6%,transparent)_0_1px,transparent_1px_3px)] [mask-image:linear-gradient(transparent,#000_25%,#000_75%,transparent)]",
+  circuit: fade,
+  signal: fade,
+};
 ---
 
 <section
   id={id}
   aria-labelledby={`${id}-title`}
-  class="scroll-mt-20 py-16 sm:py-20"
+  class="relative scroll-mt-20 py-16 sm:py-20"
 >
-  <div class="mx-auto max-w-5xl px-4">
+  {
+    ambient && (
+      <div
+        aria-hidden="true"
+        data-ambient-canvas={canvasModes.includes(ambient) ? ambient : undefined}
+        class:list={["pointer-events-none absolute inset-0 overflow-hidden", ambientClass[ambient]]}
+      />
+    )
+  }
+  <div class="relative mx-auto max-w-5xl px-4">
     <h2
       id={`${id}-title`}
       data-scramble-trigger
