@@ -11,7 +11,7 @@ Información aportada anteriormente por Manuel. Sirve como base, pero antes de p
 - Aprendizaje por cuenta propia: React y Next.js. Confirmado por Manuel el 6 nov 2026: también Astro, PostgreSQL, Express.js y Python (se muestran como «aprendiendo», no como dominio).
 - Python figura en «aprendiendo» desde el 6 nov 2026 por indicación de Manuel. No presentarlo como un conocimiento demostrado sin un proyecto.
 - GitHub: https://github.com/Manuelklk03
-- LinkedIn: https://www.linkedin.com/in/manuel-casinos-perez/
+- LinkedIn: https://www.linkedin.com/in/manuel-casinos-perez-valencia-desarrollador-full-stack-junior-java-typescript-react-angular-remoto/
 - Correo público: manuelcp420@gmail.com (confirmado por Manuel el 31 de octubre de 2026). CV publicado en `public/cv/manuel-casinos-perez.pdf` (1 nov 2026, con teléfono: decisión de Manuel). Conocimientos según el CV: HTML5, CSS3, JavaScript, TypeScript, Angular, Java, Spring Boot, Thymeleaf, JPA y REST/MVC; en aprendizaje, React y Next.js.
 
 Datos del CV mostrados en «Sobre mí» (6 nov 2026): CFGS DAW en el IES Conselleria Campanar (2024-2026); prácticas en Bonatel, distribuidor de Vodafone (curso 2025-2026) y en App Informática, empresa de Patraix (curso 2023-2024, dato de Manuel del 8 nov 2026; nombre exacto del ciclo pendiente); idiomas: español nativo e inglés lector con conversación sencilla. Git y GitHub salen en el Stack como conocimiento base.
