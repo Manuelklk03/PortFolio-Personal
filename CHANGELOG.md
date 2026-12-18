@@ -8,6 +8,9 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ### Cambiado
 
+- Digital Fit: portada nueva y 4 capturas del diseño actual (Mi espacio, catálogo de entrenamientos, mapa y progreso), con texto alternativo en español e inglés.
+- CV en español e inglés actualizados de nuevo (incluyen el catalán como idioma nativo).
+- La galería de capturas de las páginas de detalle muestra una captura grande con flechas visibles sobre la imagen, contador, pie con su descripción y miniaturas para saltar a cualquiera. Sin JavaScript sigue siendo un carrusel que se desliza.
 - CV en español y en inglés sustituidos por las versiones actualizadas (`public/cv/`).
 - Furniro tiene portada y 4 capturas reales (backoffice de productos y pedidos, detalle de pedido y documentación Swagger de la API), con su texto alternativo en español e inglés.
 - Enlace de LinkedIn actualizado a la nueva URL del perfil (`src/data/profile.ts`, README y `docs/PROYECTOS.md`).

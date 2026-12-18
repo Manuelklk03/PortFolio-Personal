@@ -137,6 +137,8 @@ const es = {
     slide: "diapositiva",
     slideLabel: "{n} de {total}",
     openFull: "(abre la captura a tamaño completo en otra pestaña)",
+    goTo: "Ver la captura {n} de {total}",
+    zoom: "Ampliar",
   },
   footer: {
     sections: "--secciones",
@@ -356,6 +358,8 @@ const en: Ui = {
     slide: "slide",
     slideLabel: "{n} of {total}",
     openFull: "(opens the full-size screenshot in a new tab)",
+    goTo: "View screenshot {n} of {total}",
+    zoom: "Enlarge",
   },
   footer: {
     sections: "--sections",

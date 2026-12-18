@@ -1,7 +1,8 @@
 ---
-// Galería de capturas de un proyecto: carrusel con desplazamiento por imanes (scroll-snap).
-// Funciona sin JavaScript (se desliza con el dedo, el ratón o el teclado); el script solo
-// añade los botones anterior/siguiente y el contador. No se pinta si el proyecto no tiene capturas.
+// Galería de capturas de un proyecto: una captura grande con flechas sobre la imagen, contador,
+// pie con la descripción y miniaturas para saltar a cualquiera. Debajo hay un carrusel con
+// scroll-snap que funciona sin JavaScript (dedo, ratón o teclado); el script solo añade las
+// flechas, las miniaturas y el pie. No se pinta si el proyecto no tiene capturas.
 import type { ProjectImage } from "@/data/projects";
 import { format, getUi, type Lang } from "@/i18n";
 
@@ -24,60 +25,95 @@ const t = getUi(lang).gallery;
       aria-labelledby="gallery-title"
       class="mt-12"
     >
-      <div class="flex items-end justify-between gap-4">
-        <h2 id="gallery-title" class="text-sm text-accent-2">
-          {t.heading}
-        </h2>
-        <div class="flex items-center gap-2 text-sm" hidden data-gallery-controls>
-          <span class="text-muted" aria-live="polite" data-gallery-count />
-          <button
-            type="button"
-            data-gallery-prev
-            class="term-select inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-accent disabled:opacity-40 sm:min-h-9 sm:min-w-9"
-          >
-            <span aria-hidden="true">←</span>
-            <span class="sr-only">{format(t.prev, { title })}</span>
-          </button>
-          <button
-            type="button"
-            data-gallery-next
-            class="term-select inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-accent disabled:opacity-40 sm:min-h-9 sm:min-w-9"
-          >
-            <span aria-hidden="true">→</span>
-            <span class="sr-only">{format(t.next, { title })}</span>
-          </button>
-        </div>
+      <h2 id="gallery-title" class="text-sm text-accent-2">
+        {t.heading}
+      </h2>
+
+      <div class="relative mt-4">
+        <ul
+          data-gallery-track
+          tabindex="0"
+          aria-label={format(t.aria, { title })}
+          class="gallery-track flex snap-x snap-mandatory gap-3 overflow-x-auto border border-border bg-surface/60"
+        >
+          {images.map((image, index) => (
+            <li
+              class="w-full shrink-0 snap-center"
+              aria-roledescription={t.slide}
+              aria-label={format(t.slideLabel, { n: index + 1, total: images.length })}
+            >
+              <a
+                href={image.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="term-select relative block"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width="1200"
+                  height="750"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top"
+                />
+                <span class="sr-only">{t.openFull}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          hidden
+          data-gallery-prev
+          class="gallery-arrow absolute top-1/2 left-2 -translate-y-1/2 sm:left-3"
+        >
+          <span aria-hidden="true">←</span>
+          <span class="sr-only">{format(t.prev, { title })}</span>
+        </button>
+        <button
+          type="button"
+          hidden
+          data-gallery-next
+          class="gallery-arrow absolute top-1/2 right-2 -translate-y-1/2 sm:right-3"
+        >
+          <span aria-hidden="true">→</span>
+          <span class="sr-only">{format(t.next, { title })}</span>
+        </button>
+        <span
+          hidden
+          aria-live="polite"
+          data-gallery-count
+          class="pointer-events-none absolute right-2 bottom-2 border border-border bg-background/85 px-2 py-1 font-mono text-xs text-accent backdrop-blur sm:right-3 sm:bottom-3"
+        />
       </div>
 
+      <p hidden data-gallery-caption class="mt-3 text-sm leading-relaxed text-muted" />
+
       <ul
-        data-gallery-track
-        tabindex="0"
-        aria-label={format(t.aria, { title })}
-        class="gallery-track mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto"
+        hidden
+        data-gallery-thumbs
+        class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5 lg:grid-cols-6"
       >
         {images.map((image, index) => (
-          <li
-            class="w-[92%] shrink-0 snap-center sm:w-[85%]"
-            aria-roledescription={t.slide}
-            aria-label={format(t.slideLabel, { n: index + 1, total: images.length })}
-          >
-            <a
-              href={image.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="term-select relative block border border-border bg-surface/60"
+          <li>
+            <button
+              type="button"
+              data-gallery-thumb={index}
+              aria-label={format(t.goTo, { n: index + 1, total: images.length })}
+              class="gallery-thumb block w-full border border-border bg-surface/60"
             >
               <img
                 src={image.src}
-                alt={image.alt}
+                alt=""
                 width="1200"
                 height="750"
                 loading="lazy"
                 decoding="async"
                 class="aspect-[16/10] w-full object-cover object-top"
               />
-              <span class="sr-only">{t.openFull}</span>
-            </a>
+            </button>
           </li>
         ))}
       </ul>
@@ -87,12 +123,70 @@ const t = getUi(lang).gallery;
 
 <style>
   .gallery-track {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border) transparent;
+    scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
   }
   @media (prefers-reduced-motion: no-preference) {
     .gallery-track {
       scroll-behavior: smooth;
+    }
+  }
+  .gallery-arrow {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-background) 85%, transparent);
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    line-height: 1;
+    backdrop-filter: blur(6px);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+  .gallery-arrow[hidden] {
+    display: none;
+  }
+  .gallery-arrow:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+  .gallery-arrow:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.95);
+  }
+  .gallery-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .gallery-arrow:focus-visible,
+  .gallery-thumb:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .gallery-thumb {
+    opacity: 0.55;
+    transition:
+      opacity 150ms ease,
+      border-color 150ms ease;
+  }
+  .gallery-thumb:hover {
+    opacity: 0.9;
+  }
+  .gallery-thumb[aria-current="true"] {
+    border-color: var(--color-accent);
+    opacity: 1;
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-arrow,
+    .gallery-thumb {
+      transition: none;
     }
   }
 </style>
@@ -100,49 +194,61 @@ const t = getUi(lang).gallery;
 <script>
   const gallery = document.querySelector<HTMLElement>("[data-gallery]");
   const track = gallery?.querySelector<HTMLElement>("[data-gallery-track]");
-  const controls = gallery?.querySelector<HTMLElement>("[data-gallery-controls]");
   const prev = gallery?.querySelector<HTMLButtonElement>("[data-gallery-prev]");
   const next = gallery?.querySelector<HTMLButtonElement>("[data-gallery-next]");
   const count = gallery?.querySelector<HTMLElement>("[data-gallery-count]");
+  const caption = gallery?.querySelector<HTMLElement>("[data-gallery-caption]");
+  const thumbsList = gallery?.querySelector<HTMLElement>("[data-gallery-thumbs]");
 
-  if (gallery && track && controls && prev && next && count) {
+  if (gallery && track && prev && next && count && caption && thumbsList) {
     const slides = Array.from(track.children) as HTMLElement[];
+    const thumbs = Array.from(
+      thumbsList.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"),
+    );
 
-    // Con una sola captura no hay nada que desplazar.
-    if (slides.length > 1) {
-      controls.hidden = false;
-
-      const current = () => {
-        const left = track.scrollLeft + track.clientWidth / 2;
-        const index = slides.findIndex((slide) => slide.offsetLeft + slide.offsetWidth > left);
-        return index === -1 ? slides.length - 1 : index;
-      };
-
-      const update = () => {
-        const index = current();
-        count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
-        prev.disabled = index === 0;
-        next.disabled = index === slides.length - 1;
-      };
-
-      const goTo = (index: number) => {
-        const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
-        if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft });
-      };
-
-      prev.addEventListener("click", () => goTo(current() - 1));
-      next.addEventListener("click", () => goTo(current() + 1));
-      track.addEventListener("scroll", update, { passive: true });
-      track.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          goTo(current() - 1);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          goTo(current() + 1);
-        }
-      });
-      update();
+    // Con una sola captura no hay nada que desplazar: se queda la imagen y su pie.
+    const several = slides.length > 1;
+    caption.hidden = false;
+    if (several) {
+      for (const element of [prev, next, count, thumbsList]) element.hidden = false;
     }
+
+    const current = () => {
+      const left = track.scrollLeft + track.clientWidth / 2;
+      const index = slides.findIndex((slide) => slide.offsetLeft + slide.offsetWidth > left);
+      return index === -1 ? slides.length - 1 : index;
+    };
+
+    const update = () => {
+      const index = current();
+      count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      caption.textContent = slides[index]?.querySelector("img")?.alt ?? "";
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      thumbs.forEach((thumb, i) => {
+        if (i === index) thumb.setAttribute("aria-current", "true");
+        else thumb.removeAttribute("aria-current");
+      });
+    };
+
+    const goTo = (index: number) => {
+      const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+      if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft });
+    };
+
+    prev.addEventListener("click", () => goTo(current() - 1));
+    next.addEventListener("click", () => goTo(current() + 1));
+    thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => goTo(i)));
+    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(current() - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(current() + 1);
+      }
+    });
+    update();
   }
 </script>
