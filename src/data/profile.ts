@@ -7,7 +7,7 @@ export const profile = {
   name: "Manuel Casinos Pérez",
   email: "manuelcp420@gmail.com",
   github: "https://github.com/Manuelklk03",
-  linkedin: "https://www.linkedin.com/in/manuel-casinos-perez/",
+  linkedin: "https://www.linkedin.com/in/manuel-casinos-perez-valencia-desarrollador-full-stack-junior-java-typescript-react-angular-remoto/",
 };
 
 // Un PDF por idioma (public/cv/). El CV por defecto de cada versión es el de su idioma.

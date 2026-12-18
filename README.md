@@ -66,4 +66,4 @@ Soy Manuel Casinos Pérez, titulado en DAW y SMR, con formación full stack adic
 
 - [Portfolio](https://manuelcasinos.es/)
 - [GitHub](https://github.com/Manuelklk03)
-- [LinkedIn](https://www.linkedin.com/in/manuel-casinos-perez/)
+- [LinkedIn](https://www.linkedin.com/in/manuel-casinos-perez-valencia-desarrollador-full-stack-junior-java-typescript-react-angular-remoto/)
