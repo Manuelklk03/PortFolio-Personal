@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.2.4] - 2026-12-19
+
 ### Corregido
 - Pantalla de Morfeo: ya no aparece el cursor del sistema junto al personalizado (se quita la regla que lo devolvía dentro de los diálogos).
 - Las imágenes de Digital Fit (portada y capturas del diseño estoico) cambian de nombre para que ninguna caché del navegador sirva las antiguas.
