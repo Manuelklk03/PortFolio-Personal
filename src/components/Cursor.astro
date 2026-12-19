@@ -67,5 +67,22 @@
     document.documentElement.addEventListener("pointerleave", () =>
       cursor.classList.remove("opacity-100"),
     );
+
+    // Un <dialog> abierto con showModal() se pinta en la capa superior del navegador, por encima de
+    // cualquier z-index: el cursor se pasa dentro del diálogo mientras está abierto y vuelve al cerrarse.
+    const syncDialogs = () => {
+      const open = document.querySelector<HTMLDialogElement>("dialog[open]");
+      if (open) {
+        if (cursor.parentElement !== open) open.append(cursor);
+      } else if (cursor.parentElement !== document.body) {
+        document.body.append(cursor);
+      }
+    };
+    new MutationObserver(syncDialogs).observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["open"],
+    });
+    syncDialogs();
   }
 </script>
