@@ -6,6 +6,9 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+### Añadido
+- Autoscroll con el botón central del ratón con ancla propia en el estilo del sitio (el icono del navegador no se puede restilizar): pulsa la rueda, mueve el ratón hacia arriba o abajo y pulsa de nuevo o Esc para salir. En enlaces sigue abriendo la pestaña nueva.
+
 ## [1.2.4] - 2026-12-19
 
 ### Corregido

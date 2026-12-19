@@ -12,6 +12,8 @@
 </div>
 
 <script>
+  import { getLenis } from "@/scripts/lenis";
+
   const cursor = document.querySelector<HTMLElement>("[data-cursor]");
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,6 +69,90 @@
     document.documentElement.addEventListener("pointerleave", () =>
       cursor.classList.remove("opacity-100"),
     );
+
+    // Autoscroll con el botón central: el navegador dibuja su propio icono y no se puede restilizar,
+    // así que se desactiva el suyo y se hace aquí, con un ancla en el estilo del sitio. Pulsa la rueda
+    // una vez, mueve el ratón arriba o abajo (más lejos = más rápido) y pulsa de nuevo o Esc para salir.
+    const DEAD_ZONE = 14;
+    let anchor: HTMLElement | null = null;
+    let anchorY = 0;
+    let pointerY = 0;
+    let scrollFrame: number | null = null;
+    let lastTime = 0;
+
+    const stopAutoscroll = () => {
+      anchor?.remove();
+      anchor = null;
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
+      cursor.dataset.autoscroll = "false";
+    };
+
+    const scrollTick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const offset = pointerY - anchorY;
+      const distance = Math.max(0, Math.abs(offset) - DEAD_ZONE);
+      // Velocidad en px/s proporcional a la distancia al ancla, con tope.
+      const delta = Math.sign(offset) * Math.min(2400, distance * 9) * dt;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(lenis.scroll + delta, { immediate: true });
+      else window.scrollBy(0, delta);
+      anchor?.setAttribute("data-dir", distance === 0 ? "none" : offset > 0 ? "down" : "up");
+      scrollFrame = requestAnimationFrame(scrollTick);
+    };
+
+    const startAutoscroll = (x: number, y: number) => {
+      anchor = document.createElement("div");
+      anchor.setAttribute("aria-hidden", "true");
+      anchor.className =
+        "group pointer-events-none fixed z-[99] grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center border border-accent bg-background/85 font-mono text-xs leading-none text-accent shadow-[0_0_12px_var(--color-accent)]";
+      anchor.style.left = `${x}px`;
+      anchor.style.top = `${y}px`;
+      anchor.innerHTML =
+        '<span class="absolute top-0.5 opacity-40 group-data-[dir=up]:opacity-100">▲</span><span class="size-1.5 bg-accent"></span><span class="absolute bottom-0.5 opacity-40 group-data-[dir=down]:opacity-100">▼</span>';
+      // El ancla va en el mismo contenedor que el cursor (el <dialog> abierto o el body).
+      (cursor.parentElement ?? document.body).append(anchor);
+      anchorY = y;
+      pointerY = y;
+      cursor.dataset.autoscroll = "true";
+      lastTime = performance.now();
+      scrollFrame = requestAnimationFrame(scrollTick);
+    };
+
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "mouse") pointerY = event.clientY;
+    });
+    window.addEventListener(
+      "mousedown",
+      (event) => {
+        if (anchor) {
+          // Cualquier clic sale del autoscroll (y no activa lo que haya debajo).
+          event.preventDefault();
+          event.stopPropagation();
+          stopAutoscroll();
+          return;
+        }
+        if (event.button !== 1) return;
+        // En enlaces, el botón central sigue abriendo la pestaña nueva.
+        if (event.target instanceof Element && event.target.closest("a[href]")) return;
+        event.preventDefault();
+        if (document.querySelector("dialog[open]")) return;
+        startAutoscroll(event.clientX, event.clientY);
+      },
+      { capture: true },
+    );
+    window.addEventListener("auxclick", (event) => {
+      if (event.button === 1 && !(event.target instanceof Element && event.target.closest("a[href]"))) {
+        event.preventDefault();
+      }
+    });
+    window.addEventListener("keydown", (event) => {
+      if (anchor && event.key === "Escape") stopAutoscroll();
+    });
+    window.addEventListener("wheel", () => anchor && stopAutoscroll(), { passive: true });
+    window.addEventListener("blur", stopAutoscroll);
+    document.addEventListener("visibilitychange", () => document.hidden && stopAutoscroll());
 
     // Un <dialog> abierto con showModal() se pinta en la capa superior del navegador, por encima de
     // cualquier z-index: el cursor se pasa dentro del diálogo mientras está abierto y vuelve al cerrarse.
