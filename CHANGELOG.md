@@ -6,6 +6,8 @@ Sigue la organización de [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 ## Sin publicar
 
+## [1.2.3] - 2026-12-19
+
 ### Corregido
 - El cursor personalizado también se ve sobre la pantalla de Morfeo y otros diálogos (el diálogo modal se pinta en la capa superior y lo tapaba): mientras hay un `<dialog>` abierto, el cursor se mueve dentro de él.
 
